@@ -45,16 +45,18 @@ $$a \cdot b = c \cdot x \qquad\Rightarrow\qquad x = \frac{a \cdot b}{c}$$
 > **Ojo:** el error típico es resolver en cruz una relación inversa. Con 12 obreros (más obreros) los días tienen que **bajar**; si tu resultado sube, te equivocaste de relación.
 
 @teoria Regla de tres compuesta: método de las rayas
-Aparece cuando hay **tres o más magnitudes**. Se ordena en una tabla: arriba el caso 1, abajo el caso 2 con la incógnita $x$. Para cada magnitud se compara **solo con la magnitud de $x$**: si es DP se pone el signo $-$ arriba... Para no confundirte, usa esta versión equivalente y segura:
+Aparece cuando hay **tres o más magnitudes**. Se parte de lo que se quiere hallar y se compara cada magnitud **solo con la magnitud de la incógnita $x$**:
 
-- Las magnitudes **DP con $x$** pasan a la fracción **tal como están** (caso 2 arriba o abajo según el lado de $x$).
-- Las **IP con $x$** se **invierten**.
+- Si es **DP** con $x$ (más de ella, más $x$), se multiplica por la fracción $\dfrac{\text{caso 2}}{\text{caso 1}}$.
+- Si es **IP** con $x$ (más de ella, menos $x$), se multiplica por la fracción **volteada**, $\dfrac{\text{caso 1}}{\text{caso 2}}$.
 
-El resultado se resume en la regla de las rayas: $x$ se calcula **multiplicando el dato de $x$ por las fracciones** que salen de cada magnitud (la IP se voltea).
+El dato de $x$ en el caso 1 se multiplica por todas esas fracciones.
 
 > **Ejemplo:** 6 obreros hacen 40 m de zanja en 10 días. ¿Cuántos días necesitan 8 obreros para 80 m?
-> Los **días** son IP con obreros (más obreros, menos días) y DP con la obra (más obra, más días):
+> Los **días** son IP con los obreros (más obreros, menos días) y DP con la obra (más obra, más días):
 > $$x = 10 \cdot \underbrace{\frac{6}{8}}_{\text{obreros (IP)}} \cdot \underbrace{\frac{80}{40}}_{\text{obra (DP)}} = 10 \cdot \frac{3}{4} \cdot 2 = 15 \text{ días}$$
+
+> **Ojo:** compara cada magnitud con $x$, no con las otras. Obreros y obra no se comparan entre sí.
 
 @teoria Obras: la constante obreros·días·horas
 Una forma más rápida es juntar todo en una sola igualdad. Lo que **trabaja** es proporcional a lo que **se hace**:
@@ -265,7 +267,9 @@ Entonces $36x = 720$ y $x = 20$.
 
 **Respuesta: 20 días (A).** Si se olvida la dificultad se obtiene 15.
 @fast
-Cada obrero-día-hora vale lo mismo. La dificultad sube de 3 a 4, es decir $\dfrac{4}{3}$; los obreros bajan de 24 a 18 ($\dfrac{3}{4}$ de lo anterior) y las horas suben de 6 a 8 ($\dfrac{4}{3}$). Los días: $15 \cdot \dfrac{4}{3} \cdot \dfrac{4}{3} \cdot \dfrac{4}{3}\cdot\dfrac{3}{4}\cdot\dfrac{3}{4}\ldots$ es largo; mejor: $15 \cdot \dfrac{4}{3}\ (\text{dif}) \cdot \dfrac{24}{18}\ (\text{obreros}) \cdot \dfrac{6}{8}\ (\text{horas}) = 15 \cdot \dfrac{4}{3} \cdot \dfrac{4}{3} \cdot \dfrac{3}{4} = 20$.
+Compara cada magnitud con los días. La dificultad sube de 3 a 4 (DP): factor $\dfrac{4}{3}$. Los obreros bajan de 24 a 18 (IP): factor $\dfrac{24}{18} = \dfrac{4}{3}$. Las horas suben de 6 a 8 (IP): factor $\dfrac{6}{8} = \dfrac{3}{4}$.
+
+$$x = 15 \cdot \frac{4}{3} \cdot \frac{4}{3} \cdot \frac{3}{4} = 20$$
 
 @ejercicio
 id: ar-regla-tres-e05
@@ -362,7 +366,7 @@ id: ar-regla-tres-e08
 tema: ar-regla-tres
 nivel: 3
 @q
-El obrero A haría solo una obra en 12 días y el obrero B la haría solo en 24 días. Trabajan juntos 4 días; entonces B se retira y entra el obrero C, que haría solo toda la obra en 8 días. ¿En cuántos días, contados desde el inicio, se termina la obra?
+El obrero A haría solo una obra en 12 días y el obrero B la haría solo en 24 días. Trabajan juntos 4 días; entonces A se retira y entra el obrero C, que haría solo toda la obra en 8 días. ¿En cuántos días, contados desde el inicio, se termina la obra?
 @opts
 A) 4
 B) 5
@@ -375,12 +379,16 @@ Se aplica **Eficiencias distintas**. Cada obrero se describe por su rapidez ($\d
 @pista
 Halla qué fracción de la obra hacen A y B juntos en 4 días.
 @trad
-Rapideces: A hace $\dfrac{1}{12}$ por día, B hace $\dfrac{1}{24}$ y C hace $\dfrac{1}{8}$.
+Rapideces por día: A hace $\dfrac{1}{12}$, B hace $\dfrac{1}{24}$ y C hace $\dfrac{1}{8}$.
 
-A y B juntos: $\dfrac{1}{12} + \dfrac{1}{24} = \dfrac{3}{24} = \dfrac{1}{8}$ por día. En 4 días hacen $\dfrac{4}{8} = \dfrac{1}{2}$.
+A y B juntos: $\dfrac{1}{12} + \dfrac{1}{24} = \dfrac{3}{24} = \dfrac{1}{8}$ por día. En 4 días hacen $\dfrac{4}{8} = \dfrac{1}{2}$ de la obra, y falta la otra mitad.
 
-Falta $\dfrac{1}{2}$. Entran A y C (B se retiró): $\dfrac{1}{12} + \dfrac{1}{8} = \dfrac{2 + 3}{24} = \dfrac{5}{24}$ por día.
+Continúan B y C: $\dfrac{1}{24} + \dfrac{1}{8} = \dfrac{4}{24} = \dfrac{1}{6}$ por día.
 
-Tiempo: $\dfrac{1/2}{5/24} = \dfrac{12}{5} = 2{,}4$ días.
+Tiempo para la mitad que falta: $\dfrac{1/2}{1/6} = 3$ días.
 
-Revisa: «se retira B y entra C» no retira a A. Pero verifica el enunciado: se retira B, así que continúan A y C.
+Total: $4 + 3 = 7$ días.
+
+**Respuesta: 7 días (D).** La trampa 8 sale de olvidar que A se retira y seguir sumándolo.
+@fast
+Toma la obra como 24 unidades: A hace 2 por día, B hace 1 y C hace 3. Juntos A y B hacen 3 por día: en 4 días, 12 unidades. Faltan 12 con B y C (1 + 3 = 4 por día): $12 \div 4 = 3$ días. Total 7.
