@@ -52,8 +52,7 @@
         {"id": "al-funciones", "titulo": "Funciones: dominio, rango y gráficas"},
         {"id": "al-logaritmos", "titulo": "Logaritmos y función exponencial"},
         {"id": "al-progresiones", "titulo": "Progresiones aritméticas y geométricas"},
-        {"id": "al-prog-lineal", "titulo": "Programación lineal"},
-        {"id": "al-complejos", "titulo": "Números complejos"}
+        {"id": "al-prog-lineal", "titulo": "Programación lineal"}
       ]
     },
     {
