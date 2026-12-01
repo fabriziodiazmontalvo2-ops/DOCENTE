@@ -299,7 +299,7 @@
         <p>El examen cambia según el área: varía cuántas preguntas trae cada curso y qué temas se repiten más. Elige la tuya y adapto tu ruta, el diagnóstico y los simulacros.</p>
         <div class="areas">${['I', 'II', 'III', 'IV', 'V'].map((a) => `<button class="tarjeta-btn" data-acc="area" data-a="${a}"><strong>Área ${a}</strong><span>${AR[a] ? AR[a].ex + ' exámenes analizados' : 'Sin exámenes analizados'}</span></button>`).join('')}</div>
         <p class="mini">Tu carrera figura con su área en el prospecto de admisión. Puedes cambiarla después en Ajustes.</p></section>`;
-    const fichaArea = d.perfil.area && A ? `<p class="mini">Área ${d.perfil.area}: de las 80 preguntas del examen, ${F.map((b) => b.n + ' son de ' + b.nombre.toLowerCase()).join(', ')}${A.estimado ? ' (estimado a partir del ' + esc(A.base) + ')' : ''}. Tu ruta prioriza lo que más se repite en los ${A.ex} exámenes analizados de tu área. <a href="#ajustes">Cambiar</a></p>` : '';
+    const fichaArea = d.perfil.area && A ? `<p class="mini">Área ${d.perfil.area}: de las ${IDX.total || 80} preguntas del examen, ${F.map((b) => b.n + ' son de ' + b.nombre.toLowerCase()).join(', ')} (${A.estimado ? 'estimado a partir del ' + esc(A.base) + ', que tuvo ' + A.total + ' preguntas' : 'según el ' + esc(A.base)}). Tu ruta prioriza lo que más se repite en los ${A.ex} exámenes analizados de tu área. <a href="#ajustes">Cambiar</a></p>` : '';
     let paso;
     if (!d.diag.hecho) {
       const enCurso = d.diag.cola && d.diag.cola.length;
@@ -572,7 +572,7 @@
     if (!s) {
       const hist = E.d.sim.slice(-5).reverse(), F = formato(), A = areaInfo();
       return `<div class="angosto"><p class="eyebrow">Entrenamiento</p><h1>Simulacro</h1>
-        <p>En el examen de la UNCP${E.d.perfil.area ? ' del Área ' + E.d.perfil.area : ''}, de las 80 preguntas, unas ${F.reduce((a, b) => a + b.n, 0)} son de Matemática y Comunicación: ${F.map((b) => `${b.n} de ${b.nombre.toLowerCase()}`).join(', ')}.${A && A.estimado ? ' Es una proporción estimada a partir del examen ' + esc(A.base) + '.' : ''} El simulacro la respeta y usa primero preguntas reales que aún no has visto. Sin foquito hasta el final.</p>
+        <p>En el examen de la UNCP${E.d.perfil.area ? ' del Área ' + E.d.perfil.area : ''}, de las ${IDX.total || 80} preguntas, unas ${F.reduce((a, b) => a + b.n, 0)} son de Matemática y Comunicación: ${F.map((b) => `${b.n} de ${b.nombre.toLowerCase()}`).join(', ')}.${A ? (A.estimado ? ' Es una proporción estimada a partir del ' + esc(A.base) + ' (' + A.total + ' preguntas).' : ' Así vino en el ' + esc(A.base) + '.') : ''} El simulacro la respeta y usa primero preguntas reales que aún no has visto. Sin foquito hasta el final.</p>
         ${E.d.perfil.area ? '' : '<p class="aviso">Aún no eliges tu área: uso el formato del Área I. <a href="#ajustes">Elegir mi área</a></p>'}
         <div class="tres">${TIPOS_SIM.map((t) => { const n = F.reduce((a, b) => a + Math.max(1, Math.round(b.n * t.f)), 0); return `<button class="tarjeta-btn" data-acc="sim-ini" data-t="${t.id}"><strong>${t.nombre}</strong><span>${n} preguntas · ${Math.round(n * 135 / 60)} min. ${t.nota}</span></button>`; }).join('')}</div>
         ${hist.length ? `<h2>Tus últimos simulacros</h2><div class="tabla-scroll"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Aciertos</th><th>Tiempo</th></tr></thead><tbody>${hist.map((h) => `<tr><td>${esc(h.f)}</td><td>${esc(h.tipo)}</td><td>${h.ok} de ${h.n} (${pct(h.ok / h.n)} %)</td><td>${tiempoTxt(h.seg)}</td></tr>`).join('')}</tbody></table></div>` : ''}</div>`;

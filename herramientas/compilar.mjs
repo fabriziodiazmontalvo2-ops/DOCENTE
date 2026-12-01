@@ -414,7 +414,7 @@ function compilar() {
   fs.mkdirSync(DIR_SALIDA, { recursive: true });
   const lecPorId = new Map(todo.lecciones.map(l => [l.id, l]));
   const lecturaPorId = new Map(todo.lecturas.map(l => [l.id, { id: l.id, titulo: l.titulo || '', texto: l.texto || '' }]));
-  const indice = { generado: new Date().toISOString().slice(0, 10), examenes: frec.examenes, recientes: frec.recientes || 0, areas: frec.areas || {}, cursos: [], diag: [], lecturas: {} };
+  const indice = { generado: new Date().toISOString().slice(0, 10), examenes: frec.examenes, recientes: frec.recientes || 0, areas: frec.areas || {}, total: frec.total || 80, cursos: [], diag: [], lecturas: {} };
   let nEj = 0, nLec = 0, nReal = 0;
 
   for (const c of TEMARIO.cursos) {
@@ -483,7 +483,8 @@ function frecuencias() {
     const k = `${x.tema}|${ex}`;
     if (!vistosEx[k]) { vistosEx[k] = 1; p.ex++; if (esRec(x)) p.exRec++; }
     const bloque = x.bloque === 'LIT' ? 'COM' : x.bloque;
-    (cuenta[ex] ||= { MAT: 0, COM: 0, RM: 0, RV: 0, examen: x.examen, orden: anio(x) * 10 + (/20\d\d-II/.test(x.examen) ? 2 : /20\d\d-I\b/.test(x.examen) ? 1 : 0), anio: anio(x) })[bloque] = (cuenta[ex][bloque] || 0) + 1;
+    (cuenta[ex] ||= { MAT: 0, COM: 0, RM: 0, RV: 0, examen: x.examen, orden: anio(x) * 10 + (/20\d\d-II/.test(x.examen) ? 2 : /20\d\d-I\b/.test(x.examen) ? 1 : 0), anio: anio(x), maxN: 0 })[bloque] = (cuenta[ex][bloque] || 0) + 1;
+    cuenta[ex].maxN = Math.max(cuenta[ex].maxN, Number(x.n) || 0);
     for (const a of areasDe(x)) {
       (exArea[a] ||= new Set()).add(ex);
       const pa = (porArea[x.tema] ||= {})[a] ||= [0, 0];
@@ -492,11 +493,16 @@ function frecuencias() {
     }
   }
   // Formato del examen por área: bloques del examen más reciente de esa área.
-  // Los exámenes 2020-2023 tenían 50 preguntas; se llevan a 80 y se marcan como estimados.
+  // El examen ha tenido 50 u 80 preguntas según el proceso: si la numeración de sus preguntas de
+  // Matemática y Comunicación pasa de 50, era de 80. Cuando el último examen de un área es de otro
+  // tamaño que el examen más reciente de todos, se lleva a ese tamaño y se marca como estimado.
+  const total = (c) => (c.maxN > 50 ? 80 : 50);
+  const ultimoGlobal = Object.values(cuenta).sort((p, q) => q.orden - p.orden)[0];
+  const actual = ultimoGlobal ? total(ultimoGlobal) : 80;
   for (const a of Object.keys(exArea)) {
     const ult = [...exArea[a]].map(ex => cuenta[ex]).sort((p, q) => q.orden - p.orden)[0];
-    const corto = ult.anio >= 2020 && ult.anio <= 2023, f = corto ? 1.6 : 1;
-    areas[a] = { ex: exArea[a].size, base: ult.examen, estimado: corto, formato: { MAT: Math.round(ult.MAT * f), COM: Math.round(ult.COM * f), RM: Math.round(ult.RM * f), RV: Math.round(ult.RV * f) } };
+    const f = actual / total(ult);
+    areas[a] = { ex: exArea[a].size, base: ult.examen, total: total(ult), estimado: f !== 1, formato: { MAT: Math.round(ult.MAT * f), COM: Math.round(ult.COM * f), RM: Math.round(ult.RM * f), RV: Math.round(ult.RV * f) } };
   }
-  return { porTema, porArea, areas, examenes: examenes.size, recientes: recientes.size };
+  return { porTema, porArea, areas, total: actual, examenes: examenes.size, recientes: recientes.size };
 }
