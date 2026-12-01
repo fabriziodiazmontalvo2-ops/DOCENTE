@@ -1,0 +1,23 @@
+<title>Docente UNCP</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Kalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="katex.css">
+<style>
+/*ESTILOS*/
+</style>
+<div id="app">
+  <nav id="nav" aria-label="Secciones"></nav>
+  <main id="vista"><div class="cargando"><div class="punto"></div><p>Abriendo el cuaderno…</p></div></main>
+</div>
+<button id="chat-fab" data-acc="chat-abrir" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Pregúntale al profe</button>
+<aside id="chat" aria-label="Profe" hidden>
+  <div class="chat-cab"><strong>El profe</strong><button class="btn btn-suave" data-acc="chat-cerrar">Cerrar</button></div>
+  <div id="chat-cuerpo" aria-live="polite"></div>
+  <form id="chat-form"><input id="chat-in" type="text" autocomplete="off" placeholder="Escribe tu duda…" aria-label="Tu duda para el profe"><button class="btn btn-primario" id="chat-enviar" type="submit">Enviar</button></form>
+</aside>
+<script src="katex.min.js"></script>
+<script src="datos/indice.js"></script>
+<script src="figuras.js"></script>
+<script src="texto.js"></script>
+<script src="estado.js"></script>
+<script src="app.js"></script>

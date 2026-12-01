@@ -1,0 +1,12 @@
+{
+  "name": "docente-uncp-herramientas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "compilar": "node compilar.mjs",
+    "validar": "node compilar.mjs --solo-validar"
+  },
+  "dependencies": {
+    "katex": "0.16.11"
+  }
+}

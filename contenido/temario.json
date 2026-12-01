@@ -1,0 +1,149 @@
+{
+  "cursos": [
+    {
+      "id": "nv", "nombre": "Nivelación", "bloque": "base",
+      "temas": [
+        {"id": "nv-enteros", "titulo": "Números enteros, signos y jerarquía de operaciones"},
+        {"id": "nv-fracciones", "titulo": "Fracciones y decimales desde cero"},
+        {"id": "nv-potencias", "titulo": "Potencias y raíces básicas"},
+        {"id": "nv-ecuaciones", "titulo": "Despejar y resolver ecuaciones simples"},
+        {"id": "nv-proporcion", "titulo": "Proporcionalidad y porcentajes básicos"},
+        {"id": "nv-lectura", "titulo": "Cómo leer un problema y un texto"}
+      ]
+    },
+    {
+      "id": "ar", "nombre": "Aritmética", "bloque": "matematica",
+      "temas": [
+        {"id": "ar-logica", "titulo": "Lógica proposicional"},
+        {"id": "ar-conjuntos", "titulo": "Teoría de conjuntos"},
+        {"id": "ar-numeracion", "titulo": "Sistemas de numeración"},
+        {"id": "ar-cuatro-op", "titulo": "Cuatro operaciones"},
+        {"id": "ar-divisibilidad", "titulo": "Divisibilidad"},
+        {"id": "ar-primos-mcd", "titulo": "Números primos, MCD y MCM"},
+        {"id": "ar-fracciones", "titulo": "Números racionales: fracciones y decimales"},
+        {"id": "ar-razones", "titulo": "Razones, proporciones y promedios"},
+        {"id": "ar-magnitudes", "titulo": "Magnitudes proporcionales y reparto"},
+        {"id": "ar-regla-tres", "titulo": "Regla de tres simple y compuesta"},
+        {"id": "ar-porcentajes", "titulo": "Tanto por ciento"},
+        {"id": "ar-mezcla", "titulo": "Mezcla y aleación"},
+        {"id": "ar-interes", "titulo": "Interés simple y compuesto"}
+      ]
+    },
+    {
+      "id": "es", "nombre": "Estadística y probabilidad", "bloque": "matematica",
+      "temas": [
+        {"id": "es-estadistica", "titulo": "Estadística: tablas, gráficos y medidas"},
+        {"id": "es-conteo", "titulo": "Análisis combinatorio"},
+        {"id": "es-probabilidad", "titulo": "Probabilidad"}
+      ]
+    },
+    {
+      "id": "al", "nombre": "Álgebra", "bloque": "matematica",
+      "temas": [
+        {"id": "al-exponentes", "titulo": "Leyes de exponentes y radicales"},
+        {"id": "al-polinomios", "titulo": "Polinomios: grados y valor numérico"},
+        {"id": "al-productos", "titulo": "Productos notables"},
+        {"id": "al-division", "titulo": "División algebraica y cocientes notables"},
+        {"id": "al-factorizacion", "titulo": "Factorización"},
+        {"id": "al-binomio", "titulo": "Factorial y binomio de Newton"},
+        {"id": "al-ecuaciones", "titulo": "Ecuaciones lineales y cuadráticas"},
+        {"id": "al-sistemas", "titulo": "Sistemas de ecuaciones, matrices y determinantes"},
+        {"id": "al-inecuaciones", "titulo": "Inecuaciones y valor absoluto"},
+        {"id": "al-funciones", "titulo": "Funciones: dominio, rango y gráficas"},
+        {"id": "al-logaritmos", "titulo": "Logaritmos y función exponencial"},
+        {"id": "al-progresiones", "titulo": "Progresiones aritméticas y geométricas"},
+        {"id": "al-prog-lineal", "titulo": "Programación lineal"},
+        {"id": "al-complejos", "titulo": "Números complejos"}
+      ]
+    },
+    {
+      "id": "ge", "nombre": "Geometría", "bloque": "matematica",
+      "temas": [
+        {"id": "ge-segmentos-angulos", "titulo": "Segmentos y ángulos"},
+        {"id": "ge-triangulos", "titulo": "Triángulos"},
+        {"id": "ge-poligonos", "titulo": "Polígonos y cuadriláteros"},
+        {"id": "ge-circunferencia", "titulo": "Circunferencia"},
+        {"id": "ge-semejanza", "titulo": "Proporcionalidad y semejanza"},
+        {"id": "ge-metricas", "titulo": "Relaciones métricas y teorema de Pitágoras"},
+        {"id": "ge-areas", "titulo": "Áreas de regiones planas"},
+        {"id": "ge-solidos", "titulo": "Geometría del espacio: sólidos"},
+        {"id": "ge-analitica", "titulo": "Geometría analítica"}
+      ]
+    },
+    {
+      "id": "tr", "nombre": "Trigonometría", "bloque": "matematica",
+      "temas": [
+        {"id": "tr-angulos", "titulo": "Sistemas de medida angular y sector circular"},
+        {"id": "tr-agudos", "titulo": "Razones trigonométricas de ángulos agudos"},
+        {"id": "tr-cualquier", "titulo": "Ángulos de cualquier magnitud y reducción al primer cuadrante"},
+        {"id": "tr-identidades", "titulo": "Identidades trigonométricas"},
+        {"id": "tr-compuestos", "titulo": "Ángulos compuestos, doble y mitad"},
+        {"id": "tr-ecuaciones", "titulo": "Funciones y ecuaciones trigonométricas"},
+        {"id": "tr-triangulos", "titulo": "Resolución de triángulos: senos y cosenos"}
+      ]
+    },
+    {
+      "id": "rm", "nombre": "Razonamiento matemático", "bloque": "matematica",
+      "temas": [
+        {"id": "rm-orden", "titulo": "Orden de información y cuadros de decisiones"},
+        {"id": "rm-deduccion", "titulo": "Parentescos, verdades y mentiras, calendarios"},
+        {"id": "rm-sucesiones", "titulo": "Sucesiones, analogías y distribuciones"},
+        {"id": "rm-series", "titulo": "Series y sumatorias"},
+        {"id": "rm-operadores", "titulo": "Operadores matemáticos"},
+        {"id": "rm-induccion", "titulo": "Razonamiento inductivo, deductivo y criptoaritmética"},
+        {"id": "rm-planteo", "titulo": "Planteo de ecuaciones"},
+        {"id": "rm-edades", "titulo": "Problemas sobre edades"},
+        {"id": "rm-moviles", "titulo": "Móviles"},
+        {"id": "rm-relojes", "titulo": "Cronometría: relojes y tiempo"},
+        {"id": "rm-fracciones", "titulo": "Fracciones, tanques y trabajo"},
+        {"id": "rm-porcentajes", "titulo": "Porcentajes en razonamiento"},
+        {"id": "rm-conteo-figuras", "titulo": "Conteo de figuras"},
+        {"id": "rm-perimetros-areas", "titulo": "Perímetros y áreas sombreadas"},
+        {"id": "rm-maxmin-certezas", "titulo": "Máximos, mínimos y certezas"},
+        {"id": "rm-suficiencia", "titulo": "Suficiencia de datos"}
+      ]
+    },
+    {
+      "id": "co", "nombre": "Comunicación: lenguaje", "bloque": "comunicacion",
+      "temas": [
+        {"id": "co-comunicacion", "titulo": "La comunicación y las funciones del lenguaje"},
+        {"id": "co-lenguaje", "titulo": "Lenguaje, lengua y habla. Realidad lingüística del Perú"},
+        {"id": "co-silaba", "titulo": "Fonología, sílaba y concurrencia vocálica"},
+        {"id": "co-palabra", "titulo": "Estructura y formación de palabras"},
+        {"id": "co-acentuacion", "titulo": "Acentuación y tildación"},
+        {"id": "co-ortografia", "titulo": "Mayúsculas y uso de grafías"},
+        {"id": "co-puntuacion", "titulo": "Signos de puntuación"},
+        {"id": "co-nominal", "titulo": "Sustantivo, adjetivo, determinante y pronombre"},
+        {"id": "co-verbo", "titulo": "Verbo, adverbio, preposición y conjunción"},
+        {"id": "co-oracion-simple", "titulo": "Sintaxis: la oración simple"},
+        {"id": "co-oracion-compuesta", "titulo": "Sintaxis: la oración compuesta"},
+        {"id": "co-semantica", "titulo": "Semántica: relaciones de significado, denotación y connotación"},
+        {"id": "co-texto", "titulo": "El texto: propiedades, tipos y conectores"},
+        {"id": "co-normativa", "titulo": "Vicios del lenguaje y redacción"}
+      ]
+    },
+    {
+      "id": "li", "nombre": "Literatura", "bloque": "comunicacion",
+      "temas": [
+        {"id": "li-teoria", "titulo": "Géneros y figuras literarias"},
+        {"id": "li-universal", "titulo": "Literatura universal"},
+        {"id": "li-espanola", "titulo": "Literatura española"},
+        {"id": "li-hispanoamericana", "titulo": "Literatura hispanoamericana"},
+        {"id": "li-peruana-1", "titulo": "Literatura peruana: de lo quechua al realismo"},
+        {"id": "li-peruana-2", "titulo": "Literatura peruana: del modernismo a la actualidad"}
+      ]
+    },
+    {
+      "id": "rv", "nombre": "Razonamiento verbal", "bloque": "comunicacion",
+      "temas": [
+        {"id": "rv-sinonimos-antonimos", "titulo": "Sinónimos, antónimos, series y término excluido"},
+        {"id": "rv-analogias", "titulo": "Analogías"},
+        {"id": "rv-oraciones-incompletas", "titulo": "Oraciones incompletas"},
+        {"id": "rv-conectores", "titulo": "Conectores lógicos"},
+        {"id": "rv-plan-redaccion", "titulo": "Plan de redacción y eliminación de oraciones"},
+        {"id": "rv-comprension", "titulo": "Comprensión de textos"},
+        {"id": "rv-discontinuos", "titulo": "Textos discontinuos: imágenes, infografías y gráficos"}
+      ]
+    }
+  ]
+}
