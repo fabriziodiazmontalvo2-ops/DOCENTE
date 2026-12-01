@@ -184,7 +184,7 @@ function normalizarEjercicio(e, prob) {
   if (a < 0) prob(n, `@ans debe ser una letra A–E (es "${e.ans}")`);
   e.ans = a;
   e.nivel = Number(e.nivel || 2);
-  if (![1, 2, 3].includes(e.nivel)) prob(n, 'nivel debe ser 1, 2 o 3');
+  if (![1, 2, 3, 4, 5, 6].includes(e.nivel)) prob(n, 'nivel debe ser un número de 1 a 6');
   e.diag = /^s[ií]/i.test(e.diag || '');
   if (!e.id) prob(n, 'Ejercicio sin id');
   else if (!/^[a-z0-9-]+$/.test(e.id)) prob(n, `id con caracteres no permitidos: ${e.id}`);
@@ -367,7 +367,7 @@ if (args[0] === '--validar') {
 
 function compilar() {
   const todo = { lecciones: [], ejercicios: [], lecturas: [], problemas: [] };
-  const archivos = [...listar(path.join(DIR_CONT, 'lecciones')), ...listar(path.join(DIR_CONT, 'banco'))];
+  const archivos = [...listar(path.join(DIR_CONT, 'lecciones')), ...listar(path.join(DIR_CONT, 'ejercicios')), ...listar(path.join(DIR_CONT, 'banco'))];
   const partes = archivos.map(archivo => ({ archivo, res: analizar(fs.readFileSync(archivo, 'utf8'), archivo) }));
   const lecturas = partes.flatMap(p => p.res.lecturas.map(l => l.id));
   for (const { archivo, res } of partes) {
@@ -381,6 +381,18 @@ function compilar() {
     vistos.set(e.id, e.archivo);
   }
   const r = informe(todo.problemas);
+
+  // Escala de dificultad de 6 niveles (1 fácil … 6 muy fuerte).
+  // · Lecciones escritas con la escala antigua (1-3): se reparten del 1 al 5 según su orden.
+  // · Banco de examen real (1 base, 2 examen, 3 difícil): pasa a 3, 4 y 5.
+  // · contenido/ejercicios/ y lecciones con «niveles: 6» ya vienen en la escala nueva.
+  for (const l of todo.lecciones) {
+    if (String(l.niveles || '') === '6') continue;
+    const ord = l.ejercicios.map((e, i) => [e, i]).sort((a, b) => a[0].nivel - b[0].nivel || a[1] - b[1]);
+    ord.forEach(([e], k) => { e.nivel = 1 + Math.floor(k * 5 / ord.length); });
+  }
+  const DIR_BANCO = path.join(DIR_CONT, 'banco') + path.sep;
+  for (const e of todo.ejercicios) if (e.archivo.startsWith(DIR_BANCO)) e.nivel = { 1: 3, 2: 4, 3: 5 }[e.nivel] || e.nivel;
 
   // Los ejercicios con errores graves no se publican.
   const malos = new Set(todo.problemas.filter(p => p.grave).map(p => `${p.archivo}:${p.linea}`));
@@ -402,7 +414,7 @@ function compilar() {
   fs.mkdirSync(DIR_SALIDA, { recursive: true });
   const lecPorId = new Map(todo.lecciones.map(l => [l.id, l]));
   const lecturaPorId = new Map(todo.lecturas.map(l => [l.id, { id: l.id, titulo: l.titulo || '', texto: l.texto || '' }]));
-  const indice = { generado: new Date().toISOString().slice(0, 10), examenes: frec.examenes, recientes: frec.recientes || 0, cursos: [], diag: [], lecturas: {} };
+  const indice = { generado: new Date().toISOString().slice(0, 10), examenes: frec.examenes, recientes: frec.recientes || 0, areas: frec.areas || {}, cursos: [], diag: [], lecturas: {} };
   let nEj = 0, nLec = 0, nReal = 0;
 
   for (const c of TEMARIO.cursos) {
@@ -430,7 +442,7 @@ function compilar() {
         prerrequisitos: l?.prerrequisitos || [],
         lista: !!l, nTeoria: l?.teoria.length || 0, nEjemplos: l?.ejemplos.length || 0,
         nEj: ejs.length, nReal: ejs.filter(e => e.src).length,
-        frec: f,
+        frec: f, fa: (frec.porArea || {})[t.id] || {},
       });
       for (const e of ejs.filter(e => e.diag)) {
         indice.diag.push(e);
@@ -448,8 +460,8 @@ function compilar() {
 
 function frecuencias() {
   const dir = path.join(RAIZ, 'analisis');
-  const porTema = {}; const examenes = new Set(); const recientes = new Set();
-  if (!fs.existsSync(dir)) return { porTema, examenes: 0, recientes: 0 };
+  const porTema = {}, porArea = {}, areas = {}; const examenes = new Set(); const recientes = new Set();
+  if (!fs.existsSync(dir)) return { porTema, porArea, areas, examenes: 0, recientes: 0 };
   const filas = [];
   for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.jsonl'))) {
     for (const l of fs.readFileSync(path.join(dir, f), 'utf8').split('\n')) {
@@ -457,8 +469,11 @@ function frecuencias() {
       try { filas.push(JSON.parse(l)); } catch { /* línea dañada: se ignora */ }
     }
   }
-  const esRec = (x) => { const a = /20(\d\d)/.exec(x.examen || ''); return a && Number(a[1]) >= 24; };
-  const vistosEx = {};
+  const anio = (x) => { const a = /20(\d\d)/.exec(x.examen || ''); return a ? 2000 + Number(a[1]) : 0; };
+  const esRec = (x) => anio(x) >= 2024;
+  // "I y IV", "III-IV", "I-II" → ['I','IV'], …
+  const areasDe = (x) => [...new Set(String(x.area || '').toUpperCase().match(/\b(III|II|IV|I|V)\b/g) || [])];
+  const vistosEx = {}, vistosA = {}, exArea = {}, cuenta = {};
   for (const x of filas) {
     if (!x.tema || !TEMAS.has(x.tema)) continue;
     const ex = `${x.examen}|${x.area}`;
@@ -467,6 +482,21 @@ function frecuencias() {
     p.n++; if (esRec(x)) p.rec++;
     const k = `${x.tema}|${ex}`;
     if (!vistosEx[k]) { vistosEx[k] = 1; p.ex++; if (esRec(x)) p.exRec++; }
+    const bloque = x.bloque === 'LIT' ? 'COM' : x.bloque;
+    (cuenta[ex] ||= { MAT: 0, COM: 0, RM: 0, RV: 0, examen: x.examen, orden: anio(x) * 10 + (/20\d\d-II/.test(x.examen) ? 2 : /20\d\d-I\b/.test(x.examen) ? 1 : 0), anio: anio(x) })[bloque] = (cuenta[ex][bloque] || 0) + 1;
+    for (const a of areasDe(x)) {
+      (exArea[a] ||= new Set()).add(ex);
+      const pa = (porArea[x.tema] ||= {})[a] ||= [0, 0];
+      pa[0]++;
+      if (!vistosA[`${k}|${a}`]) { vistosA[`${k}|${a}`] = 1; pa[1]++; }
+    }
   }
-  return { porTema, examenes: examenes.size, recientes: recientes.size };
+  // Formato del examen por área: bloques del examen más reciente de esa área.
+  // Los exámenes 2020-2023 tenían 50 preguntas; se llevan a 80 y se marcan como estimados.
+  for (const a of Object.keys(exArea)) {
+    const ult = [...exArea[a]].map(ex => cuenta[ex]).sort((p, q) => q.orden - p.orden)[0];
+    const corto = ult.anio >= 2020 && ult.anio <= 2023, f = corto ? 1.6 : 1;
+    areas[a] = { ex: exArea[a].size, base: ult.examen, estimado: corto, formato: { MAT: Math.round(ult.MAT * f), COM: Math.round(ult.COM * f), RM: Math.round(ult.RM * f), RV: Math.round(ult.RV * f) } };
+  }
+  return { porTema, porArea, areas, examenes: examenes.size, recientes: recientes.size };
 }

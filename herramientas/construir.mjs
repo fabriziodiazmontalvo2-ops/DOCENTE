@@ -15,7 +15,7 @@ const KATEX = path.join(AQUI, 'node_modules', 'katex', 'dist');
 fs.mkdirSync(SITIO, { recursive: true });
 console.log(execFileSync('node', [path.join(AQUI, 'compilar.mjs')], { encoding: 'utf8' }).split('\n').slice(-3).join('\n'));
 
-for (const f of ['figuras.js', 'texto.js', 'estado.js', 'app.js']) fs.copyFileSync(path.join(APP, f), path.join(SITIO, f));
+for (const f of ['figuras.js', 'texto.js', 'estado.js', 'hoja.js', 'app.js']) fs.copyFileSync(path.join(APP, f), path.join(SITIO, f));
 fs.copyFileSync(path.join(KATEX, 'katex.min.js'), path.join(SITIO, 'katex.min.js'));
 
 // KaTeX: hoja de estilos con las fuentes incrustadas (solo woff2) para no depender de otros servidores.

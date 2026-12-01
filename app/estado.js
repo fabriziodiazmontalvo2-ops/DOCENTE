@@ -9,7 +9,7 @@
   const nDia = () => Math.floor(Date.now() / DIA);
 
   function nuevo() {
-    return { v: 1, t: 0, perfil: { nombre: '', area: '', fecha: '' }, diag: { hecho: false, cola: null, i: 0, res: {}, fecha: '' }, temas: {}, ej: {}, sim: [], dias: {} };
+    return { v: 1, t: 0, perfil: { nombre: '', area: '', fecha: '', hoja: true }, diag: { hecho: false, cola: null, i: 0, res: {}, fecha: '' }, temas: {}, ej: {}, sim: [], dias: {} };
   }
   function sanear(d) {
     const b = nuevo();
@@ -75,9 +75,9 @@
 
     // Registra una respuesta. ayuda = vio la solución antes de responder.
     registrar(ej, correcto, ayuda) {
-      const T = E.tema(ej.tema), base = T.m == null ? 0.3 : T.m, nv = ej.nivel || 2;
-      if (correcto && !ayuda) T.m = base + (1 - base) * ({ 1: 0.12, 2: 0.2, 3: 0.28 }[nv]);
-      else if (!correcto) T.m = base * (1 - ({ 1: 0.3, 2: 0.22, 3: 0.12 }[nv]));
+      const T = E.tema(ej.tema), base = T.m == null ? 0.3 : T.m, nv = ej.nivel || 3;
+      if (correcto && !ayuda) T.m = base + (1 - base) * ({ 1: 0.08, 2: 0.11, 3: 0.15, 4: 0.19, 5: 0.24, 6: 0.28 }[nv] || 0.15);
+      else if (!correcto) T.m = base * (1 - ({ 1: 0.3, 2: 0.26, 3: 0.22, 4: 0.18, 5: 0.13, 6: 0.09 }[nv] || 0.2));
       else T.m = base;
       T.n++; if (correcto && !ayuda) T.ok++; T.t = Date.now();
       const prev = E.d.ej[ej.id], d = nDia();

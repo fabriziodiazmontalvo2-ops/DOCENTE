@@ -350,3 +350,45 @@ a.chip.tema { color: var(--azul); }
 #chat-form .btn { flex: none; padding: .5rem .8rem; }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* ── hoja para resolver: papel cuadriculado, plumones y borrador ── */
+.hoja { margin-top: .9rem; }
+.hoja-papel { position: relative; border: 1.500px solid var(--linea); border-radius: 10px 10px 0 0; overflow: hidden; background-color: var(--hoja);
+  background-image: linear-gradient(var(--cuadro) 1px, transparent 1px), linear-gradient(90deg, var(--cuadro) 1px, transparent 1px); background-size: 20px 20px; box-shadow: inset 3px 0 0 var(--rojo-suave); }
+.hoja-lienzo { display: block; width: 100%; height: 300px; touch-action: none; cursor: crosshair; }
+.hoja.borrando .hoja-lienzo { cursor: cell; }
+.hoja-guia { position: absolute; left: 0; right: 0; top: 44%; text-align: center; font: 400 1.050rem var(--f-mano); color: var(--tinta-2); pointer-events: none; padding: 0 1rem; }
+.hoja.con-trazos .hoja-guia { display: none; }
+.hoja-barra { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 7px 8px; border: 1.500px solid var(--linea); border-top: 0; border-radius: 0 0 10px 10px; background: var(--hoja-2); }
+.hoja-grupo { display: inline-flex; gap: 4px; align-items: center; }
+.plumon, .grosor, .hoja-btn { min-width: 40px; min-height: 40px; border-radius: 9px; border: 1.500px solid var(--linea); background: var(--hoja); cursor: pointer; display: inline-grid; place-items: center; padding: 0 .55rem; }
+.plumon { padding: 0; } .plumon svg { width: 26px; height: 26px; }
+.plumon .pl-cuerpo { fill: currentColor; } .plumon .pl-punta { fill: currentColor; opacity: .55; } .plumon .pl-tapa { fill: var(--tinta-2); }
+.pl-azul { color: var(--azul); } .pl-rojo { color: var(--rojo); } .pl-tinta { color: var(--tinta); } .pl-verde { color: var(--verde); }
+.plumon.on, .grosor.on, .hoja-btn.on { border-color: var(--tinta); box-shadow: 0 2px 0 var(--tinta); background: var(--resaltador-suave); }
+.grosor { padding: 0; } .grosor i { display: block; border-radius: 50%; background: var(--tinta); }
+.hoja-btn { font-size: .860rem; grid-auto-flow: column; gap: .3rem; }
+.hoja-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.800; stroke-linejoin: round; stroke-linecap: round; }
+
+/* ── teoría dentro del ejercicio ── */
+.teoria-ej { margin-top: 1rem; border: 1.500px solid var(--azul); border-radius: 12px; padding: .7rem .9rem .5rem; background: var(--azul-suave); }
+.teoria-ej .etiqueta { color: var(--azul); margin-bottom: .4rem; }
+.teo-item { background: var(--hoja); border: 1.500px solid var(--linea); border-radius: 9px; margin-top: 6px; }
+.teo-item summary { cursor: pointer; padding: .55rem .8rem; font-weight: 700; display: flex; flex-wrap: wrap; gap: .3rem .7rem; align-items: center; min-height: 44px; }
+.teo-item .clave { font: 700 .740rem var(--f-texto); background: var(--resaltador); color: var(--sobre-resaltador); padding: .1rem .5rem; border-radius: 6px; }
+.teo-c { padding: 0 .9rem .7rem; font-size: .960em; min-width: 0; }
+.teo-c ul, .teo-c ol { padding-left: 1.250rem; }
+
+/* ── escalera de niveles ── */
+.escalera { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; align-items: end; margin-top: .4rem; }
+.rung { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 1px; border: 1.500px solid var(--linea); border-radius: 9px 9px 4px 4px; background: var(--hoja); cursor: pointer; padding: .35rem .15rem; min-width: 0; }
+.rung:nth-child(1) { min-height: 56px; } .rung:nth-child(2) { min-height: 64px; } .rung:nth-child(3) { min-height: 72px; } .rung:nth-child(4) { min-height: 80px; } .rung:nth-child(5) { min-height: 88px; } .rung:nth-child(6) { min-height: 96px; }
+.rung .r-n { font: 700 1.150rem var(--f-mano); color: var(--rojo); line-height: 1; }
+.rung .r-t { font-size: .720rem; font-weight: 700; text-align: center; line-height: 1.15; overflow-wrap: anywhere; }
+.rung .r-c { font-size: .680rem; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.rung.sup { background: var(--verde-suave); border-color: var(--verde); } .rung.sup .r-n { color: var(--verde); }
+.rung.on { border-color: var(--tinta); background: var(--resaltador); color: var(--sobre-resaltador); box-shadow: 0 3px 0 var(--tinta); }
+.rung.on .r-n, .rung.on .r-c { color: var(--sobre-resaltador); }
+.rung[disabled] { opacity: .5; cursor: default; }
+.chip.nivel-1, .chip.nivel-2 { color: var(--verde); } .chip.nivel-3, .chip.nivel-4 { color: var(--azul); } .chip.nivel-5, .chip.nivel-6 { color: var(--rojo); }
+.areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: .8rem; }

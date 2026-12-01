@@ -56,7 +56,11 @@ Si no existe un atajo real, omite @fast: no inventes uno.
 
 Reglas:
 - `id` único en todo el proyecto. Banco real: `uncp-<examen>-<area>-p<NN>` (ej. `uncp-2027-1s-a1-p01`).
-- `nivel`: 1 = base, 2 = nivel examen, 3 = examen difícil.
+- `nivel` en lecciones y en el banco: 1 = base, 2 = nivel examen, 3 = examen difícil. El compilador los
+  reparte en la escalera de 6 peldaños que ve el alumno (1 fácil, 2 medio fácil, 3 medio, 4 medio fuerte,
+  5 fuerte, 6 muy fuerte): los de una lección, del 1 al 5 según su orden; los del banco, en 3, 4 y 5.
+- Los ejercicios de refuerzo de `contenido/ejercicios/<tema>.md` (solo bloques `@ejercicio`, con `tema:`)
+  usan directamente la escala de 1 a 6. Ahí van los «muy fuertes» (nivel 6): más difíciles que el examen.
 - `src`: solo para preguntas REALES de examen, copiadas fielmente. Ejercicios propios no llevan `src`.
 - Siempre 5 alternativas `A)`–`E)` y una sola correcta. `@ans` es la letra.
 - En Comunicación / Razonamiento Verbal: `@trad` = análisis paso a paso (incluye por qué fallan las

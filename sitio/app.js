@@ -26,7 +26,7 @@
   const EJ = {}, LECT = Object.assign({}, IDX.lecturas || {});
   for (const e of IDX.diag || []) EJ[e.id] = e;
 
-  const ui = { ej: {}, etapa: {}, ses: null, sim: null, profe: null, chat: { abierto: false, msgs: [], ctx: null, ocupado: false, ctl: null }, confirmar: null, diagModo: 'rapido', diagBloques: { matematica: true, comunicacion: true } };
+  const ui = { ej: {}, etapa: {}, rung: {}, ses: null, sim: null, profe: null, chat: { abierto: false, msgs: [], ctx: null, ocupado: false, ctl: null }, confirmar: null, diagModo: 'rapido', diagBloques: { matematica: true, comunicacion: true } };
 
   // ───────────────────────── utilidades ─────────────────────────
   const ICO = {
@@ -51,7 +51,7 @@
   const ico = (n, cls) => `<svg class="ico ${cls || ''}" viewBox="0 0 24 24" aria-hidden="true">${ICO[n] || ''}</svg>`;
   const pct = (x) => Math.round((x || 0) * 100);
   const mezclar = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
-  const NIVEL = { 1: 'Base', 2: 'Nivel examen', 3: 'Examen difícil' };
+  const NIVEL = { 1: 'Fácil', 2: 'Medio fácil', 3: 'Medio', 4: 'Medio fuerte', 5: 'Fuerte', 6: 'Muy fuerte' };
 
   function estado(m) {
     if (m == null) return { t: 'Sin medir', c: 'nd' };
@@ -64,9 +64,19 @@
     const ks = t.curso.temas.map((x) => E.dominio(x.id)).filter((x) => x != null);
     return ks.length ? ks.reduce((a, b) => a + b, 0) / ks.length * 0.9 : 0.25;
   }
+  const areaInfo = () => { const a = E.d.perfil.area; return (a && IDX.areas && IDX.areas[a]) || null; };
+  // Bloques del examen según el área del alumno (por defecto, el Área I).
+  function formato() {
+    const A = areaInfo() || (IDX.areas || {}).I || null;
+    const f = Object.assign({ MAT: 13, COM: 6, RM: 18, RV: 12 }, A && A.formato);
+    const letras = f.COM + f.RV;
+    if (f.RV < letras * 0.25 || f.COM < letras * 0.15) { f.RV = Math.round(letras * 0.55); f.COM = letras - f.RV; }
+    return FORMATO.map((b) => Object.assign({}, b, { n: f[b.id] || 0 })).filter((b) => b.n > 0);
+  }
   function peso(t) {
-    const f = t.frec || {}, ex = IDX.examenes || 1, rec = IDX.recientes || 0;
-    const w = rec ? 0.6 * (f.exRec || 0) / rec + 0.4 * (f.ex || 0) / ex : (f.ex || 0) / ex;
+    const f = t.frec || {}, ex = IDX.examenes || 1, A = areaInfo(), a = E.d.perfil.area;
+    let w = (f.ex || 0) / ex;
+    if (A && A.ex >= 2) { const wa = ((t.fa && t.fa[a]) || [0, 0])[1] / A.ex; w = A.ex >= 5 ? 0.8 * wa + 0.2 * w : 0.5 * wa + 0.5 * w; }
     return 0.2 + 0.8 * Math.min(1, w / 0.55);
   }
   function prioridad(t) {
@@ -75,13 +85,15 @@
     return peso(t) * (1 - m);
   }
   function frecTexto(t) {
-    const f = t.frec || {};
+    const f = t.frec || {}, A = areaInfo(), a = E.d.perfil.area;
     if (!IDX.examenes || t.curso.id === 'nv') return '';
+    if (A && A.ex >= 2) { const fa = (t.fa && t.fa[a]) || [0, 0]; return fa[1] ? `En el Área ${a} vino en ${fa[1]} de ${A.ex} exámenes (${fa[0]} preguntas)` : `No vino en los ${A.ex} exámenes analizados del Área ${a}`; }
     if (!f.ex) return 'Poco frecuente en los exámenes analizados';
     return `Vino en ${f.ex} de ${IDX.examenes} exámenes (${f.n} preguntas)`;
   }
   function frecNivel(t) {
-    const r = ((t.frec || {}).ex || 0) / (IDX.examenes || 1);
+    const A = areaInfo(), a = E.d.perfil.area;
+    const r = A && A.ex >= 2 ? ((t.fa && t.fa[a]) || [0, 0])[1] / A.ex : ((t.frec || {}).ex || 0) / (IDX.examenes || 1);
     return r >= 0.45 ? 3 : r >= 0.2 ? 2 : r > 0 ? 1 : 0;
   }
   const temasListos = () => Object.values(TEMAS).filter((t) => t.lista);
@@ -133,10 +145,33 @@
     </div>`;
   }
 
+  // Teoría del tema dentro del ejercicio: primero las tarjetas que la idea clave menciona.
+  function htmlTeoriaEj(e) {
+    const t = TEMAS[e.tema], d = t && DATOS[t.curso.id], L = d && d.temas[e.tema];
+    if (!L || (!L.teoria.length && !L.formulas)) return '<div class="teoria-ej"><p class="mini">La teoría de este tema todavía está en preparación.</p></div>';
+    const norm = (x) => String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    // Tarjetas «clave»: las que la idea clave nombra o, si no, las que comparten más palabras con el problema.
+    const idea = norm(e.idea || ''), texto = idea + ' ' + norm(e.q || '');
+    const VACIAS = new Set(['para', 'como', 'con', 'los', 'las', 'del', 'una', 'uno', 'que', 'por', 'sus', 'entre', 'desde', 'sobre', 'tema', 'basica', 'basicas', 'basico']);
+    const cl = L.teoria.map((c, i) => {
+      const pal = norm(c.t).split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !VACIAS.has(w));
+      return { c, i, exacta: idea.includes(norm(c.t)), pts: pal.length ? pal.filter((w) => texto.includes(w)).length / pal.length : 0 };
+    });
+    const mejor = Math.max(0, ...cl.map((x) => x.pts)), hayExacta = cl.some((x) => x.exacta);
+    cl.forEach((x) => { x.clave = hayExacta ? x.exacta : (mejor >= 0.34 && x.pts === mejor); });
+    if (cl.filter((x) => x.clave).length > 2) cl.forEach((x) => { x.clave = false; });
+    cl.sort((a, b) => (b.clave - a.clave) || (a.i - b.i));
+    return `<div class="teoria-ej"><span class="etiqueta">${ico('libro')} Lo que necesitas saber: ${esc(L.titulo)}</span>
+      ${cl.map((x) => `<details class="teo-item"${x.clave ? ' open' : ''}><summary><span>${esc(x.c.t)}</span>${x.clave ? '<b class="clave">Clave para este problema</b>' : ''}</summary><div class="teo-c">${rico(x.c.c)}</div></details>`).join('')}
+      ${L.formulas ? `<details class="teo-item formulario"${cl.some((x) => x.clave) ? '' : ' open'}><summary><span>Formulario del tema</span></summary><div class="teo-c">${rico(L.formulas)}</div></details>` : ''}
+      <p class="mini"><a href="#tema-${e.tema}">Abrir la lección completa</a></p></div>`;
+  }
+
   function htmlEj(e, modo) {
     const st = estEj(e.id), rev = modo === 'revision';
     const ver = rev || (modo === 'practica' && st.hecho);
     const lec = e.lectura && LECT[e.lectura];
+    const conHoja = E.d.perfil.hoja !== false && !rev;
     const opts = e.opts.map((o, i) => {
       let cls = 'opt';
       if (ver) { if (i === e.ans) cls += ' ok'; else if (i === st.sel) cls += ' mal'; else cls += ' apagada'; }
@@ -151,17 +186,21 @@
     }
     const puedeSol = modo === 'practica' || rev;
     return `<article class="ejercicio" data-ej="${esc(e.id)}" data-modo="${modo}">
-      <div class="ej-meta"><span class="chip nivel-${e.nivel}">${NIVEL[e.nivel] || ''}</span>${e.src ? `<span class="chip real">${esc(e.src)}</span>` : '<span class="chip tipo">Tipo UNCP</span>'}${modo !== 'diag' && TEMAS[e.tema] ? `<a class="chip tema" href="#tema-${e.tema}">${esc(TEMAS[e.tema].titulo)}</a>` : ''}</div>
+      <div class="ej-meta"><span class="chip nivel-${e.nivel}">Nivel ${e.nivel} · ${NIVEL[e.nivel] || ''}</span>${e.src ? `<span class="chip real">${esc(e.src)}</span>` : '<span class="chip tipo">Tipo UNCP</span>'}${modo !== 'diag' && TEMAS[e.tema] ? `<a class="chip tema" href="#tema-${e.tema}">${esc(TEMAS[e.tema].titulo)}</a>` : ''}</div>
       ${lec ? `<details class="lectura" open><summary>Lectura${lec.titulo ? ': ' + esc(lec.titulo) : ''}</summary><div class="lectura-c">${rico(lec.texto)}</div></details>` : ''}
       <div class="ej-q">${rico(e.q)}</div>
+      ${conHoja ? window.DocenteHoja.html(e.id) : ''}
       <div class="ej-opts">${opts}</div>
       ${msg}
       <div class="ej-acc">
         ${puedeSol ? `<button class="btn-foco${st.sol ? ' on' : ''}${ver && !st.sol ? ' late' : ''}" data-acc="resolver" aria-expanded="${st.sol}">${ico('foco')}<span>${st.sol ? 'Ocultar solución' : 'Resolver'}</span></button>` : ''}
+        ${puedeSol ? `<button class="btn btn-suave" data-acc="teoria" aria-expanded="${!!st.teo}">${ico('libro')} ${st.teo ? 'Ocultar teoría' : 'Teoría del tema'}</button>` : ''}
         ${puedeSol && e.pista && !st.sol ? `<button class="btn btn-suave" data-acc="pista">Dame una pista</button>` : ''}
         ${modo === 'diag' ? `<button class="btn btn-suave" data-acc="nose">No lo sé todavía</button>` : ''}
+        ${rev ? '' : `<button class="btn btn-suave" data-acc="hoja-ver">${conHoja ? 'Ocultar hoja' : 'Hoja para resolver'}</button>`}
       </div>
       ${st.pista && e.pista && !st.sol ? `<div class="pista"><span class="etiqueta">Pista</span>${rico(e.pista)}</div>` : ''}
+      ${st.teo && puedeSol ? htmlTeoriaEj(e) : ''}
       ${st.sol && puedeSol ? htmlSolucion(e, st, true) : ''}
     </article>`;
   }
@@ -183,7 +222,7 @@
     if (modo === 'ejemplo') { const p = id.split(':'), c = TEMAS[p[1]].curso.id; html = htmlEjemplo(p[1], +p[2], DATOS[c].temas[p[1]].ejemplos[+p[2]]); }
     else html = htmlEj(EJ[id], modo);
     const tmp = document.createElement('div'); tmp.innerHTML = html;
-    art.replaceWith(tmp.firstElementChild);
+    const nuevo = tmp.firstElementChild; art.replaceWith(nuevo); window.DocenteHoja.montar(nuevo);
   }
 
   function accionEj(art, acc, b) {
@@ -204,6 +243,7 @@
     if (acc === 'nose') return responderDiag(false);
     if (acc === 'resolver') { st.sol = !st.sol; if (st.sol && modo === 'practica' && !st.hecho) st.ayuda = true; if (st.sol && modo === 'ejemplo') marcarEjemploVisto(id); }
     else if (acc === 'pista') st.pista = true;
+    else if (acc === 'teoria') st.teo = !st.teo;
     else if (acc === 'tab') st.tab = b.dataset.t;
     else if (acc === 'paso') st.n[st.tab === 'fast' ? 'fast' : 'trad']++;
     else if (acc === 'todo') st.n[st.tab === 'fast' ? 'fast' : 'trad'] = 99;
@@ -214,7 +254,7 @@
 
   // ───────────────────────── sesión de práctica ─────────────────────────
   function nuevaSesion(ids, o) {
-    ids.forEach((id) => delete ui.ej[id]);
+    ids.forEach((id) => { delete ui.ej[id]; window.DocenteHoja.olvidar(id); });
     ui.ses = Object.assign({ ids, i: 0, res: {}, fin: false }, o);
   }
   function htmlSesion() {
@@ -228,7 +268,7 @@
         <h2>${ok} de ${n} sin ayuda</h2>
         <div class="tira">${s.ids.map((id, k) => `<span class="pt ${s.res[id] === 1 ? 'ok' : s.res[id] === 2 ? 'ayuda' : s.res[id] === 0 ? 'mal' : ''}" title="Ejercicio ${k + 1}"></span>`).join('')}</div>
         <p>${ok === n ? 'Excelente. Este grupo ya es tuyo.' : ok >= n * 0.6 ? 'Vas bien. Los que fallaste volverán en tu repaso.' : 'Todavía cuesta. Repasa la teoría y los ejemplos, y vuelve a intentarlo.'}</p>
-        <div class="fila">${fall.length ? `<button class="btn" data-acc="ses-fallados">${ico('repetir')} Reintentar los ${fall.length} pendientes</button>` : ''}<button class="btn btn-suave" data-acc="ses-repetir">Repetir todo</button>${s.volver ? `<a class="btn btn-suave" href="#${s.volver}">Volver</a>` : ''}</div>
+        <div class="fila">${fall.length ? `<button class="btn" data-acc="ses-fallados">${ico('repetir')} Reintentar los ${fall.length} pendientes</button>` : ''}${s.subir && ok === n ? `<button class="btn btn-primario" data-acc="rung" data-n="${s.subir.n}">Subir al nivel ${s.subir.n}: ${NIVEL[s.subir.n]} ${ico('flecha')}</button>` : ''}<button class="btn btn-suave" data-acc="ses-repetir">Repetir todo</button>${s.volver ? `<a class="btn btn-suave" href="#${s.volver}">Volver</a>` : ''}</div>
       </div></div>`;
     }
     const e = EJ[s.ids[s.i]];
@@ -244,7 +284,7 @@
       ${hecho ? `<button class="btn btn-primario" data-acc="ses-sig">${ult ? 'Ver resultados' : 'Siguiente ejercicio'} ${ico('flecha')}</button>` : `<button class="btn btn-suave" data-acc="ses-sig">Saltar ${ico('flecha')}</button>`}</div>`;
   }
   function pintarNavSesion() { const n = $('#ses-nav'); if (n) n.innerHTML = navSesion(); const t = $('.sesion .tira'); if (t && ui.ses) t.innerHTML = ui.ses.ids.map((id, k) => `<span class="pt ${ui.ses.res[id] === 1 ? 'ok' : ui.ses.res[id] === 2 ? 'ayuda' : ui.ses.res[id] === 0 ? 'mal' : ''}${k === ui.ses.i ? ' act' : ''}"></span>`).join(''); }
-  function repintarSesion() { const c = $('#sesion-caja'); if (c) { c.innerHTML = htmlSesion(); c.scrollIntoView({ block: 'start', behavior: 'smooth' }); } }
+  function repintarSesion() { const c = $('#sesion-caja'); if (c) { c.innerHTML = htmlSesion(); window.DocenteHoja.montar(c); c.scrollIntoView({ block: 'start', behavior: 'smooth' }); } }
 
   // ───────────────────────── vistas ─────────────────────────
   const V = {};
@@ -254,6 +294,12 @@
     const dom = listos.filter((t) => (E.dominio(t.id) || 0) >= 0.7).length;
     const rep = E.pendientesRepaso().length, sig = rutaOrdenada()[0];
     const nReal = listos.reduce((a, t) => a + (t.nReal || 0), 0), nEj = Object.values(TEMAS).reduce((a, t) => a + (t.nEj || 0), 0);
+    const AR = IDX.areas || {}, A = areaInfo(), F = formato();
+    const elegirArea = d.perfil.area ? '' : `<section class="hoy"><p class="eyebrow">Tu área</p><h2>¿A qué área postulas?</h2>
+        <p>El examen cambia según el área: varía cuántas preguntas trae cada curso y qué temas se repiten más. Elige la tuya y adapto tu ruta, el diagnóstico y los simulacros.</p>
+        <div class="areas">${['I', 'II', 'III', 'IV', 'V'].map((a) => `<button class="tarjeta-btn" data-acc="area" data-a="${a}"><strong>Área ${a}</strong><span>${AR[a] ? AR[a].ex + ' exámenes analizados' : 'Sin exámenes analizados'}</span></button>`).join('')}</div>
+        <p class="mini">Tu carrera figura con su área en el prospecto de admisión. Puedes cambiarla después en Ajustes.</p></section>`;
+    const fichaArea = d.perfil.area && A ? `<p class="mini">Área ${d.perfil.area}: de las 80 preguntas del examen, ${F.map((b) => b.n + ' son de ' + b.nombre.toLowerCase()).join(', ')}${A.estimado ? ' (estimado a partir del ' + esc(A.base) + ')' : ''}. Tu ruta prioriza lo que más se repite en los ${A.ex} exámenes analizados de tu área. <a href="#ajustes">Cambiar</a></p>` : '';
     let paso;
     if (!d.diag.hecho) {
       const enCurso = d.diag.cola && d.diag.cola.length;
@@ -276,10 +322,12 @@
       }).join('')}</div></section>`;
     }).join('');
     return `<header class="portada">
-        <p class="eyebrow">Docente UNCP${dias != null && dias >= 0 ? ` · faltan ${dias} día${dias === 1 ? '' : 's'} para tu examen` : ''}</p>
+        <p class="eyebrow">Docente UNCP${d.perfil.area ? ' · Área ' + d.perfil.area : ''}${dias != null && dias >= 0 ? ` · faltan ${dias} día${dias === 1 ? '' : 's'} para tu examen` : ''}</p>
         <h1>${d.perfil.nombre ? 'Hola, ' + esc(d.perfil.nombre) + '.' : 'Tu profe para ingresar a la UNCP.'}</h1>
         <p class="bajada">Matemática y Comunicación desde la base: teoría, cómo se conecta con cada ejercicio, método tradicional y método rápido. ${nEj} ejercicios resueltos paso a paso${nReal ? `, ${nReal} de exámenes reales` : ''}.</p>
+        ${fichaArea}
       </header>
+      ${elegirArea}
       ${paso}
       <section class="datos">
         <div><span class="num">${E.racha()}</span><span class="rot">${ico('llama')} días seguidos</span></div>
@@ -300,7 +348,9 @@
   // ── diagnóstico ──
   function colaDiag(modo, bloques) {
     const cola = [], porTema = {};
-    for (const e of IDX.diag || []) (porTema[e.tema] = porTema[e.tema] || {})[e.nivel >= 2 ? 'n2' : 'n1'] = e.id;
+    const grupos = {};
+    for (const e of IDX.diag || []) (grupos[e.tema] = grupos[e.tema] || []).push(e);
+    for (const tid in grupos) { const g = grupos[tid].sort((a, b) => a.nivel - b.nivel); porTema[tid] = g.length > 1 ? { n1: g[0].id, n2: g[g.length - 1].id } : { n1: null, n2: g[0].id }; }
     for (const c of IDX.cursos) {
       if (c.bloque !== 'base' && !bloques[c.bloque]) continue;
       let ts = c.temas.filter((t) => porTema[t.id] && (porTema[t.id].n1 || porTema[t.id].n2)).map((t) => TEMAS[t.id]);
@@ -411,14 +461,32 @@
       cuerpo = `<p class="guia">En cada ejemplo fíjate primero en la <strong>idea clave</strong>: te dice qué tarjeta de teoría se usa y qué dato del enunciado lo delata. Toca el foquito y avanza paso a paso.</p>` +
         (L.ejemplos.length ? L.ejemplos.map((x, i) => htmlEjemplo(tid, i, x)).join('') : '<div class="vacio"><p>Los ejemplos resueltos de este tema están en preparación.</p></div>') +
         `<div class="fila fin-etapa"><button class="btn btn-primario" data-acc="etapa" data-e="practica">Ahora tú: practicar ${ico('flecha')}</button></div>`;
-    } else {
-      const lista = et === 'practica' ? propios : reales, clave = tid + ':' + et;
-      if (!ui.ses || ui.ses.clave !== clave) {
-        const orden = (e) => { const r = E.intento(e.id); return (r ? (r[0] === 1 ? 2000 : 1000) : 0) + (et === 'practica' ? e.nivel * 10 : 0); };
-        const ids = lista.slice().sort((a, b) => orden(a) - orden(b)).map((e) => e.id);
-        nuevaSesion(ids, { clave, titulo: et === 'practica' ? 'Práctica: ' + L.titulo : 'Preguntas reales UNCP: ' + L.titulo, volver: 'tema-' + tid, vacio: et === 'practica' ? 'Los ejercicios de práctica de este tema están en preparación.' : 'Todavía no hay preguntas de examen real de este tema en el banco.' });
+    } else if (et === 'practica') {
+      const porNivel = {}; for (const e of propios) (porNivel[e.nivel] = porNivel[e.nivel] || []).push(e);
+      const niveles = [1, 2, 3, 4, 5, 6], bien = (e) => (E.intento(e.id) || [])[0] === 1;
+      const conEj = niveles.filter((n) => porNivel[n]), sup = (n) => porNivel[n].every(bien);
+      let nv = ui.rung[tid];
+      if (!nv || !porNivel[nv]) {
+        nv = conEj.find((n) => !sup(n)) || conEj[conEj.length - 1] || 1;
+        if ((m || 0) >= 0.6) { const alto = conEj.find((n) => n >= 3 && !sup(n)); if (alto) nv = alto; }
       }
-      cuerpo = (et === 'examen' ? '<p class="guia">Estas preguntas vinieron en exámenes de admisión de la UNCP. Resuélvelas como en el examen: primero tú, después el foquito.</p>' : '') + `<div id="sesion-caja">${htmlSesion()}</div>`;
+      ui.rung[tid] = nv;
+      const clave = tid + ':practica:' + nv;
+      if (!ui.ses || ui.ses.clave !== clave) {
+        const orden = (e) => { const r = E.intento(e.id); return r ? (r[0] === 1 ? 2 : 1) : 0; };
+        const sig = conEj.find((n) => n > nv);
+        nuevaSesion((porNivel[nv] || []).slice().sort((a, b) => orden(a) - orden(b)).map((e) => e.id), { clave, titulo: 'Nivel ' + nv + ' · ' + NIVEL[nv], volver: 'tema-' + tid, subir: sig ? { n: sig } : null, vacio: 'Los ejercicios de práctica de este tema están en preparación.' });
+      }
+      cuerpo = `<div class="escalera" role="group" aria-label="Niveles de dificultad">${niveles.map((n) => { const es = porNivel[n] || [], ok = es.filter(bien).length; return `<button class="rung${n === nv ? ' on' : ''}${es.length && ok === es.length ? ' sup' : ''}" data-acc="rung" data-n="${n}"${es.length ? '' : ' disabled'}><span class="r-n">${n}</span><span class="r-t">${NIVEL[n]}</span><span class="r-c">${es.length ? ok + ' de ' + es.length : 'pronto'}</span></button>`; }).join('')}</div>
+        <p class="guia">Avanzas de lo fácil a lo más fuerte. Subes un peldaño cuando resuelves <strong>sin ayuda</strong> todos los ejercicios del nivel; también puedes tocar cualquier peldaño para practicarlo.</p>
+        <div id="sesion-caja">${htmlSesion()}</div>`;
+    } else {
+      const clave = tid + ':examen';
+      if (!ui.ses || ui.ses.clave !== clave) {
+        const orden = (e) => { const r = E.intento(e.id); return (r ? (r[0] === 1 ? 2000 : 1000) : 0) + e.nivel; };
+        nuevaSesion(reales.slice().sort((a, b) => orden(a) - orden(b)).map((e) => e.id), { clave, titulo: 'Preguntas reales UNCP: ' + L.titulo, volver: 'tema-' + tid, vacio: 'Todavía no hay preguntas de examen real de este tema en el banco.' });
+      }
+      cuerpo = '<p class="guia">Estas preguntas vinieron en exámenes de admisión de la UNCP. Resuélvelas como en el examen: primero tú, en la hoja, y después el foquito.</p>' + `<div id="sesion-caja">${htmlSesion()}</div>`;
     }
     return `<div class="leccion"><header class="lec-cab">
         <p class="eyebrow"><a href="#temas">${esc(t.curso.nombre)}</a></p>
@@ -462,23 +530,23 @@
 
   // ── simulacro ──
   const TIPOS_SIM = [
-    { id: 'completo', nombre: 'Formato UNCP', f: 1, nota: 'Las 49 preguntas de Matemática y Comunicación de un examen de 80.' },
+    { id: 'completo', nombre: 'Formato UNCP', f: 1, nota: 'Todas las preguntas de Matemática y Comunicación del examen de tu área.' },
     { id: 'medio', nombre: 'Medio examen', f: 0.5, nota: 'La mitad, con las mismas proporciones.' },
     { id: 'rapido', nombre: 'Rápido', f: 0.2, nota: 'Para un rato libre.' },
   ];
   function armarSimulacro(tipo) {
     const ids = [], bloques = [];
-    for (const b of FORMATO) {
+    for (const b of formato()) {
       const n = Math.max(1, Math.round(b.n * tipo.f));
       let pool = [];
-      for (const c of b.cursos) if (DATOS[c]) for (const tid in DATOS[c].temas) pool = pool.concat(DATOS[c].temas[tid].ejercicios.filter((e) => e.nivel >= 2 || e.src));
+      for (const c of b.cursos) if (DATOS[c]) for (const tid in DATOS[c].temas) pool = pool.concat(DATOS[c].temas[tid].ejercicios.filter((e) => e.nivel >= 3 || e.src));
       const punt = (e) => (e.src ? 0 : 2) + (E.intento(e.id) ? 1 : 0) + Math.random() * 0.9;
       const eleg = pool.map((e) => [punt(e), e]).sort((a, b) => a[0] - b[0]).slice(0, n).map((x) => x[1]);
       // las preguntas de una misma lectura van juntas
       eleg.sort((a, b) => String(a.lectura || a.id).localeCompare(String(b.lectura || b.id)));
       eleg.forEach((e) => { ids.push(e.id); bloques.push(b.id); });
     }
-    ids.forEach((id) => delete ui.ej[id]);
+    ids.forEach((id) => { delete ui.ej[id]; window.DocenteHoja.olvidar(id); });
     return { ids, bloques, i: 0, t0: Date.now(), dur: Math.round(ids.length * 135), fin: false, tipo: tipo.nombre };
   }
   function tiempoTxt(s) { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' : '') + String(m).padStart(h ? 2 : 1, '0') + ':' + String(x).padStart(2, '0'); }
@@ -502,10 +570,11 @@
   V.simulacro = function () {
     const s = ui.sim;
     if (!s) {
-      const hist = E.d.sim.slice(-5).reverse();
+      const hist = E.d.sim.slice(-5).reverse(), F = formato(), A = areaInfo();
       return `<div class="angosto"><p class="eyebrow">Entrenamiento</p><h1>Simulacro</h1>
-        <p>En el examen de la UNCP, de las 80 preguntas, unas 49 son de Matemática y Comunicación: ${FORMATO.map((b) => `${b.n} de ${b.nombre.toLowerCase()}`).join(', ')}. El simulacro respeta esa proporción y usa primero preguntas reales que aún no has visto. Sin foquito hasta el final.</p>
-        <div class="tres">${TIPOS_SIM.map((t) => { const n = FORMATO.reduce((a, b) => a + Math.max(1, Math.round(b.n * t.f)), 0); return `<button class="tarjeta-btn" data-acc="sim-ini" data-t="${t.id}"><strong>${t.nombre}</strong><span>${n} preguntas · ${Math.round(n * 135 / 60)} min. ${t.nota}</span></button>`; }).join('')}</div>
+        <p>En el examen de la UNCP${E.d.perfil.area ? ' del Área ' + E.d.perfil.area : ''}, de las 80 preguntas, unas ${F.reduce((a, b) => a + b.n, 0)} son de Matemática y Comunicación: ${F.map((b) => `${b.n} de ${b.nombre.toLowerCase()}`).join(', ')}.${A && A.estimado ? ' Es una proporción estimada a partir del examen ' + esc(A.base) + '.' : ''} El simulacro la respeta y usa primero preguntas reales que aún no has visto. Sin foquito hasta el final.</p>
+        ${E.d.perfil.area ? '' : '<p class="aviso">Aún no eliges tu área: uso el formato del Área I. <a href="#ajustes">Elegir mi área</a></p>'}
+        <div class="tres">${TIPOS_SIM.map((t) => { const n = F.reduce((a, b) => a + Math.max(1, Math.round(b.n * t.f)), 0); return `<button class="tarjeta-btn" data-acc="sim-ini" data-t="${t.id}"><strong>${t.nombre}</strong><span>${n} preguntas · ${Math.round(n * 135 / 60)} min. ${t.nota}</span></button>`; }).join('')}</div>
         ${hist.length ? `<h2>Tus últimos simulacros</h2><div class="tabla-scroll"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Aciertos</th><th>Tiempo</th></tr></thead><tbody>${hist.map((h) => `<tr><td>${esc(h.f)}</td><td>${esc(h.tipo)}</td><td>${h.ok} de ${h.n} (${pct(h.ok / h.n)} %)</td><td>${tiempoTxt(h.seg)}</td></tr>`).join('')}</tbody></table></div>` : ''}</div>`;
     }
     if (s.cargando) return cargando('Armando tu simulacro…');
@@ -618,7 +687,7 @@
     let html;
     try { html = r.startsWith('tema-') ? vistaTema(r.slice(5)) : (V[r] || V.inicio)(); }
     catch (err) { html = fallo('Algo falló al mostrar esta página.'); if (window.console) console.error(err); }
-    v.innerHTML = html;
+    v.innerHTML = html; window.DocenteHoja.montar(v);
     pintarNav(); pintarChat();
     document.title = 'Docente UNCP';
   }
@@ -627,7 +696,10 @@
 
   const ACC = {
     etapa(b) { const tid = rutaActual().slice(5); if (b.dataset.teo) E.marcar(tid, 'teo', 1); ui.etapa[tid] = b.dataset.e; pintar(); const n = $('.etapas'); if (n) n.scrollIntoView({ block: 'start' }); },
-    'ses-sig'() { const s = ui.ses; if (!s) return; if (s.i >= s.ids.length - 1) s.fin = true; else s.i++; repintarSesion(); },
+    'ses-sig'() { const s = ui.ses; if (!s) return; if (s.i >= s.ids.length - 1) { s.fin = true; if (s.subir !== undefined) { pintar(); return; } } else s.i++; repintarSesion(); },
+    rung(b) { const tid = rutaActual().slice(5); ui.rung[tid] = +b.dataset.n; ui.ses = null; pintar(); const c = $('.escalera'); if (c) c.scrollIntoView({ block: 'start' }); },
+    area(b) { E.d.perfil.area = b.dataset.a; E.guardar(); pintar(); },
+    'hoja-ver'() { E.d.perfil.hoja = E.d.perfil.hoja === false; E.guardar(); pintar(); },
     'ses-ant'() { const s = ui.ses; if (s && s.i > 0) { s.i--; repintarSesion(); } },
     'ses-repetir'() { const s = ui.ses; if (!s) return; s.ids.forEach((id) => delete ui.ej[id]); s.i = 0; s.res = {}; s.fin = false; repintarSesion(); },
     'ses-fallados'() { const s = ui.ses; if (!s) return; s.ids = s.ids.filter((id) => s.res[id] !== 1); s.ids.forEach((id) => delete ui.ej[id]); s.i = 0; s.res = {}; s.fin = false; repintarSesion(); },
@@ -661,6 +733,7 @@
     E.cargar();
     document.addEventListener('click', (ev) => {
       const b = ev.target.closest('[data-acc]'); if (!b || b.tagName === 'INPUT') return;
+      if (b.dataset.acc.startsWith('hoja-') && b.dataset.acc !== 'hoja-ver') { window.DocenteHoja.accion(b.dataset.acc, b); return; }
       const art = b.closest('[data-ej]');
       if (art && !ACC[b.dataset.acc]) return accionEj(art, b.dataset.acc, b);
       const f = ACC[b.dataset.acc]; if (f) f(b);

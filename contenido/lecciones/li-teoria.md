@@ -189,3 +189,222 @@ Tarjeta **Lenguaje literario: denotación y connotación**. Se pregunta: ¿la fr
 @fast
 Busca figuras (metáforas, personificaciones). Si hay una, el enunciado es connotativo.
 
+@ejercicio
+id: li-teoria-e01
+nivel: 1
+diag: si
+@q
+Un poeta de Huancayo escribe un poema para llorar la muerte de su abuelo. Por su tema y su género, esa composición es una:
+@opts
+A) oda
+B) elegía
+C) égloga
+D) himno
+E) fábula
+@ans B
+@idea
+Se usa la tarjeta **Los géneros literarios**. Llorar una muerte es expresar un sentimiento (género lírico) y la especie lírica que lamenta una pérdida es la elegía.
+@pista
+Piensa en el verbo: ¿el poeta alaba, enseña o llora?
+@trad
+El poema expresa dolor del propio autor: es del género **lírico**. Dentro de él, cada especie tiene un fin: la oda alaba; el himno exalta una patria o una causa; la égloga canta la vida pastoril; la elegía lamenta una muerte.
+
+Descarte: A alaba; C trata de pastores y campo; D exalta; E no es lírica, es una narración con moraleja (género didáctico).
+
+**Respuesta: elegía (B).**
+@fast
+Palabra clave → especie: «llora una muerte» → **elegía**; «alaba» → oda; «exalta» → himno.
+
+@ejercicio
+id: li-teoria-e02
+nivel: 1
+@q
+En el verso «Tus ojos son dos luceros», la figura literaria empleada es:
+@opts
+A) símil
+B) hipérbole
+C) epíteto
+D) metáfora
+E) personificación
+@ans D
+@idea
+Tarjeta **Figuras literarias de comparación y sustitución**. Se compara una cosa con otra por semejanza; la clave es si aparece o no el nexo «como».
+@trad
+El verso identifica *ojos* con *luceros* (estrellas brillantes) mediante el verbo «son». No hay nexo comparativo como «como» o «cual».
+
+Si no hay nexo, la comparación es implícita y la figura es **metáfora**.
+
+Descarte: A necesita «como»; B exagera, y aquí no hay exceso; C es un adjetivo que adorna, y aquí no hay adjetivo; E daría acciones humanas, y los luceros no hacen nada.
+
+**Respuesta: metáfora (D).**
+@fast
+«Son» o «es» uniendo dos cosas distintas, sin «como» → metáfora.
+
+@ejercicio
+id: li-teoria-e03
+nivel: 2
+@q
+Relaciona cada verso con la figura literaria que contiene.
+
+1. «Te esperé un siglo entero.»
+2. «Lo que ayer fue alegría hoy es tristeza.»
+3. «Una voz aterciopelada.»
+4. «La luna me miraba desde el cielo.»
+
+a) Personificación
+b) Sinestesia
+c) Antítesis
+d) Hipérbole
+@opts
+A) 1a, 2c, 3b, 4d
+B) 1d, 2c, 3a, 4b
+C) 1c, 2d, 3b, 4a
+D) 1d, 2b, 3c, 4a
+E) 1d, 2c, 3b, 4a
+@ans E
+@idea
+Tarjeta **Figuras literarias de comparación y sustitución** y **de construcción y contraste**. A cada verso se le hace la pregunta: ¿exagera, opone, mezcla sentidos o da vida humana?
+@trad
+1. «Te esperé un siglo entero» exagera la duración: **hipérbole (d)**.
+
+2. «Alegría» frente a «tristeza», «ayer» frente a «hoy»: ideas opuestas, **antítesis (c)**.
+
+3. «Voz» (oído) con «aterciopelada» (tacto): mezcla de sentidos, **sinestesia (b)**.
+
+4. La luna «miraba», acción humana: **personificación (a)**.
+
+Las otras alternativas cruzan las parejas: en A se intercambian 1 y 4; en B se intercambian 3 y 4; en C y D se asignan figuras que no corresponden.
+
+**Respuesta: 1d, 2c, 3b, 4a (E).**
+@fast
+Palabra clave: «siglo» (exceso) → hipérbole; dos ideas contrarias → antítesis; dos sentidos (voz y tacto) → sinestesia; la luna que mira → personificación. Con 1d y 3b ya queda solo E.
+
+@ejercicio
+id: li-teoria-e04
+nivel: 2
+diag: si
+@q
+¿Cuántas sílabas métricas tiene el verso «Nuestras vidas son los ríos» de Jorge Manrique?
+@opts
+A) 8
+B) 7
+C) 9
+D) 6
+E) 10
+@ans A
+@idea
+Tarjeta **Verso, rima y estrofa**. Se cuentan las sílabas, se hace sinalefa donde corresponda y se revisa el acento de la última palabra.
+@trad
+Separa: Nues-tras-vi-das-son-los-rí-os. La palabra *ríos* se parte en **rí-os**, porque la tilde en la «í» rompe el diptongo (hiato): son dos sílabas.
+
+Total: 8. No hay sinalefa: ninguna palabra termina en vocal seguida de otra que empiece con vocal (*vidas son*, *son los* y *los ríos* terminan en consonante).
+
+La última palabra, *ríos*, es grave: no se suma ni se resta nada. Es un **octosílabo**.
+
+**Respuesta: 8 (A).**
+@fast
+Cuenta golpe a golpe con las palmas: Nues-tras-vi-das-son-los-rí-os. El truco está en que *ríos* son dos golpes (hiato).
+
+@ejercicio
+id: li-teoria-e05
+nivel: 2
+@q
+Marca la especie que NO pertenece al género dramático:
+@opts
+A) Sainete
+B) Comedia
+C) Elegía
+D) Tragedia
+E) Auto sacramental
+@ans C
+@idea
+Tarjeta **Los géneros literarios**. Las especies dramáticas son las que se **representan**; la que sobra es la que expresa un sentimiento personal (lírica).
+@trad
+Sainete, comedia, tragedia y auto sacramental son obras para ser representadas, con diálogos y conflicto: son especies del género **dramático**.
+
+La **elegía** es un poema que lamenta una muerte: expresa el sentimiento del poeta y es del género **lírico**.
+
+**Respuesta: elegía (C).**
+@fast
+Busca la que «se lee a solas» y «llora»: elegía. Las demás se ven en un escenario.
+
+@ejercicio
+id: li-teoria-e06
+nivel: 2
+@q
+«Desde la ventana de mi cuarto vi cómo don Teófilo, el panadero, cerraba su local por última vez. Nunca supe qué pensaba mientras echaba llave». El tipo de narrador es:
+@opts
+A) testigo
+B) protagonista
+C) omnisciente
+D) hablante lírico
+E) narrador en segunda persona
+@ans A
+@idea
+Tarjeta **Los géneros literarios** (tipos de narrador). Se mira la persona gramatical y de quién trata la historia.
+@trad
+El narrador usa la **primera persona** («vi», «supe»). Pero la historia no trata de él, sino de don Teófilo: el narrador solo **presencia** los hechos. Además admite que no conoce los pensamientos del panadero.
+
+Primera persona más historia ajena = narrador **testigo**.
+
+Descarte: B contaría su propia historia; C sabría lo que piensa don Teófilo y usaría la tercera persona; D es propio de la poesía; E no existe en el texto («tú»).
+
+**Respuesta: testigo (A).**
+@fast
+«Yo vi… / nunca supe…» → quien mira desde fuera y no conoce la mente del otro es **testigo**.
+
+@ejercicio
+id: li-teoria-e07
+nivel: 3
+@q
+En los versos:
+
+«Tu risa es un río de plata,
+el valle, dormido, la escucha,
+mil años esperé este día»,
+
+se reconocen, respectivamente, las figuras:
+@opts
+A) símil, personificación, hipérbole
+B) metáfora, antítesis, hipérbole
+C) metáfora, personificación, antítesis
+D) metáfora, personificación, hipérbole
+E) epíteto, sinestesia, hipérbole
+@ans D
+@idea
+Tarjetas de **figuras literarias**. Se analiza verso por verso: ¿hay «como»?, ¿una cosa hace algo humano?, ¿hay exageración u oposición?
+@trad
+Verso 1: *risa* se identifica con *río de plata* por semejanza y sin «como»: **metáfora**.
+
+Verso 2: *el valle* «escucha» y está «dormido», acciones humanas dadas a un lugar: **personificación**.
+
+Verso 3: «mil años» esperando es una exageración de la espera: **hipérbole**.
+
+Descarte: A falla porque el primer verso no tiene «como»; B y C fallan porque no hay oposición de ideas (antítesis); E no se cumple: no hay adjetivo adornante ni mezcla de sentidos.
+
+**Respuesta: metáfora, personificación, hipérbole (D).**
+@fast
+Mira los tres verbos o palabras clave: «es» (metáfora), «escucha» + valle (personificación), «mil años» (hipérbole). Solo D reúne las tres.
+
+@ejercicio
+id: li-teoria-e08
+nivel: 3
+@q
+Una estrofa de cuatro versos de ocho sílabas cada uno, con rima consonante en el orden abba, se llama:
+@opts
+A) cuarteto
+B) redondilla
+C) serventesio
+D) cuarteta
+E) quintilla
+@ans B
+@idea
+Tarjeta **Verso, rima y estrofa**. Se cruzan dos datos: la medida del verso (arte menor o mayor) y el esquema de rima.
+@trad
+Ocho sílabas es **arte menor**. Con cuatro versos y rima abba (el primero rima con el cuarto; el segundo, con el tercero) se tiene una **redondilla**.
+
+Descarte: A y C tienen cuatro versos pero son de arte mayor (endecasílabos), y la rima del serventesio es ABAB; D es de arte menor, pero con rima abab; E tiene cinco versos.
+
+**Respuesta: redondilla (B).**
+@fast
+Regla de memoria: **minúsculas** (arte menor) y **abba** → redondilla; minúsculas y **abab** → cuarteta; **mayúsculas** ABBA → cuarteto; ABAB → serventesio.
