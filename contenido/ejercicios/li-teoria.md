@@ -68,7 +68,7 @@ Secuencia: F – V – F – V – F.
 
 **Respuesta: FVFVF (A).**
 @fast
-Dos enunciados seguros bastan: I es falsa (no hay «como») y V es falsa (oxímoron). Solo A y C empiezan con F y terminan en F... A tiene F al final y C termina en V: queda A.
+Empieza por lo seguro: I es falsa (no hay «como»: metáfora) y V es falsa (oxímoron). Quedan A, D y E. II es verdadera (9 − 2 = 7): quedan A y E. III es falsa (el soneto es de endecasílabos): queda A.
 
 @ejercicio
 id: li-teoria-r03
