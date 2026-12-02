@@ -91,7 +91,9 @@ $a + b = 4$.
 
 **Respuesta: 4 (A).**
 @fast
-Del criterio del 8 salen solo 10 candidatos. Como $22\,000 = 7 \cdot 3\,142 + 6$, hace falta que $232 + 200(b/2\ldots)$: más simple, prueba con la regla del 7 los pares $(a, b)$: $22\,232 \div 56 = 397$ exacto. Los demás candidatos dejan residuo distinto de 0.
+Del criterio del 8 quedan solo dos familias: ($a = 2$, $b$ par) y ($a = 6$, $b$ impar). Para el 7 usa restos: $\overline{a2b3a} = 10\,001a + 100b + 2\,030$, y módulo 7 es $5a + 2b + 0$. Se exige $5a + 2b \equiv 0 \pmod 7$.
+
+Con $a = 2$: $10 + 2b \equiv 0$, luego $b \equiv 2$, y $b = 2$ es par ✓. Con $a = 6$: $30 + 2b \equiv 0$, luego $b \equiv 6$, pero $b$ debe ser impar ✗. Entonces $a + b = 4$.
 
 @ejercicio
 id: ar-divisibilidad-r04
