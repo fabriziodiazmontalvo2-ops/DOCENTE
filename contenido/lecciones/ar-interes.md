@@ -95,6 +95,32 @@ Si la tasa es anual pero la capitalización es más frecuente, se divide la tasa
 
 > **Ejemplo:** S/ 10 000 al 20 % anual capitalizable semestralmente durante 1 año. Cada semestre $i = 10\,\%$ y hay $n = 2$ periodos: $M = 10000 \cdot 1{,}1^2 = 12100$. Con interés simple habría sido 12 000.
 
+@teoria Regla de descuento
+Una **letra de cambio** es un documento que promete pagar una cantidad en una fecha futura. Si la cobras **antes** del vencimiento, el banco te paga menos: te **descuenta** parte del dinero.
+
+- **Valor nominal** $V_n$: lo que dice la letra (lo que se pagaría el día del vencimiento).
+- **Valor actual** $V_a$: lo que recibes hoy.
+- **Descuento** $D$: lo que te quitan, $D = V_n - V_a$.
+- $r\,\%$ es la tasa y $t$ el tiempo que falta para el vencimiento (misma unidad, como en el interés simple).
+
+Hay dos formas de calcularlo:
+
+| | Descuento comercial (externo) | Descuento racional (interno) |
+|---|---|---|
+| Se calcula sobre | el valor **nominal** | el valor **actual** |
+| Fórmula | $D_c = \dfrac{V_n \cdot r \cdot t}{100}$ | $D_r = \dfrac{V_a \cdot r \cdot t}{100}$ |
+| Valor actual | $V_a = V_n - D_c$ | $V_a = V_n - D_r = \dfrac{V_n}{1 + \frac{r\,t}{100}}$ |
+
+> **Ejemplo:** letra de S/ 2 100 que vence en 6 meses, tasa 10 % anual ($r\,t = 10 \cdot 0{,}5 = 5$). Comercial: $D_c = 2100 \cdot \dfrac{5}{100} = 105$ y recibes $1995$. Racional: $D_r = \dfrac{2100 \cdot 5}{105} = 100$ y recibes $2000$.
+
+El descuento comercial siempre es **mayor** que el racional, porque se calcula sobre una cantidad mayor ($V_n > V_a$). Entre ambos se cumple:
+
+$$D_c = D_r\left(1 + \frac{r\,t}{100}\right) \qquad D_c - D_r = \frac{D_c \cdot D_r}{V_n} \qquad V_n = \frac{D_c \cdot D_r}{D_c - D_r}$$
+
+> **Ejemplo:** con los datos anteriores, $D_c - D_r = 5$ y $\dfrac{105 \cdot 100}{2100} = 5$. Además $V_n = \dfrac{105 \cdot 100}{5} = 2100$.
+
+> **Ojo:** si el enunciado dice «descuento» sin más, es el **comercial**. El racional se nombra: «descuento racional» o «interno».
+
 @formulas
 - $I = \dfrac{C\,r\,t}{100}$ (tasa y tiempo en la misma unidad); $\quad M = C + I$.
 - Tasa anual, tiempo en meses: $I = \dfrac{C\,r\,t}{1200}$; en días: $I = \dfrac{C\,r\,t}{36000}$.
@@ -102,6 +128,7 @@ Si la tasa es anual pero la capitalización es más frecuente, se divide la tasa
 - $M = C(1 + i)^n$, con $i$ y $n$ referidos al periodo de capitalización.
 - Interés compuesto $= M - C$.
 - Dos montos en tiempos $t_1 < t_2$: interés anual $= \dfrac{M_2 - M_1}{t_2 - t_1}$.
+- Descuento: $D_c = \dfrac{V_n\,r\,t}{100}$, $\;V_a = V_n - D$; $\;D_r = \dfrac{V_n\,r\,t}{100 + r\,t}$; $\;V_n = \dfrac{D_c\,D_r}{D_c - D_r}$.
 
 @errores
 - Usar una tasa **mensual** con el tiempo en años (o al revés).
@@ -341,3 +368,57 @@ Banco B (27 % anual, 1,25 años): $\dfrac{20000 \cdot 27 \cdot 1{,}25}{100} = 67
 La diferencia es $6750 - 6000 = 750$ (gana más el banco B).
 
 **Respuesta: 750 (D).** La alternativa 6 750 es el interés del banco B, no la diferencia.
+
+@ejercicio
+id: ar-interes-e09
+nivel: 2
+@q
+Para una letra de cambio, el descuento comercial es S/ 420 y el descuento racional es S/ 400. ¿Cuál es el valor nominal de la letra?
+@opts
+A) 8 000
+B) 8 820
+C) 8 400
+D) 16 800
+E) 7 980
+@ans C
+@idea
+Se aplica la tarjeta **Regla de descuento**. Los dos descuentos de la **misma** letra, con la misma tasa y el mismo tiempo, se relacionan con $V_n = \dfrac{D_c \cdot D_r}{D_c - D_r}$.
+@pista
+Primero halla la diferencia entre los dos descuentos.
+@trad
+Diferencia: $D_c - D_r = 420 - 400 = 20$.
+
+$$V_n = \frac{D_c \cdot D_r}{D_c - D_r} = \frac{420 \cdot 400}{20} = 8400$$
+
+Comprobación: $r\,t = \dfrac{100 \cdot 420}{8400} = 5$, y $D_r = \dfrac{8400 \cdot 5}{105} = 400$. Coincide.
+
+**Respuesta: S/ 8 400 (C).**
+@fast
+La diferencia (20) es el interés del descuento racional: $20 = 400 \cdot \dfrac{r\,t}{100}$, luego $r\,t = 5$. Entonces $D_c = V_n \cdot 0{,}05 = 420$ y $V_n = 8400$.
+
+@ejercicio
+id: ar-interes-e10
+nivel: 3
+@q
+Una letra de S/ 6 300 vence dentro de 2 meses. Se descuenta a una tasa de 30 % anual. ¿Cuántos soles más recibiría el dueño si el descuento fuera racional en lugar de comercial?
+@opts
+A) 30
+B) 315
+C) 300
+D) 15
+E) 45
+@ans D
+@idea
+Tarjeta **Regla de descuento**. Recibir más equivale a un descuento menor: se compara $D_c$ con $D_r$ y la diferencia es lo que se gana con el racional. La tasa es anual y el tiempo está en meses.
+@trad
+Producto $r\,t$: $30\,\% \cdot \dfrac{2}{12} \text{ año} = 5$.
+
+Comercial: $D_c = 6300 \cdot \dfrac{5}{100} = 315$. Recibiría $5985$.
+
+Racional: $D_r = \dfrac{6300 \cdot 5}{100 + 5} = 300$. Recibiría $6000$.
+
+Diferencia: $6000 - 5985 = 15$.
+
+**Respuesta: S/ 15 (D).** El 315 es el descuento comercial y el 300 el racional.
+@fast
+$D_c - D_r = \dfrac{D_c \cdot D_r}{V_n} = D_r \cdot \dfrac{r\,t}{100} = 300 \cdot 0{,}05 = 15$. Basta el descuento racional y el factor $\dfrac{r\,t}{100}$.

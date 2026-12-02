@@ -113,12 +113,57 @@ En un enunciado real casi siempre **conviven** varias funciones, pero una **pred
 
 > **Ojo:** un afiche con imperativos («Dona sangre, salva vidas») es **apelativo**: su finalidad es persuadir. Un afiche solo con fecha, hora y lugar es **informativo** (representativa).
 
+@teoria Comunicación no verbal y expresión oral
+Cuando hablamos en público o conversamos, el mensaje no viaja solo en las palabras. El temario oficial pide conocer los **recursos no verbales** y las **cualidades de la voz**.
+
+**Recursos no verbales**
+
+| Recurso | Qué es | Ejemplo |
+|---|---|---|
+| **Kinésica** (kinesia) | Gestos, mirada, postura, movimientos del cuerpo | Cruzar los brazos, sonreír, asentir |
+| **Proxémica** (proxemia) | Uso de la distancia y el espacio | Acercarse a un amigo, mantener distancia con un jefe |
+| **Recursos paralingüísticos** | Sonidos que acompañan a las palabras sin ser palabras | Suspiros, risas, carraspeo, un «mmm» |
+
+**Cualidades de la voz**
+
+| Cualidad | Qué es | Ejemplo |
+|---|---|---|
+| **Tono** | Altura de la voz: grave o agudo | Voz grave de un locutor |
+| **Intensidad** | Volumen: fuerte o débil | Subir la voz para dar una orden |
+| **Extensión o duración** | Tiempo que dura la emisión: ritmo, rapidez, pausas | Hablar despacio al dar una indicación |
+| **Timbre** | Color propio de cada voz; permite **reconocer a la persona** | Reconoces a tu mamá por teléfono |
+
+**El silencio** también comunica: puede indicar respeto, duda, desacuerdo o énfasis (la pausa antes de la idea clave).
+
+> **Ejemplo:** una expositora baja la voz y hace una pausa antes de dar el dato más importante. Usa la **intensidad** y el **silencio** para llamar la atención.
+
+> **Truco:** pregunta **qué cambia**: si cambia el cuerpo o el rostro, es kinésica; si cambia la distancia, es proxémica; si cambia cómo suena la voz, es una cualidad de la voz (altura = tono, volumen = intensidad, duración = extensión, «color» = timbre).
+
+**Comunicación formal e informal**
+
+| Tipo | Rasgos | Ejemplos |
+|---|---|---|
+| **Formal** | Planificada, lenguaje cuidado, roles claros | Una exposición, una entrevista de trabajo, un oficio |
+| **Informal** | Espontánea, lenguaje coloquial, confianza | Una charla entre amigos, un mensaje de WhatsApp |
+
+**Medios de comunicación**
+
+| Medio | Canal | Rasgo |
+|---|---|---|
+| **Radio** | Sonido (oral) | Llega a mucha gente; no hay imagen |
+| **Televisión** | Sonido e imagen (audiovisual) | Combina palabra, imagen y movimiento |
+| **Redes sociales** | Digital (texto, imagen, audio y video) | Permiten respuesta inmediata: son **bidireccionales** |
+
+> **Ojo:** la radio, la televisión y las redes sociales son **medios de masas**: un emisor llega a muchos receptores. En las redes, además, cualquier receptor puede convertirse en emisor.
+
 @formulas
 - Elementos: emisor, receptor, mensaje, código, canal, contexto, referente, ruido, retroalimentación.
 - Comunicación según número de participantes: intrapersonal, interpersonal, de masas.
 - Otros pares: directa/indirecta, unidireccional/bidireccional, vertical/horizontal, verbal/no verbal.
 - No verbal: kinesia (gestos), proxemia (distancia), paralingüística (voz).
 - Función = elemento al que se orienta el mensaje: referente → representativa; emisor → expresiva; receptor → apelativa; canal → fática; código → metalingüística; mensaje → poética.
+- Cualidades de la voz: tono (altura), intensidad (volumen), extensión o duración (tiempo), timbre (color propio). El silencio también comunica.
+- Comunicación formal (planificada, lenguaje cuidado) e informal (espontánea, coloquial). Medios: radio (sonido), televisión (sonido e imagen), redes sociales (bidireccionales).
 - Fórmulas de distancia (Hall): íntima hasta 45 cm; personal hasta 1,20 m; social hasta 3,60 m; pública más allá.
 
 @errores
@@ -420,3 +465,62 @@ No hay saludo ni «¿me escuchan?», así que no hay función fática; tampoco h
 **Respuesta: apelativa y metalingüística (A).**
 @fast
 Busca el verbo en imperativo («anoten»): apelativa. Busca la definición de un término lingüístico: metalingüística. Solo A reúne las dos.
+
+@ejercicio
+id: co-comunicacion-e09
+nivel: 2
+@q
+Una expositora habla con voz fuerte al presentar la idea principal y hace una pausa de dos segundos antes de la conclusión. ¿Qué cualidad de la voz y qué recurso utiliza?
+@opts
+A) tono y proxemia
+B) intensidad y silencio
+C) timbre y kinesia
+D) extensión y proxemia
+E) tono y kinesia
+@ans B
+@idea
+Tarjeta **Comunicación no verbal y expresión oral**. «Voz fuerte» es volumen (intensidad); la pausa antes de la conclusión es silencio con valor expresivo.
+@pista
+¿Qué cualidad se mide como fuerte o débil?
+@trad
+«Voz fuerte» se refiere al **volumen**: es la **intensidad**.
+
+«Una pausa de dos segundos» es un **silencio** que da énfasis a lo que viene.
+
+Descarte: el tono es la altura (grave o agudo), el timbre es el color propio de la voz, la extensión es la duración de lo que se dice; la proxemia mide distancias y la kinesia son gestos, y el enunciado no menciona ni distancia ni gestos.
+
+**Respuesta: intensidad y silencio (B).**
+@fast
+Fuerte o débil = intensidad. Pausa = silencio. Solo B reúne ambos.
+
+@ejercicio
+id: co-comunicacion-e10
+nivel: 3
+@q
+Indica verdadero (V) o falso (F):
+
+I. El timbre permite reconocer a una persona por su voz.
+II. La radio es un medio audiovisual.
+III. Las redes sociales permiten una comunicación bidireccional.
+IV. Mirar a los ojos mientras se escucha es un recurso proxémico.
+@opts
+A) VVFF
+B) VFVV
+C) FFVF
+D) VFVF
+E) VVVF
+@ans D
+@idea
+Tarjeta **Comunicación no verbal y expresión oral**. Se contrasta cada afirmación con la tabla de cualidades de la voz, de medios y de recursos no verbales.
+@trad
+**I.** El timbre es el color propio de cada voz. **Verdadero.**
+
+**II.** La radio solo transmite sonido; el medio audiovisual es la televisión. **Falso.**
+
+**III.** En las redes sociales el receptor puede responder de inmediato. **Verdadero.**
+
+**IV.** La mirada es un gesto: pertenece a la **kinésica**, no a la proxemia (que estudia la distancia). **Falso.**
+
+**Respuesta: VFVF (D).**
+@fast
+Dos trampas clásicas: radio ≠ audiovisual (II) y mirada ≠ proxemia (IV). Con II y IV falsas solo queda D.

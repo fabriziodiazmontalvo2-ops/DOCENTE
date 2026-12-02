@@ -141,12 +141,55 @@ Según su **formato**, los textos se clasifican (clasificación usada en pruebas
 
 > **Ejemplo:** el horario de buses Huancayo-Lima es una **tabla**: texto discontinuo. Una noticia sobre el aumento del precio de la papa con un gráfico de barras es un texto **mixto**.
 
+@teoria Marcadores textuales, deixis y el párrafo
+**Marcadores textuales.** Son palabras o expresiones que **guían la lectura**. El temario oficial reconoce cuatro clases, además de los **conectores** (relaciones lógicas como causa, consecuencia u oposición, vistos en la tarjeta anterior):
+
+| Marcador | Qué hace | Ejemplos |
+|---|---|---|
+| **Ordenador** | Organiza el texto: inicio, continuación, cierre | primero, en primer lugar, por un lado... por otro, finalmente |
+| **Operador** | Refuerza o concreta el argumento | por ejemplo, en particular, de hecho, en realidad |
+| **Reformulador** | Repite la idea con otras palabras, la rectifica o la resume | es decir, o sea, mejor dicho, en resumen |
+| **Digresor** | Introduce un comentario lateral, fuera del hilo principal | por cierto, a propósito, dicho sea de paso |
+
+> **Ejemplo:** «Primero, repasa los apuntes; **es decir**, lee tu cuaderno; **por cierto**, mañana hay práctica.» *Primero* ordena; *es decir* reformula; *por cierto* digresiona.
+
+> **Ojo:** los conectores **relacionan lógicamente** dos ideas (porque, sin embargo); los marcadores **organizan, explican o desvían** el discurso. Algunos textos llaman «conector de ejemplificación» a *por ejemplo*; aquí se ubica entre los operadores.
+
+**Deixis.** Son palabras que **señalan** la persona, el lugar o el momento de la comunicación. Solo se entienden si conoces la situación.
+
+| Deixis | Señala | Ejemplos |
+|---|---|---|
+| **Personal** | Quién habla o escucha | yo, tú, nosotros, me, mi, tu |
+| **Espacial** | El lugar | aquí, allí, acá, este, ese, aquel |
+| **Temporal** | El momento | ahora, hoy, ayer, mañana, antes, entonces |
+
+> **Ejemplo:** «**Yo** te espero **aquí** **mañana**»: *yo* (personal), *aquí* (espacial), *mañana* (temporal). Sin saber quién habla, dónde y cuándo, no sabes a quién ni a qué se refiere.
+
+> **Ojo:** la anáfora y la catáfora remiten a otra parte **del texto**; la deixis remite a la **situación** de comunicación.
+
+**El párrafo.** Es un conjunto de oraciones sobre una idea principal; termina en punto y aparte. Tiene una **oración temática** (idea principal) y **oraciones de apoyo** (ideas secundarias).
+
+| Clasificación | Clase | Cómo es |
+|---|---|---|
+| **Por su función** | **Introductorio** | Presenta el tema |
+| | **De desarrollo** | Explica y da razones o ejemplos |
+| | **De transición** | Enlaza dos partes del texto |
+| | **De conclusión** | Cierra y resume |
+| **Por la ubicación de la idea principal** | **Deductivo** (analizante) | La idea principal va **al inicio**; luego se explica |
+| | **Inductivo** (sintetizante) | La idea principal va **al final**, tras los detalles |
+
+> **Ejemplo:** «Las heladas dañan los cultivos. Queman las hojas de la papa, secan el maíz y matan las plántulas.» La idea principal va primero: párrafo **deductivo**. Si se escribe al revés (detalles y, al final, «Las heladas dañan los cultivos»), es **inductivo**.
+
+> **Truco:** para ubicar la idea principal, pregunta «¿qué enunciado resume a todos los demás?» y mira si está **al principio** (deductivo) o **al final** (inductivo).
+
 @formulas
 - Propiedades: coherencia (sentido), cohesión (enlaces formales), adecuación (registro).
 - Referentes: anáfora (remite atrás), catáfora (anuncia lo que sigue), elipsis (omite), sustitución léxica (reemplaza).
 - Conectores: adición, oposición, causa, consecuencia, condición, concesión, finalidad, ejemplificación, reformulación, orden.
 - Tipos de texto: narrativo (cuenta), descriptivo (cómo es), expositivo (explica), argumentativo (convence), instructivo (indica pasos).
 - Especies descriptivas: topografía, prosopografía, etopeya, retrato, zoografía, cronografía.
+- Marcadores: ordenadores (primero), operadores (por ejemplo), reformuladores (es decir), digresores (por cierto). Deixis: personal (yo), espacial (aquí), temporal (ahora).
+- Párrafo: introductorio, de desarrollo, de transición, de conclusión; deductivo (idea principal al inicio) e inductivo (al final).
 - Estructura: tema → idea principal → ideas secundarias.
 - Según el formato: continuo, discontinuo, mixto.
 
@@ -426,3 +469,63 @@ E) Un ensayo en párrafos es **continuo**. Incorrecta.
 **Respuesta: la D.**
 @fast
 «Mixto» necesita dos ingredientes: párrafos **y** gráfico o tabla. Solo D tiene ambos.
+
+@ejercicio
+id: co-texto-e09
+nivel: 2
+@q
+En «Mañana vengo aquí con mis amigos», las palabras *mañana*, *aquí* y *mis* son, respectivamente, deixis:
+@opts
+A) temporal, espacial y personal
+B) espacial, temporal y personal
+C) personal, espacial y temporal
+D) temporal, personal y espacial
+E) espacial, personal y temporal
+@ans A
+@idea
+Tarjeta **Marcadores textuales, deixis y el párrafo**. Cada palabra señala algo de la situación: el momento, el lugar o la persona.
+@pista
+Pregunta qué señala cada palabra: ¿cuándo?, ¿dónde?, ¿de quién?
+@trad
+*Mañana* señala el momento: deixis **temporal**.
+
+*Aquí* señala el lugar: deixis **espacial**.
+
+*Mis* indica a quién pertenecen los amigos (al hablante): deixis **personal**.
+
+El orden pedido es temporal, espacial y personal; solo A lo tiene.
+
+**Respuesta: A.**
+@fast
+Cuándo → temporal; dónde → espacial; de quién → personal. Ordena según el enunciado.
+
+@ejercicio
+id: co-texto-e10
+nivel: 3
+@q
+Lee el párrafo:
+
+«En el mercado de Huancayo, el precio de la papa sube en época de lluvias. El de la arveja y el del choclo también cambian con el clima. Incluso el de la carne varía, porque el transporte se dificulta. Es decir, el clima influye en lo que pagamos por los alimentos.»
+
+¿Qué alternativa es correcta?
+@opts
+A) Es deductivo, y «es decir» es un ordenador.
+B) Es inductivo, y «es decir» es un digresor.
+C) Es inductivo, y «es decir» es un reformulador.
+D) Es deductivo, y «es decir» es un reformulador.
+E) Es de transición, y «es decir» es un operador.
+@ans C
+@idea
+Tarjeta **Marcadores textuales, deixis y el párrafo**. Hay que ubicar la idea principal (inicio o final) y reconocer la clase de marcador.
+@pista
+¿Qué oración resume a las demás y dónde está?
+@trad
+Las tres primeras oraciones dan ejemplos (papa, arveja, choclo, carne). La última los resume: «el clima influye en lo que pagamos por los alimentos». La idea principal está **al final**: párrafo **inductivo**.
+
+«Es decir» repite la idea con otras palabras para resumirla: es un **reformulador**. No ordena la secuencia (ordenador), no desvía del tema (digresor) y no concreta con un caso (operador).
+
+No es de transición: no enlaza dos partes de un texto, sino que desarrolla una idea.
+
+**Respuesta: C.**
+@fast
+Idea principal al final → inductivo. «Es decir» → reformulador. Solo C tiene ambas.

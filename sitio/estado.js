@@ -9,13 +9,13 @@
   const nDia = () => Math.floor(Date.now() / DIA);
 
   function nuevo() {
-    return { v: 1, t: 0, perfil: { nombre: '', area: '', fecha: '', hoja: true }, diag: { hecho: false, cola: null, i: 0, res: {}, fecha: '' }, temas: {}, ej: {}, sim: [], dias: {} };
+    return { v: 1, t: 0, perfil: { nombre: '', area: '', fecha: '', hoja: true }, diag: { hecho: false, cola: null, i: 0, res: {}, fecha: '' }, plan: { inicio: '', semanas: 14 }, temas: {}, ej: {}, sim: [], dias: {} };
   }
   function sanear(d) {
     const b = nuevo();
     if (!d || typeof d !== 'object') return b;
     for (const k of Object.keys(b)) if (d[k] != null && typeof d[k] === typeof b[k]) b[k] = d[k];
-    b.perfil = Object.assign(nuevo().perfil, b.perfil); b.diag = Object.assign(nuevo().diag, b.diag);
+    b.perfil = Object.assign(nuevo().perfil, b.perfil); b.diag = Object.assign(nuevo().diag, b.diag); b.plan = Object.assign(nuevo().plan, b.plan);
     if (!Array.isArray(b.sim)) b.sim = [];
     return b;
   }
@@ -66,7 +66,7 @@
       E._escribiendo = false;
       if (E._pendiente) { E._pendiente = false; E.subir(); }
     },
-    reiniciar() { const p = E.d.perfil; E.d = nuevo(); E.d.perfil = p; E.guardar(); },
+    reiniciar() { const p = E.d.perfil; E.d = nuevo(); E.d.perfil = p; E.d.plan.inicio = hoy(); E.guardar(); },
 
     // ── dominio por tema ──
     tema(id) { return E.d.temas[id] || (E.d.temas[id] = { m: null, n: 0, ok: 0, t: 0 }); },

@@ -112,6 +112,25 @@ Una **tabla de doble entrada** cruza dos características y es la mejor forma de
 
 > **Ojo:** $P(A \mid B)$ **no** es $P(B \mid A)$. «Entre las mujeres, ¿qué probabilidad de aprobar?» ($\dfrac{70}{100}$) no es lo mismo que «entre los aprobados, ¿qué probabilidad de ser mujer?» ($\dfrac{70}{130}$).
 
+@teoria Esperanza matemática
+La **esperanza** (o valor esperado) es el resultado **promedio** que obtendrías si repitieras el experimento muchísimas veces. Si una variable $X$ toma los valores $x_1, x_2, \dots, x_k$ con probabilidades $p_1, p_2, \dots, p_k$ (que suman 1):
+
+$$E(X) = x_1 p_1 + x_2 p_2 + \dots + x_k p_k = \sum x_i\, p_i$$
+
+> **Ejemplo:** al lanzar un dado, $E = 1\cdot\dfrac{1}{6} + 2\cdot\dfrac{1}{6} + \dots + 6\cdot\dfrac{1}{6} = \dfrac{21}{6} = 3{,}5$. Nunca sale 3,5, pero es el promedio a la larga.
+
+**Juegos de azar.** Si $X$ es la **ganancia neta** (lo que recibes menos lo que pagas, con las pérdidas en negativo), $E(X)$ es lo que ganas en promedio por partida.
+
+- $E > 0$: el juego te favorece.
+- $E < 0$: el juego te perjudica.
+- $E = 0$: el juego es **justo**.
+
+> **Ejemplo:** pagas S/ 3 por lanzar una moneda; si sale cara recibes S/ 5, si sale sello nada. Ganancia neta: $+2$ con $\dfrac{1}{2}$ y $-3$ con $\dfrac{1}{2}$. $E = 2\cdot\dfrac{1}{2} - 3\cdot\dfrac{1}{2} = -0{,}5$. En promedio pierdes S/ 0,50 por partida.
+
+> **Truco:** el **precio justo** de un juego es la esperanza del premio: $\text{precio justo} = \sum (\text{premio}) \cdot (\text{probabilidad})$.
+
+> **Ojo:** distingue premio (lo que recibes) de ganancia neta (premio menos lo que pagaste). Si el enunciado habla de «ganancia», resta el costo.
+
 @formulas
 - $P(A) = \dfrac{n(A)}{n(\Omega)}$, con $0 \le P(A) \le 1$
 - Complemento: $P(A') = 1 - P(A)$; «al menos uno» $= 1 - P(\text{ninguno})$
@@ -121,6 +140,7 @@ Una **tabla de doble entrada** cruza dos características y es la mejor forma de
 - Independientes: $P(A \cap B) = P(A) \cdot P(B)$
 - Sin devolución: dependen; en la segunda extracción cambia el total
 - Condicional: $P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}$
+- Esperanza: $E(X) = \sum x_i\,p_i$; juego justo: $E(\text{ganancia neta}) = 0$
 
 @errores
 - Contar $(2, 5)$ y $(5, 2)$ como un solo resultado al lanzar dos dados.
@@ -392,3 +412,55 @@ $$P(\text{ciencias} \mid \text{no recibió}) = \frac{66}{160} = \frac{33}{80}$$
 **Respuesta: $\dfrac{33}{80}$ (E).** El $\dfrac{3}{10}$ es la probabilidad de no recibir **dentro de ciencias** ($\dfrac{66}{220}$): confunde $P(A \mid B)$ con $P(B \mid A)$.
 @fast
 Solo necesitas la casilla «ciencias, no recibió» y el total de «no recibió». Ciencias que no recibieron: $0{,}55 \cdot 0{,}30 = 0{,}165$ del total. Los que no recibieron son $0{,}40$. Entonces $\dfrac{0{,}165}{0{,}40} = \dfrac{33}{80}$.
+
+@ejercicio
+id: es-probabilidad-e09
+nivel: 2
+@q
+En una rifa pro fondos de un colegio de Huancayo se venden 1 000 boletos a S/ 5 cada uno. Hay un premio de S/ 1 500, dos premios de S/ 500 y cinco premios de S/ 100. Si compras un solo boleto, ¿cuál es tu ganancia esperada?
+@opts
+A) S/ 3
+B) -S/ 5
+C) -S/ 2
+D) S/ 2
+E) -S/ 3
+@ans C
+@idea
+Tarjeta **Esperanza matemática**. «Ganancia esperada» pide la esperanza de la **ganancia neta**, es decir, el premio esperado menos el precio del boleto.
+@pista
+Calcula primero cuánto se paga en premios en total y reparte entre los 1 000 boletos.
+@trad
+Premio esperado por boleto: $1500\cdot\dfrac{1}{1000} + 500\cdot\dfrac{2}{1000} + 100\cdot\dfrac{5}{1000} = 1{,}5 + 1 + 0{,}5 = 3$.
+
+Ganancia esperada: $3 - 5 = -2$.
+
+**Respuesta: -S/ 2 (C).** El S/ 3 es el premio esperado, sin restar el precio del boleto.
+@fast
+Total repartido en premios: $1500 + 2(500) + 5(100) = 3000$. Entre 1 000 boletos tocan S/ 3 por boleto; como cuesta S/ 5, en promedio se pierden S/ 2.
+
+@ejercicio
+id: es-probabilidad-e10
+nivel: 3
+@q
+En un juego se lanzan dos dados. Si la suma es 7, el jugador recibe S/ 18; si la suma es 2 o 12, recibe S/ 36; en cualquier otro caso no recibe nada. ¿Cuántos soles debe cobrar la casa por partida para que el juego sea justo?
+@opts
+A) 4
+B) 6
+C) 3
+D) 7,5
+E) 5
+@ans E
+@idea
+Tarjeta **Esperanza matemática**: un juego es justo cuando lo que se paga por jugar es igual al premio esperado. Las probabilidades salen de contar casos en los 36 resultados de dos dados (tarjeta **Dos dados, monedas y urnas**).
+@trad
+Suma 7: $(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$, es decir 6 casos: $P = \dfrac{6}{36}$.
+
+Suma 2 o 12: $(1,1)$ y $(6,6)$, es decir 2 casos: $P = \dfrac{2}{36}$.
+
+Premio esperado: $18\cdot\dfrac{6}{36} + 36\cdot\dfrac{2}{36} = 3 + 2 = 5$.
+
+El juego es justo si se cobra S/ 5.
+
+**Respuesta: S/ 5 (E).**
+@fast
+Sobre 36 casos se pagan $18 \cdot 6 + 36 \cdot 2 = 108 + 72 = 180$ soles. Por partida: $\dfrac{180}{36} = 5$.

@@ -33,6 +33,7 @@
       "id": "es", "nombre": "Estadística y probabilidad", "bloque": "matematica",
       "temas": [
         {"id": "es-estadistica", "titulo": "Estadística: tablas, gráficos y medidas"},
+        {"id": "es-dispersion", "titulo": "Medidas de dispersión y de posición"},
         {"id": "es-conteo", "titulo": "Análisis combinatorio"},
         {"id": "es-probabilidad", "titulo": "Probabilidad"}
       ]
@@ -45,6 +46,7 @@
         {"id": "al-productos", "titulo": "Productos notables"},
         {"id": "al-division", "titulo": "División algebraica y cocientes notables"},
         {"id": "al-factorizacion", "titulo": "Factorización"},
+        {"id": "al-radicacion", "titulo": "Fracciones algebraicas, radicación y racionalización"},
         {"id": "al-binomio", "titulo": "Factorial y binomio de Newton"},
         {"id": "al-ecuaciones", "titulo": "Ecuaciones lineales y cuadráticas"},
         {"id": "al-sistemas", "titulo": "Sistemas de ecuaciones, matrices y determinantes"},
@@ -65,6 +67,7 @@
         {"id": "ge-semejanza", "titulo": "Proporcionalidad y semejanza"},
         {"id": "ge-metricas", "titulo": "Relaciones métricas y teorema de Pitágoras"},
         {"id": "ge-areas", "titulo": "Áreas de regiones planas"},
+        {"id": "ge-espacio", "titulo": "Rectas, planos y poliedros"},
         {"id": "ge-solidos", "titulo": "Geometría del espacio: sólidos"},
         {"id": "ge-analitica", "titulo": "Geometría analítica"}
       ]
@@ -86,6 +89,7 @@
       "temas": [
         {"id": "rm-orden", "titulo": "Orden de información y cuadros de decisiones"},
         {"id": "rm-deduccion", "titulo": "Parentescos, verdades y mentiras, calendarios"},
+        {"id": "rm-recreativo", "titulo": "Lógica recreativa: traslados, trasvases, cerillos, monedas y dados"},
         {"id": "rm-sucesiones", "titulo": "Sucesiones, analogías y distribuciones"},
         {"id": "rm-series", "titulo": "Series y sumatorias"},
         {"id": "rm-operadores", "titulo": "Operadores matemáticos"},
@@ -97,6 +101,7 @@
         {"id": "rm-fracciones", "titulo": "Fracciones, tanques y trabajo"},
         {"id": "rm-porcentajes", "titulo": "Porcentajes en razonamiento"},
         {"id": "rm-conteo-figuras", "titulo": "Conteo de figuras"},
+        {"id": "rm-psicotecnico", "titulo": "Psicotécnico y razonamiento abstracto"},
         {"id": "rm-perimetros-areas", "titulo": "Perímetros y áreas sombreadas"},
         {"id": "rm-maxmin-certezas", "titulo": "Máximos, mínimos y certezas"},
         {"id": "rm-suficiencia", "titulo": "Suficiencia de datos"}
@@ -129,7 +134,9 @@
         {"id": "li-espanola", "titulo": "Literatura española"},
         {"id": "li-hispanoamericana", "titulo": "Literatura hispanoamericana"},
         {"id": "li-peruana-1", "titulo": "Literatura peruana: de lo quechua al realismo"},
-        {"id": "li-peruana-2", "titulo": "Literatura peruana: del modernismo a la actualidad"}
+        {"id": "li-peruana-2", "titulo": "Literatura peruana: del modernismo a la actualidad"},
+        {"id": "li-junin", "titulo": "Literatura regional de Junín"},
+        {"id": "li-obras", "titulo": "Las obras del temario oficial"}
       ]
     },
     {
@@ -141,6 +148,7 @@
         {"id": "rv-conectores", "titulo": "Conectores lógicos"},
         {"id": "rv-plan-redaccion", "titulo": "Plan de redacción y eliminación de oraciones"},
         {"id": "rv-comprension", "titulo": "Comprensión de textos"},
+        {"id": "rv-imagenes", "titulo": "Interpretación de imágenes"},
         {"id": "rv-discontinuos", "titulo": "Textos discontinuos: imágenes, infografías y gráficos"}
       ]
     }

@@ -185,7 +185,7 @@
       else msg = `<p class="veredicto mal">${ico('mal')}<span>No es la ${LETRAS[st.sel]}. La respuesta es <strong>${LETRAS[e.ans]}</strong>. Toca el foquito para ver cómo se resuelve.</span></p>`;
     }
     const puedeSol = modo === 'practica' || rev;
-    return `<article class="ejercicio" data-ej="${esc(e.id)}" data-modo="${modo}">
+    return `<article class="ejercicio${conHoja ? ' con-hoja' : ''}" data-ej="${esc(e.id)}" data-modo="${modo}">
       <div class="ej-meta"><span class="chip nivel-${e.nivel}">Nivel ${e.nivel} · ${NIVEL[e.nivel] || ''}</span>${e.src ? `<span class="chip real">${esc(e.src)}</span>` : '<span class="chip tipo">Tipo UNCP</span>'}${modo !== 'diag' && TEMAS[e.tema] ? `<a class="chip tema" href="#tema-${e.tema}">${esc(TEMAS[e.tema].titulo)}</a>` : ''}</div>
       ${lec ? `<details class="lectura" open><summary>Lectura${lec.titulo ? ': ' + esc(lec.titulo) : ''}</summary><div class="lectura-c">${rico(lec.texto)}</div></details>` : ''}
       <div class="ej-q">${rico(e.q)}</div>
@@ -262,13 +262,15 @@
     if (!s || !s.ids.length) return `<div class="vacio"><p>${esc((s && s.vacio) || 'No hay ejercicios aquí todavía.')}</p></div>`;
     if (s.fin) {
       const ok = s.ids.filter((id) => s.res[id] === 1).length, n = s.ids.length;
-      const fall = s.ids.filter((id) => s.res[id] !== 1);
+      const fall = s.ids.filter((id) => s.res[id] !== 1), R = s.rung ? infoRung(s.rung.tid, s.rung.n) : null;
+      let msg = ok === n ? 'Excelente. Este grupo ya es tuyo.' : ok >= n * 0.6 ? 'Vas bien. Los que fallaste volverán en tu repaso.' : 'Todavía cuesta. Repasa la teoría y los ejemplos, y vuelve a intentarlo.';
+      if (R) msg = R.sup ? `Nivel ${s.rung.n} superado: llevas ${R.ok} de ${R.total} resueltos sin ayuda.${R.sig ? '' : ' Llegaste al peldaño más alto de este tema.'}` : `Llevas ${R.ok} de ${R.total} en este nivel; necesitas ${R.meta} sin ayuda para superarlo.`;
       return `<div class="sesion"><div class="resumen">
         <p class="eyebrow">${esc(s.titulo || 'Práctica')}</p>
         <h2>${ok} de ${n} sin ayuda</h2>
         <div class="tira">${s.ids.map((id, k) => `<span class="pt ${s.res[id] === 1 ? 'ok' : s.res[id] === 2 ? 'ayuda' : s.res[id] === 0 ? 'mal' : ''}" title="Ejercicio ${k + 1}"></span>`).join('')}</div>
-        <p>${ok === n ? 'Excelente. Este grupo ya es tuyo.' : ok >= n * 0.6 ? 'Vas bien. Los que fallaste volverán en tu repaso.' : 'Todavía cuesta. Repasa la teoría y los ejemplos, y vuelve a intentarlo.'}</p>
-        <div class="fila">${fall.length ? `<button class="btn" data-acc="ses-fallados">${ico('repetir')} Reintentar los ${fall.length} pendientes</button>` : ''}${s.subir && ok === n ? `<button class="btn btn-primario" data-acc="rung" data-n="${s.subir.n}">Subir al nivel ${s.subir.n}: ${NIVEL[s.subir.n]} ${ico('flecha')}</button>` : ''}<button class="btn btn-suave" data-acc="ses-repetir">Repetir todo</button>${s.volver ? `<a class="btn btn-suave" href="#${s.volver}">Volver</a>` : ''}</div>
+        <p>${msg}</p>
+        <div class="fila">${R && R.sup && R.sig ? `<button class="btn btn-primario" data-acc="rung" data-n="${R.sig}">Subir al nivel ${R.sig}: ${NIVEL[R.sig]} ${ico('flecha')}</button>` : ''}${R && R.quedan > 0 ? `<button class="btn${R.sup ? ' btn-suave' : ' btn-primario'}" data-acc="rung" data-n="${s.rung.n}">Otra tanda de este nivel (quedan ${R.quedan})</button>` : ''}${!R && fall.length ? `<button class="btn" data-acc="ses-fallados">${ico('repetir')} Reintentar los ${fall.length} pendientes</button>` : ''}<button class="btn btn-suave" data-acc="ses-repetir">Repetir esta tanda</button>${s.volver && !R ? `<a class="btn btn-suave" href="#${s.volver}">Volver</a>` : ''}</div>
       </div></div>`;
     }
     const e = EJ[s.ids[s.i]];
@@ -305,14 +307,18 @@
       const enCurso = d.diag.cola && d.diag.cola.length;
       paso = `<section class="hoy"><p class="eyebrow">Primer paso</p>
         <h2>${enCurso ? 'Termina tu diagnóstico' : 'Empecemos por saber cuánto sabes'}</h2>
-        <p>Antes de enseñarte, necesito ver tu nivel en cada tema. Con eso armo tu ruta: primero lo que más viene en el examen y menos dominas. Si no sabes una pregunta, marca «No lo sé todavía»: adivinar me confunde.</p>
+        <p>Antes de enseñarte, necesito ver tu nivel en cada tema. Con eso ajusto tu plan: sabré desde qué nivel empezar cada tema y qué reforzar primero. Si no sabes una pregunta, marca «No lo sé todavía»: adivinar me confunde.</p>
         <div class="fila"><a class="btn btn-primario" href="#diagnostico">${ico('diana')} ${enCurso ? 'Continuar diagnóstico' : 'Hacer el diagnóstico'}</a><a class="btn btn-suave" href="#temas">Ver todos los temas</a></div></section>`;
     } else {
-      paso = `<section class="hoy"><p class="eyebrow">Tu clase de hoy</p><ol class="clase">
+      const pl = armarPlan(), S = pl.sem[pl.actual], pend = [];
+      for (const g of ['nuevos', 'examen', 'fuerte']) for (const id of S[g]) if (!TAREA[g].hecho(id)) pend.push([g, id]);
+      const QUE = { nuevos: 'tema nuevo: teoría y niveles 1 a 3', examen: 'subir a nivel examen (niveles 4 y 5)', fuerte: 'los más fuertes (nivel 6)' };
+      const items = pend.slice(0, 3).map(([g, id], k) => `<li><div><h3>${esc(TEMAS[id].titulo)}</h3><p>${esc(TEMAS[id].curso.nombre)} · ${QUE[g]}</p></div><button class="btn${k ? '' : ' btn-primario'}" data-acc="plan-ir" data-id="${id}" data-n="${TAREA[g].n}">Estudiar</button></li>`).join('');
+      paso = `<section class="hoy"><p class="eyebrow">Semana ${S.n} de ${pl.N} · ${faseDe(pl, pl.actual)}</p><h2>Tu clase de hoy</h2><ol class="clase">
         <li class="${rep ? '' : 'listo'}"><div><h3>Repaso</h3><p>${rep ? `Tienes ${rep} ejercicio${rep > 1 ? 's' : ''} que fallaste o resolviste con ayuda. Hazlos ahora sin mirar.` : 'No tienes ejercicios pendientes de repaso. Bien.'}</p></div>${rep ? `<a class="btn" href="#repaso">Repasar</a>` : ''}</li>
-        <li><div><h3>Lección: ${sig ? esc(sig.titulo) : 'sin lecciones'}</h3><p>${sig ? esc(sig.curso.nombre) + '. ' + (frecTexto(sig) || 'Base para todo lo demás.') + ' Tu nivel: ' + estado(E.dominio(sig.id)).t.toLowerCase() + '.' : ''}</p></div>${sig ? `<a class="btn btn-primario" href="#tema-${sig.id}">Estudiar</a>` : ''}</li>
+        ${items || '<li class="listo"><div><h3>Semana completa</h3><p>Ya hiciste todo lo de esta semana. Adelanta la siguiente o haz un simulacro.</p></div><a class="btn" href="#plan">Ver el plan</a></li>'}
         <li><div><h3>Reto UNCP</h3><p>Cinco preguntas reales de exámenes pasados, de tus temas más flojos.</p></div><a class="btn" href="#reto">Empezar</a></li>
-      </ol></section>`;
+      </ol><p class="mini">Te quedan ${pend.length} tareas esta semana. <a href="#plan">Ver el plan completo</a></p></section>`;
     }
     const cursos = BLOQUES.map((b) => {
       const cs = IDX.cursos.filter((c) => c.bloque === b.id); if (!cs.length) return '';
@@ -395,7 +401,7 @@
         <p>Con tus respuestas calculé tu nivel en cada tema. Tu ruta empieza por lo que más viene en el examen y menos dominas.</p>
         <ul class="niveles">${filas}</ul>
         <h2>Empieza por aquí</h2><ol class="lista-temas">${top.map(filaTema).join('')}</ol>
-        <div class="fila"><a class="btn btn-primario" href="#ruta">${ico('ruta')} Ver mi ruta completa</a><button class="btn btn-suave" data-acc="diag-repetir">Repetir el diagnóstico</button></div></div>`;
+        <div class="fila"><a class="btn btn-primario" href="#plan">${ico('ruta')} Ver mi plan semanal</a><button class="btn btn-suave" data-acc="diag-repetir">Repetir el diagnóstico</button></div></div>`;
     }
     const nR = colaDiag('rapido', ui.diagBloques).length, nC = colaDiag('completo', ui.diagBloques).length;
     if (!nC) return `<div class="angosto"><h1>Diagnóstico</h1><div class="vacio"><p>Todavía no hay preguntas de diagnóstico cargadas.</p></div></div>`;
@@ -420,15 +426,77 @@
       <span class="estado ${es.c}">${es.t}${m != null ? ' · ' + pct(m) + ' %' : ''}</span></a></li>`;
   }
 
-  V.ruta = function () {
-    const ord = rutaOrdenada(), pend = ord.filter((t) => (E.dominio(t.id) || 0) < 0.7), dom = ord.filter((t) => (E.dominio(t.id) || 0) >= 0.7);
-    return `<div class="angosto"><p class="eyebrow">Tu plan</p><h1>Ruta de estudio</h1>
-      <p>El orden se recalcula con cada ejercicio que resuelves: sube lo que más viene en el examen y todavía no dominas.${E.d.diag.hecho ? '' : ' Aún no haces el diagnóstico, así que por ahora se ordena solo por frecuencia en el examen.'}</p>
-      ${E.d.diag.hecho ? '' : `<p><a class="btn" href="#diagnostico">${ico('diana')} Hacer el diagnóstico</a></p>`}
-      ${pend.length ? `<h2>Ahora</h2><ol class="lista-temas num">${pend.slice(0, 3).map(filaTema).join('')}</ol>` : '<p class="aviso">Dominas todas las lecciones disponibles. Mantén el nivel con simulacros.</p>'}
-      ${pend.length > 3 ? `<h2>Después</h2><ol class="lista-temas num" start="4">${pend.slice(3).map(filaTema).join('')}</ol>` : ''}
-      ${dom.length ? `<h2>Dominados</h2><ol class="lista-temas">${dom.map(filaTema).join('')}</ol>` : ''}</div>`;
+  // Estado de un peldaño de la escalera de un tema (el curso ya debe estar cargado).
+  function infoRung(tid, n) {
+    const t = TEMAS[tid], L = t && DATOS[t.curso.id] && DATOS[t.curso.id].temas[tid];
+    if (!L) return null;
+    const es = L.ejercicios.filter((e) => e.nivel === n), ok = es.filter((e) => (E.intento(e.id) || [])[0] === 1).length;
+    const meta = Math.min(es.length, Math.max(2, Math.ceil(es.length * 0.6)));
+    return { total: es.length, ok, meta, sup: es.length > 0 && ok >= meta, quedan: es.length - ok, sig: [2, 3, 4, 5, 6].find((k) => k > n && L.ejercicios.some((e) => e.nivel === k)) };
+  }
+
+  // Plan por semanas, como el ciclo de una academia: cada curso avanza un poco cada semana.
+  // Lo que aprendes una semana (niveles 1-3) vuelve dos semanas después a nivel examen (4-5)
+  // y cuatro semanas después en su versión más fuerte (6). Las últimas semanas son de repaso y simulacros.
+  const diasEntre = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 86400000);
+  const masDias = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const fechaCorta = (iso) => { const d = new Date(iso + 'T12:00:00'); return d.getDate() + ' ' + ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct', 'nov', 'dic'][d.getMonth()]; };
+  function armarPlan() {
+    const P = E.d.plan;
+    if (!P.inicio) { P.inicio = E.hoy(); E.guardar(); }
+    const f = E.d.perfil.fecha, conFecha = !!(f && diasEntre(P.inicio, f) > 6);
+    const N = conFecha ? Math.min(30, Math.max(2, Math.ceil(diasEntre(P.inicio, f) / 7))) : (P.semanas || 14);
+    const R = N >= 12 ? 2 : N >= 5 ? 1 : 0, W = Math.max(1, N - R), sem = [];
+    for (let k = 0; k < N; k++) sem.push({ n: k + 1, desde: masDias(P.inicio, 7 * k), hasta: masDias(P.inicio, 7 * k + 6), nuevos: [], examen: [], fuerte: [], final: k >= W });
+    for (const c of IDX.cursos) {
+      const ts = c.temas.filter((t) => t.lista);
+      ts.forEach((t, i) => {
+        const w = c.id === 'nv' ? 0 : Math.min(W - 1, Math.floor(i * W / ts.length));
+        sem[w].nuevos.push(t.id);
+        if (c.id !== 'nv') { sem[Math.min(N - 1, w + 2)].examen.push(t.id); sem[Math.min(N - 1, w + 4)].fuerte.push(t.id); }
+      });
+    }
+    const d = diasEntre(P.inicio, E.hoy());
+    return { sem, N, W, R, conFecha, actual: Math.max(0, Math.min(N - 1, Math.floor(d / 7))) };
+  }
+  const nivelTema = (id) => (E.d.temas[id] && E.d.temas[id].niv) || 0;
+  const TAREA = {
+    nuevos: { t: 'Temas nuevos', nota: 'teoría, ejemplos y niveles 1 a 3', n: 0, hecho: (id) => nivelTema(id) >= 3 || (E.dominio(id) || 0) >= 0.7 },
+    examen: { t: 'Subir a nivel examen', nota: 'niveles 4 y 5, con preguntas reales de la UNCP', n: 4, hecho: (id) => nivelTema(id) >= 5 },
+    fuerte: { t: 'Los más fuertes', nota: 'nivel 6: más difíciles que el examen', n: 6, hecho: (id) => nivelTema(id) >= 6 },
   };
+  const faseDe = (pl, k) => (k >= pl.W ? 'Repaso final y simulacros' : k < Math.ceil(pl.W * 0.45) ? 'Fundamentos' : 'Nivel examen');
+  const simEnSemana = (S) => E.d.sim.some((x) => x.f >= S.desde && x.f <= S.hasta);
+  function avanceSemana(S) {
+    let n = 0, ok = 0;
+    for (const g of ['nuevos', 'examen', 'fuerte']) for (const id of S[g]) { n++; if (TAREA[g].hecho(id)) ok++; }
+    return { n, ok };
+  }
+
+  V.plan = function () {
+    const pl = armarPlan(), dias = diasParaExamen(), act = pl.sem[pl.actual], av = avanceSemana(act);
+    const nFund = Math.ceil(pl.W * 0.45), nEx = pl.W - nFund;
+    const semanas = pl.sem.map((S, k) => {
+      const a = avanceSemana(S), hecha = a.n > 0 && a.ok === a.n;
+      const grupos = ['nuevos', 'examen', 'fuerte'].filter((g) => S[g].length).map((g) => `<div class="sem-g"><h3>${TAREA[g].t} <small>${TAREA[g].nota}</small></h3><ul class="tareas">${S[g].map((id) => { const h = TAREA[g].hecho(id), t = TEMAS[id]; return `<li><button class="tarea${h ? ' lista' : ''}" data-acc="plan-ir" data-id="${id}" data-n="${TAREA[g].n}"><span class="caja">${h ? ico('ok') : ''}</span><span class="tt"><span>${esc(t.titulo)}</span><small>${esc(t.curso.nombre)}${g === 'nuevos' ? '' : ' · tu nivel: ' + nivelTema(id)}</small></span></button></li>`; }).join('')}</ul></div>`).join('');
+      const extra = k >= 2 || S.final ? `<div class="sem-g"><h3>Además <small>para medirte</small></h3><ul class="tareas"><li><a class="tarea${simEnSemana(S) ? ' lista' : ''}" href="#simulacro"><span class="caja">${simEnSemana(S) ? ico('ok') : ''}</span><span class="tt"><span>Simulacro de la semana</span><small>${S.final ? 'formato UNCP completo' : 'medio examen o rápido'}</small></span></a></li><li><a class="tarea" href="#repaso"><span class="caja"></span><span class="tt"><span>Repaso de lo que fallaste</span><small>todos los días, 10 minutos</small></span></a></li></ul></div>` : '';
+      return `<details class="semana${k === pl.actual ? ' actual' : ''}${hecha ? ' hecha' : ''}"${k === pl.actual ? ' open' : ''}><summary><span class="sem-n">${S.n}</span><span class="sem-t">Semana ${S.n} · ${faseDe(pl, k)}${k === pl.actual ? ' · esta semana' : ''}</span><span class="sem-d">${fechaCorta(S.desde)} al ${fechaCorta(S.hasta)}</span><span class="sem-p">${a.ok} de ${a.n}</span></summary><div class="sem-c">${grupos || '<p class="mini">Semana solo de repaso y simulacros.</p>'}${extra}</div></details>`;
+    }).join('');
+    const top = rutaOrdenada().filter((t) => (E.dominio(t.id) || 0) < 0.7).slice(0, 5);
+    return `<div class="plan-v"><p class="eyebrow">Tu plan${E.d.perfil.area ? ' · Área ' + E.d.perfil.area : ''}</p><h1>Plan de ${pl.N} semanas</h1>
+      <p class="bajada">Funciona como el ciclo de una academia: cada semana avanzas un poco de cada curso. Lo que aprendes una semana (niveles 1 a 3) regresa dos semanas después a <strong>nivel examen</strong> (4 y 5, con preguntas reales de la UNCP) y cuatro semanas después en su versión <strong>más fuerte</strong> (6). ${pl.R ? 'Las ' + (pl.R === 1 ? 'última semana es' : 'dos últimas semanas son') + ' de repaso y simulacros.' : ''}</p>
+      <div class="plan-cab">
+        <div><span class="num">${act.n}<small> de ${pl.N}</small></span><span class="rot">semana actual</span></div>
+        <div><span class="num">${dias != null && dias >= 0 ? dias : '—'}</span><span class="rot">${dias != null && dias >= 0 ? 'días para tu examen' : 'pon la fecha de tu examen'}</span></div>
+        <div><span class="num">${av.ok}<small> de ${av.n}</small></span><span class="rot">tareas de esta semana</span></div>
+        <div><span class="num">${temasListos().filter((t) => nivelTema(t.id) >= 4).length}</span><span class="rot">temas ya a nivel examen</span></div>
+      </div>
+      ${pl.conFecha ? '' : `<p class="aviso">Aún no pones la fecha de tu examen: el plan dura ${pl.N} semanas desde el ${fechaCorta(E.d.plan.inicio)}. <a href="#ajustes">Poner la fecha o cambiar la duración</a></p>`}
+      <div class="fases" aria-hidden="true"><span style="--n:${nFund}" class="${pl.actual < nFund ? 'on' : ''}">Fundamentos</span>${nEx > 0 ? `<span style="--n:${nEx}" class="${pl.actual >= nFund && pl.actual < pl.W ? 'on' : ''}">Nivel examen</span>` : ''}${pl.R ? `<span style="--n:${pl.R}" class="${pl.actual >= pl.W ? 'on' : ''}">Repaso final</span>` : ''}</div>
+      ${semanas}
+      ${top.length ? `<h2>Lo que más puntos te da ahora</h2><p class="guia">Según tu diagnóstico y tus respuestas: los temas que más se repiten en el examen${E.d.perfil.area ? ' de tu área' : ''} y que menos dominas.</p><ol class="lista-temas">${top.map(filaTema).join('')}</ol>` : ''}</div>`;
+  };
+  V.ruta = function () { return V.plan(); };
 
   V.temas = function () {
     return `<div class="angosto"><p class="eyebrow">Temario</p><h1>Todos los temas</h1>
@@ -437,7 +505,7 @@
   };
 
   // ── lección ──
-  const ETAPAS = [['teoria', 'Teoría'], ['ejemplos', 'Ejemplos'], ['practica', 'Práctica'], ['examen', 'Examen UNCP']];
+  const ETAPAS = [['teoria', 'Teoría'], ['ejemplos', 'Ejemplos'], ['practica', 'Práctica']];
   function vistaTema(tid) {
     const t = TEMAS[tid];
     if (!t) return fallo('Ese tema no existe.');
@@ -446,10 +514,10 @@
     const L = d.temas[tid], T = E.tema(tid);
     const propios = L.ejercicios.filter((e) => !e.src), reales = L.ejercicios.filter((e) => e.src);
     let et = ui.etapa[tid];
-    if (!et) et = !L.teoria.length ? (reales.length ? 'examen' : 'practica') : !T.teo ? 'teoria' : !T.ej && L.ejemplos.length ? 'ejemplos' : 'practica';
+    if (!et || et === 'examen') et = !L.teoria.length ? 'practica' : !T.teo ? 'teoria' : !T.ej && L.ejemplos.length ? 'ejemplos' : 'practica';
     ui.etapa[tid] = et;
     const m = E.dominio(tid), es = estado(m);
-    const cnt = { teoria: L.teoria.length, ejemplos: L.ejemplos.length, practica: propios.length, examen: reales.length };
+    const cnt = { teoria: L.teoria.length, ejemplos: L.ejemplos.length, practica: L.ejercicios.length };
     let cuerpo = '';
     if (et === 'teoria') {
       cuerpo = (L.examen ? `<section class="asi-viene"><h2>${ico('diana')} Así lo pregunta la UNCP</h2>${rico(L.examen)}${frecTexto(t) ? `<p class="mini">${esc(frecTexto(t))}.</p>` : ''}</section>` : '') +
@@ -461,32 +529,28 @@
       cuerpo = `<p class="guia">En cada ejemplo fíjate primero en la <strong>idea clave</strong>: te dice qué tarjeta de teoría se usa y qué dato del enunciado lo delata. Toca el foquito y avanza paso a paso.</p>` +
         (L.ejemplos.length ? L.ejemplos.map((x, i) => htmlEjemplo(tid, i, x)).join('') : '<div class="vacio"><p>Los ejemplos resueltos de este tema están en preparación.</p></div>') +
         `<div class="fila fin-etapa"><button class="btn btn-primario" data-acc="etapa" data-e="practica">Ahora tú: practicar ${ico('flecha')}</button></div>`;
-    } else if (et === 'practica') {
-      const porNivel = {}; for (const e of propios) (porNivel[e.nivel] = porNivel[e.nivel] || []).push(e);
+    } else {
+      const porNivel = {}; for (const e of L.ejercicios) (porNivel[e.nivel] = porNivel[e.nivel] || []).push(e);
       const niveles = [1, 2, 3, 4, 5, 6], bien = (e) => (E.intento(e.id) || [])[0] === 1;
-      const conEj = niveles.filter((n) => porNivel[n]), sup = (n) => porNivel[n].every(bien);
+      const conEj = niveles.filter((n) => porNivel[n]), sup = (n) => infoRung(tid, n).sup;
+      let niv = 0; for (const n of conEj) { if (sup(n)) niv = n; else break; }
+      if ((T.niv || 0) !== niv) { T.niv = niv; E.guardar(); }
       let nv = ui.rung[tid];
       if (!nv || !porNivel[nv]) {
-        nv = conEj.find((n) => !sup(n)) || conEj[conEj.length - 1] || 1;
-        if ((m || 0) >= 0.6) { const alto = conEj.find((n) => n >= 3 && !sup(n)); if (alto) nv = alto; }
+        nv = conEj.find((n) => n >= (ui.rung[tid] || 0) && !sup(n)) || conEj.find((n) => !sup(n)) || conEj[conEj.length - 1] || 1;
+        if (!ui.rung[tid] && (m || 0) >= 0.6 && nv < 3) { const alto = conEj.find((n) => n >= 3 && !sup(n)); if (alto) nv = alto; }
       }
       ui.rung[tid] = nv;
       const clave = tid + ':practica:' + nv;
       if (!ui.ses || ui.ses.clave !== clave) {
-        const orden = (e) => { const r = E.intento(e.id); return r ? (r[0] === 1 ? 2 : 1) : 0; };
-        const sig = conEj.find((n) => n > nv);
-        nuevaSesion((porNivel[nv] || []).slice().sort((a, b) => orden(a) - orden(b)).map((e) => e.id), { clave, titulo: 'Nivel ' + nv + ' · ' + NIVEL[nv], volver: 'tema-' + tid, subir: sig ? { n: sig } : null, vacio: 'Los ejercicios de práctica de este tema están en preparación.' });
+        // Tanda de hasta 6: primero lo que no has resuelto; dentro de eso, los propios y luego los reales.
+        const orden = (e) => { const r = E.intento(e.id); return (r ? (r[0] === 1 ? 4 : 2) : 0) + (e.src ? 1 : 0); };
+        const lote = (porNivel[nv] || []).slice().sort((a, b) => orden(a) - orden(b)).slice(0, 6);
+        nuevaSesion(lote.map((e) => e.id), { clave, titulo: 'Nivel ' + nv + ' · ' + NIVEL[nv], volver: 'tema-' + tid, rung: { tid, n: nv }, vacio: 'Los ejercicios de práctica de este tema están en preparación.' });
       }
-      cuerpo = `<div class="escalera" role="group" aria-label="Niveles de dificultad">${niveles.map((n) => { const es = porNivel[n] || [], ok = es.filter(bien).length; return `<button class="rung${n === nv ? ' on' : ''}${es.length && ok === es.length ? ' sup' : ''}" data-acc="rung" data-n="${n}"${es.length ? '' : ' disabled'}><span class="r-n">${n}</span><span class="r-t">${NIVEL[n]}</span><span class="r-c">${es.length ? ok + ' de ' + es.length : 'pronto'}</span></button>`; }).join('')}</div>
-        <p class="guia">Avanzas de lo fácil a lo más fuerte. Subes un peldaño cuando resuelves <strong>sin ayuda</strong> todos los ejercicios del nivel; también puedes tocar cualquier peldaño para practicarlo.</p>
+      cuerpo = `<div class="escalera" role="group" aria-label="Niveles de dificultad">${niveles.map((n) => { const es = porNivel[n] || [], ok = es.filter(bien).length, nr = es.filter((e) => e.src).length; return `<button class="rung${n === nv ? ' on' : ''}${es.length && infoRung(tid, n).sup ? ' sup' : ''}" data-acc="rung" data-n="${n}"${es.length ? '' : ' disabled'}><span class="r-n">${n}</span><span class="r-t">${NIVEL[n]}</span><span class="r-c">${es.length ? ok + ' de ' + es.length : 'sin ejercicios'}${nr ? '<br>' + nr + ' de examen' : ''}</span></button>`; }).join('')}</div>
+        <p class="guia">Avanzas de lo fácil a lo más fuerte. Desde el nivel 3 aparecen <strong>preguntas reales de la UNCP</strong>: el nivel 4 es el del examen, el 5 son sus preguntas difíciles y el 6 va más allá. Superas un peldaño al resolver sin ayuda la mayoría de sus ejercicios; puedes tocar cualquiera para practicarlo.</p>
         <div id="sesion-caja">${htmlSesion()}</div>`;
-    } else {
-      const clave = tid + ':examen';
-      if (!ui.ses || ui.ses.clave !== clave) {
-        const orden = (e) => { const r = E.intento(e.id); return (r ? (r[0] === 1 ? 2000 : 1000) : 0) + e.nivel; };
-        nuevaSesion(reales.slice().sort((a, b) => orden(a) - orden(b)).map((e) => e.id), { clave, titulo: 'Preguntas reales UNCP: ' + L.titulo, volver: 'tema-' + tid, vacio: 'Todavía no hay preguntas de examen real de este tema en el banco.' });
-      }
-      cuerpo = '<p class="guia">Estas preguntas vinieron en exámenes de admisión de la UNCP. Resuélvelas como en el examen: primero tú, en la hoja, y después el foquito.</p>' + `<div id="sesion-caja">${htmlSesion()}</div>`;
     }
     return `<div class="leccion"><header class="lec-cab">
         <p class="eyebrow"><a href="#temas">${esc(t.curso.nombre)}</a></p>
@@ -582,7 +646,7 @@
       return `<div class="angosto"><p class="eyebrow">Simulacro · ${esc(s.tipo)}</p><h1>${s.ok} de ${s.ids.length} correctas (${pct(s.ok / s.ids.length)} %)</h1>
         <p>Tiempo usado: ${tiempoTxt(s.seg)} de ${tiempoTxt(s.dur)}. Tu ruta de estudio ya se actualizó con estos resultados.</p>
         <ul class="niveles">${FORMATO.filter((b) => s.porB[b.id]).map((b) => `<li><span class="curso-n">${b.nombre}</span><span class="barra"><i style="width:${pct(s.porB[b.id].ok / s.porB[b.id].n)}%"></i></span><span class="curso-d">${s.porB[b.id].ok} de ${s.porB[b.id].n}</span></li>`).join('')}</ul>
-        <div class="fila"><button class="btn btn-primario" data-acc="sim-nuevo">Hacer otro simulacro</button><a class="btn btn-suave" href="#ruta">Ver mi ruta</a></div>
+        <div class="fila"><button class="btn btn-primario" data-acc="sim-nuevo">Hacer otro simulacro</button><a class="btn btn-suave" href="#plan">Ver mi plan</a></div>
         <h2>Revisión pregunta por pregunta</h2><p class="guia">Abre el foquito en las que fallaste: ahí está el puntaje que te falta.</p>
         ${s.ids.map((id, k) => `<div class="rev"><p class="rev-n">Pregunta ${k + 1}</p>${htmlEj(EJ[id], 'revision')}</div>`).join('')}</div>`;
     }
@@ -621,10 +685,15 @@
         <label for="pf-nombre">¿Cómo te llamo?</label><input id="pf-nombre" type="text" maxlength="40" value="${esc(p.nombre)}" autocomplete="given-name">
         <label for="pf-area">Área a la que postulas</label><select id="pf-area">${['', 'I', 'II', 'III', 'IV', 'V'].map((a) => `<option value="${a}"${p.area === a ? ' selected' : ''}>${a ? 'Área ' + a : 'Aún no lo sé'}</option>`).join('')}</select>
         <label for="pf-fecha">Fecha de tu examen</label><input id="pf-fecha" type="date" value="${esc(p.fecha)}">
+        <p class="mini">Con la fecha, el plan reparte todo el temario en las semanas que te quedan. La UNCP aún no publica el cronograma del examen ordinario 2027-I; el de 2026-I fue el 14 y 15 de marzo. Si todavía no tienes fecha, usa mediados de marzo como referencia y cámbiala cuando salga la oficial.</p>
+        <label for="pf-sem">Duración del plan si no pones fecha</label><select id="pf-sem">${[8, 10, 12, 14, 16, 20].map((n) => `<option value="${n}"${(E.d.plan.semanas || 14) === n ? ' selected' : ''}>${n} semanas${n === 14 ? ' (como un ciclo semestral)' : ''}</option>`).join('')}</select>
         <div class="fila"><button class="btn btn-primario" type="submit">Guardar</button><span class="mini" id="pf-msg"></span></div>
       </form>
       <h2>Dónde se guarda tu avance</h2>
       <p>${E.remoto === 'cuenta' ? 'En tu cuenta de Claude: puedes seguir en otro dispositivo con la misma cuenta.' : E.remoto === 'conectando' ? 'Conectando con tu cuenta…' : 'Solo en este navegador. Si abres el programa dentro de Claude con tu sesión iniciada, se guarda también en tu cuenta.'}</p>
+      <h2>Tu plan</h2>
+      <p>El plan empezó el ${E.d.plan.inicio ? fechaCorta(E.d.plan.inicio) : 'día que lo abras'}. Si dejaste de estudiar unos días, puedes volver a empezar la cuenta de semanas desde hoy sin perder tu avance.</p>
+      <div class="fila"><button class="btn" data-acc="plan-reiniciar">Reiniciar las semanas desde hoy</button></div>
       <h2>Empezar de cero</h2>
       <p>Borra el diagnóstico, el dominio de cada tema y el historial. No se puede deshacer.</p>
       <div class="fila">${ui.confirmar === 'reset' ? `<span class="aviso">¿Seguro?</span><button class="btn btn-peligro" data-acc="reset-si">Sí, borrar todo mi avance</button><button class="btn btn-suave" data-acc="cancelar">Cancelar</button>` : `<button class="btn" data-acc="reset">Borrar mi avance</button>`}</div></div>`;
@@ -673,11 +742,11 @@
   }
 
   // ───────────────────────── navegación y eventos ─────────────────────────
-  const NAV = [['inicio', 'Inicio', 'casa'], ['ruta', 'Ruta', 'ruta'], ['temas', 'Temas', 'libro'], ['simulacro', 'Simulacro', 'reloj'], ['progreso', 'Progreso', 'barras']];
+  const NAV = [['inicio', 'Inicio', 'casa'], ['plan', 'Plan', 'ruta'], ['temas', 'Temas', 'libro'], ['simulacro', 'Simulacro', 'reloj'], ['progreso', 'Progreso', 'barras']];
   const rutaActual = () => (location.hash || '').replace(/^#/, '') || 'inicio';
   function pintarNav() {
     const r = rutaActual(), rep = E.pendientesRepaso().length;
-    $('#nav').innerHTML = NAV.map(([h, n, i]) => `<a href="#${h}" class="${r === h || (h === 'temas' && r.startsWith('tema-')) ? 'on' : ''}"${r === h ? ' aria-current="page"' : ''}>${ico(i)}<span>${n}</span>${h === 'inicio' && rep ? `<b class="globo">${rep}</b>` : ''}</a>`).join('') +
+    $('#nav').innerHTML = '<span class="nav-marca">Docente<br>UNCP</span>' + NAV.map(([h, n, i]) => `<a href="#${h}" class="${r === h || (h === 'plan' && r === 'ruta') || (h === 'temas' && r.startsWith('tema-')) ? 'on' : ''}"${r === h ? ' aria-current="page"' : ''}>${ico(i)}<span>${n}</span>${h === 'inicio' && rep ? `<b class="globo">${rep}</b>` : ''}</a>`).join('') +
       `<a href="#ajustes" class="nav-aj ${r === 'ajustes' ? 'on' : ''}" aria-label="Ajustes">${ico('ajustes')}<span>Ajustes</span></a>`;
   }
   function pintar() {
@@ -696,9 +765,11 @@
 
   const ACC = {
     etapa(b) { const tid = rutaActual().slice(5); if (b.dataset.teo) E.marcar(tid, 'teo', 1); ui.etapa[tid] = b.dataset.e; pintar(); const n = $('.etapas'); if (n) n.scrollIntoView({ block: 'start' }); },
-    'ses-sig'() { const s = ui.ses; if (!s) return; if (s.i >= s.ids.length - 1) { s.fin = true; if (s.subir !== undefined) { pintar(); return; } } else s.i++; repintarSesion(); },
+    'ses-sig'() { const s = ui.ses; if (!s) return; if (s.i >= s.ids.length - 1) { s.fin = true; if (s.rung) { pintar(); return; } } else s.i++; repintarSesion(); },
     rung(b) { const tid = rutaActual().slice(5); ui.rung[tid] = +b.dataset.n; ui.ses = null; pintar(); const c = $('.escalera'); if (c) c.scrollIntoView({ block: 'start' }); },
     area(b) { E.d.perfil.area = b.dataset.a; E.guardar(); pintar(); },
+    'plan-ir'(b) { const id = b.dataset.id, n = +b.dataset.n; if (n) { ui.etapa[id] = 'practica'; ui.rung[id] = n; ui.ses = null; } else delete ui.etapa[id]; if (rutaActual() === 'tema-' + id) pintar(); else location.hash = 'tema-' + id; },
+    'plan-reiniciar'() { E.d.plan.inicio = E.hoy(); E.guardar(); pintar(); },
     'hoja-ver'() { E.d.perfil.hoja = E.d.perfil.hoja === false; E.guardar(); pintar(); },
     'ses-ant'() { const s = ui.ses; if (s && s.i > 0) { s.i--; repintarSesion(); } },
     'ses-repetir'() { const s = ui.ses; if (!s) return; s.ids.forEach((id) => delete ui.ej[id]); s.i = 0; s.res = {}; s.fin = false; repintarSesion(); },
@@ -742,7 +813,7 @@
     document.addEventListener('submit', (ev) => {
       ev.preventDefault();
       if (ev.target.id === 'form-perfil') {
-        const p = E.d.perfil; p.nombre = $('#pf-nombre').value.trim(); p.area = $('#pf-area').value; p.fecha = $('#pf-fecha').value; E.guardar();
+        const p = E.d.perfil; p.nombre = $('#pf-nombre').value.trim(); p.area = $('#pf-area').value; p.fecha = $('#pf-fecha').value; E.d.plan.semanas = +$('#pf-sem').value || 14; E.guardar();
         $('#pf-msg').textContent = 'Guardado.';
       } else if (ev.target.id === 'chat-form') { const i = $('#chat-in'), t = i.value; i.value = ''; enviarProfe(t); }
     });

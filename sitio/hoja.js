@@ -6,7 +6,7 @@
   const TOKEN = { azul: '--azul', rojo: '--rojo', tinta: '--tinta', verde: '--verde' };
   const NOMBRE = { azul: 'azul', rojo: 'rojo', tinta: 'negro', verde: 'verde' };
   const H = { tool: { color: 'azul', grosor: 2.600, borrador: false }, datos: {} };
-  const dato = (id) => H.datos[id] || (H.datos[id] = { alto: 300, ancho: 0, trazos: [] });
+  const dato = (id) => H.datos[id] || (H.datos[id] = { alto: window.innerWidth >= 980 ? 470 : 320, ancho: 0, trazos: [] });
   const colorDe = (n) => getComputedStyle(document.documentElement).getPropertyValue(TOKEN[n] || '--tinta').trim() || '#16223d';
 
   function pintarTrazo(ctx, t, k) {
@@ -39,6 +39,9 @@
     const punto = (ev) => { const r = cv.getBoundingClientRect(), d = dato(cv.dataset.hoja), k = d.ancho ? d.ancho / cv._w : 1; return [(ev.clientX - r.left) * k, (ev.clientY - r.top) * k]; };
     cv.addEventListener('pointerdown', (ev) => {
       if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+      // En tablet con lápiz: el lápiz escribe y el dedo queda libre para desplazar la página.
+      if (ev.pointerType === 'pen' && !H.lapiz && !H.dedo) { H.lapiz = true; document.querySelectorAll('.hoja').forEach((h) => { h.classList.add('solo-lapiz'); const b = h.querySelector('.hoja-dedo'); if (b) b.hidden = false; }); }
+      if (H.lapiz && ev.pointerType === 'touch') return;
       ev.preventDefault();
       const d = dato(cv.dataset.hoja); if (!d.ancho) d.ancho = cv._w;
       try { cv.setPointerCapture(ev.pointerId); } catch (e) { /* sin captura */ }
@@ -62,7 +65,7 @@
   const ICO_PLUMON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl-cuerpo" d="M8.500 15.500 17 7l-3-3-8.500 8.500z"/><path class="pl-punta" d="m5.500 12.500 3 3L4 20z"/><path class="pl-tapa" d="m14 4 3 3 2-2-3-3z"/></svg>';
   function html(id) {
     const t = H.tool, d = dato(id);
-    return `<div class="hoja${d.trazos.length ? ' con-trazos' : ''}" data-hoja-caja="${id}">
+    return `<div class="hoja${d.trazos.length ? ' con-trazos' : ''}${H.lapiz ? ' solo-lapiz' : ''}" data-hoja-caja="${id}">
       <div class="hoja-papel"><canvas class="hoja-lienzo" data-hoja="${id}" aria-label="Hoja para resolver a mano"></canvas><span class="hoja-guia">Resuelve aquí: escribe con el dedo, el lápiz o el mouse</span></div>
       <div class="hoja-barra" role="toolbar" aria-label="Plumones y borrador">
         <span class="hoja-grupo">${Object.keys(TOKEN).map((c) => `<button class="plumon pl-${c}${!t.borrador && t.color === c ? ' on' : ''}" data-acc="hoja-color" data-c="${c}" aria-label="Plumón ${NOMBRE[c]}" aria-pressed="${!t.borrador && t.color === c}">${ICO_PLUMON}</button>`).join('')}</span>
@@ -71,6 +74,7 @@
         <button class="hoja-btn" data-acc="hoja-deshacer">Deshacer</button>
         <button class="hoja-btn" data-acc="hoja-limpiar">Limpiar</button>
         <button class="hoja-btn" data-acc="hoja-mas">Más espacio</button>
+        <button class="hoja-btn hoja-dedo" data-acc="hoja-dedo"${H.lapiz || H.dedo ? '' : ' hidden'}>${H.lapiz ? 'Escribir también con el dedo' : 'Solo con el lápiz'}</button>
       </div></div>`;
   }
   // Acciones de la barra. Devuelve true si la manejó.
@@ -83,6 +87,11 @@
     else if (acc === 'hoja-deshacer') { d.trazos.pop(); dibujar(cv); return true; }
     else if (acc === 'hoja-limpiar') { d.trazos = []; dibujar(cv); return true; }
     else if (acc === 'hoja-mas') { d.alto = Math.min(d.alto + 220, 1400); ajustar(cv); return true; }
+    else if (acc === 'hoja-dedo') {
+      H.lapiz = !H.lapiz; H.dedo = !H.lapiz;
+      document.querySelectorAll('.hoja').forEach((h) => { h.classList.toggle('solo-lapiz', H.lapiz); const x = h.querySelector('.hoja-dedo'); if (x) x.textContent = H.lapiz ? 'Escribir también con el dedo' : 'Solo con el lápiz'; });
+      return true;
+    }
     else return false;
     document.querySelectorAll('.hoja').forEach((h) => {
       h.querySelectorAll('.plumon').forEach((x) => { const on = !H.tool.borrador && x.dataset.c === H.tool.color; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
