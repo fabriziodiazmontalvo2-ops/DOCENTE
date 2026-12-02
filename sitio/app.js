@@ -799,7 +799,8 @@
   V.examenes = function () {
     const hist = E.d.sim.slice(-6).reverse(), F = formato(), A = areaInfo(), miA = E.d.perfil.area;
     const porEx = new Map();
-    (IDX.bancoExamenes || []).forEach((g, k) => { if (!porEx.has(g.ex)) porEx.set(g.ex, []); porEx.get(g.ex).push([g, k]); });
+    // Solo exámenes con preguntas suficientes para rendirlos como examen (12 o más).
+    (IDX.bancoExamenes || []).forEach((g, k) => { if (g.ids.length < 12) return; if (!porEx.has(g.ex)) porEx.set(g.ex, []); porEx.get(g.ex).push([g, k]); });
     const mejor = (tipo) => { const xs = E.d.sim.filter((h) => h.tipo === tipo); return xs.length ? Math.max(...xs.map((h) => h.ok / h.n)) : null; };
     const reales = [...porEx.entries()].map(([ex, gs]) => `<div class="ex-real"><strong>${esc(ex)}</strong><div class="ex-areas">${gs.map(([g, k]) => { const m = mejor(g.ex + ' · Área ' + g.area); return `<button class="ex-area${g.area === miA ? ' mia' : ''}" data-acc="real-ini" data-k="${k}"><span>Área ${g.area}</span><small>${g.ids.length} preguntas · ${Math.round(g.ids.length * RITMO / 60)} min${m != null ? ' · tu mejor: ' + pct(m) + ' %' : ''}</small></button>`; }).join('')}</div></div>`).join('');
     return `<div class="pagina angosto"><p class="eyebrow">Entrenamiento</p><h1>Exámenes</h1>
