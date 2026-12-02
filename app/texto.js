@@ -95,8 +95,9 @@
       if (t[0] === '|') {
         cerrar(); const filas = [];
         while (i < L.length && L[i].trim()[0] === '|') filas.push(L[i++].trim());
-        const sep = filas.findIndex((f) => /^\|?\s*:?-{2,}/.test(f.replace(/\s/g, '')));
-        const cab = sep > 0 ? filas.slice(0, sep) : [], cuerpo = sep >= 0 ? filas.slice(sep + 1) : filas;
+        const sep = filas.findIndex((f) => /^\|?:?-+:?(\|:?-+:?)*\|?$/.test(f.replace(/\s/g, '')));
+        // Una cabecera con todas las celdas vacías no se dibuja (tablas sin títulos, como un cuadrado mágico).
+        const cab = sep > 0 ? filas.slice(0, sep).filter((f) => celdas(f).some((c) => c.trim())) : [], cuerpo = sep >= 0 ? filas.slice(sep + 1) : filas;
         out.push('<div class="tabla-scroll"><table>' +
           (cab.length ? '<thead>' + cab.map((f) => '<tr>' + celdas(f).map((c) => '<th>' + linea(c) + '</th>').join('') + '</tr>').join('') + '</thead>' : '') +
           '<tbody>' + cuerpo.map((f) => '<tr>' + celdas(f).map((c) => '<td>' + linea(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>');
