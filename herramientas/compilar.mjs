@@ -453,6 +453,7 @@ function compilar() {
     indice.cursos.push(cursoIdx);
     fs.writeFileSync(path.join(DIR_SALIDA, `${c.id}.js`), `window.DOCENTE_DATOS=window.DOCENTE_DATOS||{};window.DOCENTE_DATOS[${JSON.stringify(c.id)}]=${JSON.stringify(datos)};\n`);
   }
+  indice.bancoExamenes = examenesDelBanco(buenos);
   fs.writeFileSync(path.join(DIR_SALIDA, 'indice.js'), `window.DOCENTE_INDICE=${JSON.stringify(indice)};\n`);
   console.log(`\nCompilado: ${nLec} lecciones, ${nEj} ejercicios (${nReal} de examen real), ${indice.diag.length} de diagnóstico — ${r.graves} error(es), ${r.avisos} aviso(s)`);
   if (args.includes('--estricto') && r.graves) process.exit(1);
@@ -505,4 +506,28 @@ function frecuencias() {
     areas[a] = { ex: exArea[a].size, base: ult.examen, total: total(ult), estimado: f !== 1, formato: { MAT: Math.round(ult.MAT * f), COM: Math.round(ult.COM * f), RM: Math.round(ult.RM * f), RV: Math.round(ult.RV * f) } };
   }
   return { porTema, porArea, areas, total: actual, examenes: examenes.size, recientes: recientes.size };
+}
+
+// Exámenes reales del banco, agrupados por proceso y área, con sus preguntas en el orden del examen.
+// El número de pregunta sale del id (…-pNN), que ya trae la numeración continua de las dos partes.
+function examenesDelBanco(ejercicios) {
+  const grupos = new Map();
+  const orden = (ex) => { const a = /20(\d\d)/.exec(ex); const y = a ? 2000 + Number(a[1]) : 0; return y * 10 + (/Primera Selecci/.test(ex) ? -5 : /-II\b/.test(ex) ? 2 : /-I\b/.test(ex) ? 1 : 0); };
+  for (const e of ejercicios) {
+    if (!e.src) continue;
+    const partes = e.src.split(' · ');
+    const k = partes.findIndex((x) => /^Áreas?\s/.test(x));
+    if (k < 1) continue;
+    const ex = partes.slice(0, k).join(' · ');
+    const areas = partes[k].replace(/^Áreas?\s/, '').match(/\b(III|II|IV|I|V)\b/g) || [];
+    const n = Number((/-p(\d+)$/.exec(e.id) || [])[1] || 0);
+    for (const ar of areas) {
+      const clave = ex + '|' + ar;
+      if (!grupos.has(clave)) grupos.set(clave, { ex, area: ar, o: orden(ex), lista: [] });
+      grupos.get(clave).lista.push([n, e.id]);
+    }
+  }
+  return [...grupos.values()]
+    .sort((a, b) => b.o - a.o || a.ex.localeCompare(b.ex) || a.area.localeCompare(b.area))
+    .map((g) => ({ ex: g.ex, area: g.area, ids: g.lista.sort((x, y) => x[0] - y[0]).map((x) => x[1]) }));
 }

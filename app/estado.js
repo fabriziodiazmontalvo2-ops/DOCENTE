@@ -9,7 +9,7 @@
   const nDia = () => Math.floor(Date.now() / DIA);
 
   function nuevo() {
-    return { v: 1, t: 0, perfil: { nombre: '', area: '', fecha: '', hoja: true }, diag: { hecho: false, cola: null, i: 0, res: {}, fecha: '' }, plan: { inicio: '', semanas: 14 }, ultimo: null, temas: {}, ej: {}, sim: [], dias: {} };
+    return { v: 1, t: 0, perfil: { nombre: '', area: '', fecha: '', hoja: true }, diag: { hecho: false, cola: null, i: 0, res: {}, fecha: '' }, plan: { inicio: '', semanas: 14 }, ultimo: null, ritmo: {}, temas: {}, ej: {}, sim: [], dias: {} };
   }
   function sanear(d) {
     const b = nuevo();

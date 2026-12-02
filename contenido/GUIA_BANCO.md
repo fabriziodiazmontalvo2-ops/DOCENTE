@@ -84,3 +84,19 @@ cd /home/user/DOCENTE && node herramientas/compilar.mjs --validar contenido/banc
 
 Corrige hasta que diga `0 error(es)`. Valida también que cada línea del `.jsonl` sea JSON válido.
 Escribe solo tus propios archivos; no modifiques nada más del repositorio.
+
+## Exámenes 2018–2023 (ya clasificados)
+
+Estos exámenes ya tienen su clasificación por tema en `analisis/t2-*.jsonl`, que el programa usa para
+medir la frecuencia de cada tema. Para no contarlos dos veces:
+
+- **No** escribas `analisis/t1-<slug>.jsonl`. En su lugar escribe `analisis/banco/<slug>.jsonl` con el
+  mismo formato de líneas (una por pregunta de los bloques MAT, RM, COM, LIT y RV, con `id` o `motivo`).
+- Usa la clasificación de `analisis/t2-*.jsonl` (filtra por el campo `archivo`) como punto de partida
+  para los rangos de cada bloque y el tema de cada pregunta. Si al resolver ves que el tema está mal,
+  usa el correcto en el banco.
+- Algunos de estos PDF traen el cuadro de claves de varias versiones del examen (distinto orden de
+  alternativas). Usa la versión que coincide con las alternativas impresas y confírmala resolviendo.
+  Si el solucionario no trae clave, la pregunta entra solo si tu resultado es inequívoco y coincide con
+  una única alternativa; anótalo en la solución («clave verificada por cálculo»).
+- `src` sigue la misma forma: `UNCP 2023-I · Área II · P07` (o `Primera Selección 2022 · Área III · P12`).
