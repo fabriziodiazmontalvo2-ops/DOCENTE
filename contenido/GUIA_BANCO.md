@@ -99,4 +99,4 @@ medir la frecuencia de cada tema. Para no contarlos dos veces:
   alternativas). Usa la versión que coincide con las alternativas impresas y confírmala resolviendo.
   Si el solucionario no trae clave, la pregunta entra solo si tu resultado es inequívoco y coincide con
   una única alternativa; anótalo en la solución («clave verificada por cálculo»).
-- `src` sigue la misma forma: `UNCP 2023-I · Área II · P07` (o `Primera Selección 2022 · Área III · P12`).
+- `src` sigue la misma forma: `UNCP 2023-I · Área II · P07` (o `UNCP 2022 · Primera Selección · Área III · P12`).
