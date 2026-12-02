@@ -8,7 +8,8 @@
   'use strict';
   const IDX = window.DOCENTE_INDICE || { cursos: [], diag: [], lecturas: {}, examenes: 0, recientes: 0, areas: {} };
   const DATOS = (window.DOCENTE_DATOS = window.DOCENTE_DATOS || {});
-  const TX = window.DocenteTexto, E = window.DocenteEstado, HJ = window.DocenteHoja;
+  const TX = window.DocenteTexto, E = window.DocenteEstado, HJ = window.DocenteHoja, BH = window.DocenteBuho;
+  const buho = (estado, tam, clase) => BH.html(estado, tam, clase);
   const esc = TX.esc, rico = TX.rico, linea = TX.linea;
   const $ = (s, r) => (r || document).querySelector(s);
   const LETRAS = ['A', 'B', 'C', 'D', 'E'];
@@ -31,6 +32,7 @@
     filtro: { q: '', curso: '' }, filtroErr: '', filtroForm: { q: '', curso: '' }, gen: null,
     chat: { abierto: false, msgs: [], ctx: null, ocupado: false, ctl: null },
     diagBloques: { matematica: true, comunicacion: true },
+    anim: 'pagina', tip: 0,  // anim: lo que acaba de pasar (pagina, paso, veredicto, fin, buho) para animar solo una vez
   };
 
   // ───────────────────────── utilidades ─────────────────────────
@@ -61,6 +63,8 @@
     formula: '<path d="M7 5h10M7 5c0 5 4 5 4 7s-4 2-4 7h10"/>',
     brujula: '<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
     chispa: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+    sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
+    luna: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
     trofeo: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7"/>',
   };
   const ico = (n, cls) => `<svg class="ico ${cls || ''}" viewBox="0 0 24 24" aria-hidden="true">${ICO[n] || ''}</svg>`;
@@ -136,6 +140,14 @@
     return `<svg class="anillo" viewBox="0 0 40 40" width="${tam}" height="${tam}" role="img" aria-label="Nivel ${niv} de 6">${segs.join('')}<text x="20" y="21" class="an-n">${niv}</text></svg>`;
   }
 
+  // ── tema: claro (fondo blanco, por defecto) u oscuro ──
+  const oscuro = () => E.d.perfil.tema === 'oscuro';
+  function aplicarTema() {
+    document.documentElement.setAttribute('data-theme', oscuro() ? 'dark' : 'light');
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = oscuro() ? '#171d21' : '#ffffff';
+  }
+  const btnTema = (cls) => `<button class="${cls} btn-tema" data-acc="tema" aria-label="${oscuro() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}">${ico(oscuro() ? 'sol' : 'luna')}<span>${oscuro() ? 'Claro' : 'Oscuro'}</span></button>`;
+
   // ───────────────────────── carga de cursos ─────────────────────────
   const cargas = {};
   function indexar(id) {
@@ -155,8 +167,8 @@
     }));
   }
   const cargarCursos = (ids) => Promise.all([...new Set(ids)].map(cargarCurso));
-  const cargando = (t) => `<div class="cargando"><div class="punto"></div><p>${esc(t || 'Abriendo el cuaderno…')}</p></div>`;
-  const fallo = (t) => `<div class="pagina angosto"><div class="vacio"><p>${esc(t || 'No se pudo cargar esta parte. Revisa tu conexión y vuelve a intentar.')}</p><a class="btn" href="#inicio">Volver a Hoy</a></div></div>`;
+  const cargando = (t) => `<div class="cargando">${buho('piensa', 'm')}<p>${esc(t || 'Abriendo el cuaderno…')}</p></div>`;
+  const fallo = (t) => `<div class="pagina angosto"><div class="vacio">${buho('animo', 's')}<p>${esc(t || 'No se pudo cargar esta parte. Revisa tu conexión y vuelve a intentar.')}</p><a class="btn" href="#inicio">Volver a Hoy</a></div></div>`;
 
   // ───────────────────────── escalera de niveles ─────────────────────────
   function infoRung(tid, n) {
@@ -348,7 +360,7 @@
     const gen = ui.gen && ui.gen.de === e.id ? ui.gen : null;
     const igual = ui.profe && ui.profe.json && ui.pl && !e.lectura ? (gen && gen.estado === 'creando' ? `<button class="btn btn-suave" disabled>${ico('chispa')} Creando uno igual…</button>` : `<button class="btn btn-suave" data-acc="gemelo" title="El profe crea un problema del mismo tipo para que practiques">${ico('chispa')} ${gen && gen.estado === 'error' ? 'Reintentar uno igual' : 'Uno igual'}</button>`) : '';
     return {
-      bar: `<div class="pl-feed">${ico(ok ? 'ok' : 'mal', 'feed-ico')}<div><strong>${titulo}</strong><span>${gen && gen.estado === 'error' ? esc(gen.msg) : nota}</span></div></div><div class="pl-bar-grupo">${st.sol ? '' : `<button class="btn-foco" data-acc="resolver">${ico('foco')}<span>${ok ? 'Ver solución' : 'Resolver'}</span></button>`}${igual}${btnPrim('continuar', 'Continuar ' + ico('flecha'))}</div>`,
+      bar: `<div class="pl-feed">${buho(ok ? 'feliz' : 'animo', 'xs')}<div><strong>${titulo}</strong><span>${gen && gen.estado === 'error' ? esc(gen.msg) : nota}</span></div></div><div class="pl-bar-grupo">${st.sol ? '' : `<button class="btn-foco" data-acc="resolver">${ico('foco')}<span>${ok ? 'Ver solución' : 'Resolver'}</span></button>`}${igual}${btnPrim('continuar', 'Continuar ' + ico('flecha'))}</div>`,
       cls: ok ? ' bien' : ' mal',
     };
   }
@@ -400,11 +412,11 @@
     const volver = `<button class="btn btn-suave" data-acc="salir">${P.tipo === 'clase' ? 'Volver al tema' : 'Volver'}</button>`;
     if (P.tipo === 'clase' && P.modo === 'aprender') {
       const L = leccionDe(P.tid), sig = L.ejemplos.length ? { m: 'ejemplos', t: 'Ver cómo se resuelve' } : { m: 'practica', t: 'Practicar' };
-      return { main: `<section class="pl-fin">${ico('ok', 'fin-ico')}<h1>Teoría lista</h1><p>Ya viste las ${L.teoria.length} tarjetas de «${esc(L.titulo)}». Ahora mira cómo se aplica en ejemplos resueltos, paso a paso.</p></section>`, bar: volver + btnPrim('clase', sig.t + ' ' + ico('flecha'), ` data-id="${P.tid}" data-modo="${sig.m}" data-n="1"`) };
+      return { main: `<section class="pl-fin">${buho('feliz', 'l')}<h1>Teoría lista</h1><p>Ya viste las ${L.teoria.length} tarjetas de «${esc(L.titulo)}». Ahora mira cómo se aplica en ejemplos resueltos, paso a paso.</p></section>`, bar: volver + btnPrim('clase', sig.t + ' ' + ico('flecha'), ` data-id="${P.tid}" data-modo="${sig.m}" data-n="1"`) };
     }
     if (P.tipo === 'clase' && P.modo === 'ejemplos') {
       const s = siguientePaso(P.tid);
-      return { main: `<section class="pl-fin">${ico('ok', 'fin-ico')}<h1>Ahora te toca a ti</h1><p>Ya viste cómo se resuelve. Empieza la práctica por niveles: de lo fácil a las preguntas reales de la UNCP.</p></section>`, bar: volver + btnPrim('clase', esc(s.modo === 'practica' ? s.txt : 'Practicar nivel 1') + ' ' + ico('flecha'), ` data-id="${P.tid}" data-modo="practica" data-n="${s.n || 1}"`) };
+      return { main: `<section class="pl-fin">${buho('hola', 'l')}<h1>Ahora te toca a ti</h1><p>Ya viste cómo se resuelve. Empieza la práctica por niveles: de lo fácil a las preguntas reales de la UNCP.</p></section>`, bar: volver + btnPrim('clase', esc(s.modo === 'practica' ? s.txt : 'Practicar nivel 1') + ' ' + ico('flecha'), ` data-id="${P.tid}" data-modo="practica" data-n="${s.n || 1}"`) };
     }
     const titulo = `${ok} de ${n} sin ayuda`;
     let msg = ok === n ? 'Excelente. Este grupo ya es tuyo.' : ok >= n * 0.6 ? 'Vas bien. Los que fallaste volverán en tu repaso.' : 'Todavía cuesta. Abre la teoría, mira la solución de los que fallaste y vuelve a intentarlo.', prim;
@@ -414,17 +426,18 @@
       if (R.sup && R.sig) prim = btnPrim('clase', `Subir al nivel ${R.sig} ` + ico('flecha'), ` data-id="${P.tid}" data-modo="practica" data-n="${R.sig}"`);
       else if (R.quedan > 0) prim = btnPrim('clase', 'Otra tanda de este nivel', ` data-id="${P.tid}" data-modo="practica" data-n="${P.n}"`);
       else prim = btnPrim('salir', 'Volver al tema');
-      return { main: `<section class="pl-fin">${anillo(niv, 96)}<p class="eyebrow">Nivel ${P.n} · ${NIVEL[P.n]}</p><h1>${titulo}</h1>${tira}<p>${msg}</p></section>`, bar: (prim.includes('data-acc="salir"') ? '<span></span>' : volver) + prim };
+      return { main: `<section class="pl-fin"><div class="fin-cab">${buho(R.sup ? 'fiesta' : 'animo', 'l')}${anillo(niv, 96)}</div><p class="eyebrow">Nivel ${P.n} · ${NIVEL[P.n]}</p><h1>${titulo}</h1>${tira}<p>${msg}</p></section>`, bar: (prim.includes('data-acc="salir"') ? '<span></span>' : volver) + prim };
     }
     if (P.tipo === 'reto') prim = btnPrim('otro', 'Otro reto ' + ico('repetir'));
     else if (P.tipo === 'repaso' && E.pendientesRepaso().length) prim = btnPrim('otro', 'Seguir repasando ' + ico('flecha'));
     else if (P.tipo === 'errores') prim = btnPrim('salir', 'Volver al cuaderno');
     else prim = btnPrim('salir', 'Volver a Hoy');
-    return { main: `<section class="pl-fin">${ico('trofeo', 'fin-ico')}<p class="eyebrow">${esc(P.titulo)}</p><h1>${titulo}</h1>${tira}<p>${msg}</p></section>`, bar: (prim.includes('data-acc="salir"') ? '<span></span>' : volver) + prim };
+    return { main: `<section class="pl-fin">${buho(n && ok >= n * 0.6 ? 'fiesta' : 'animo', 'l')}<p class="eyebrow">${esc(P.titulo)}</p><h1>${titulo}</h1>${tira}<p>${msg}</p></section>`, bar: (prim.includes('data-acc="salir"') ? '<span></span>' : volver) + prim };
   }
 
   function avanzar() {
     const P = ui.pl; if (!P) return;
+    const antes = P.i;
     if (P.i < P.pasos.length - 1) P.i++;
     if (P.pasos[P.i].t === 'fin' && P.tipo === 'clase') {
       const T = E.tema(P.tid);
@@ -433,7 +446,16 @@
       E.guardar();
     }
     ui.cajon = null; pintarCajon();
+    ui.anim = P.pasos[P.i].t === 'fin' ? 'fin' : 'paso';
     repintar(true);
+    if (P.i !== antes && P.pasos[P.i].t === 'fin' && finBueno(P)) setTimeout(() => BH.confeti(46), 250);
+  }
+  // ¿La tanda que acaba de terminar merece confeti?
+  function finBueno(P) {
+    const ids = P.pasos.filter((p) => p.t === 'ej').map((p) => p.id);
+    if (P.tipo === 'clase' && P.modo !== 'practica') return true;
+    if (P.tipo === 'clase') return infoRung(P.tid, P.n).sup;
+    return ids.length > 0 && ids.filter((id) => P.res[id] === 1).length >= ids.length * 0.6;
   }
   function comprobar() {
     const id = idPaso(), e = EJ[id], st = id && estEj(id);
@@ -448,7 +470,9 @@
       if (c && !st.ayuda) { const R = E.d.ritmo[c] || (E.d.ritmo[c] = [0, 0]); R[0]++; R[1] += st.seg; E.guardar(); }
       calcNivel(e.tema);
     }
+    ui.anim = 'veredicto';
     repintar();
+    if (ok && !st.ayuda) { const b = $('.pl-feed'), r = b && b.getBoundingClientRect(); BH.confeti(16, r ? r.left + 30 : null, r ? r.top : null); }
   }
 
   // ───────────────────────── páginas ─────────────────────────
@@ -496,11 +520,42 @@
   }
 
   // ── Hoy ──
+  // Lo que dice el búho en Hoy: primero lo urgente; si no, un consejo que cambia cada día (o al tocarlo).
+  const CONSEJOS = [
+    'En el examen tienes unos 2 minutos y 15 segundos por pregunta. Si una te traba, márcala y sigue.',
+    'Reemplazar las alternativas en el enunciado a veces es más rápido que plantear la ecuación.',
+    'Lo que fallas vuelve en tu repaso. Repasar es donde se gana el puntaje.',
+    'En comprensión lectora, la respuesta se apoya en el texto, no en lo que tú sabes del tema.',
+    'En geometría, dibuja la figura en la hoja y marca los datos antes de calcular.',
+    'Un examen real por semana te acostumbra al tiempo del día del examen.',
+    'Usar el foquito no es trampa: el ejercicio vuelve después para que lo hagas solo.',
+    'En razonamiento matemático, busca el patrón en los primeros casos antes de hacer cuentas largas.',
+    'Una edad negativa o un ángulo de 200° en un triángulo se descartan sin calcular.',
+    'Estudiar un poco todos los días rinde más que una maratón el domingo.',
+  ];
+  function dichoDelProfe(rep) {
+    const d = E.d, n = d.perfil.nombre ? esc(d.perfil.nombre).split(' ')[0] : '';
+    if (!ui.tip) {
+      if (!d.perfil.area) return `¡Hola${n ? ', ' + n : ''}! Soy tu profe búho. Elige tu área y armamos tu plan.`;
+      if (!d.diag.hecho) return 'Primero veamos cuánto sabes. Sin presión: es solo para ordenar tu plan.';
+      if (rep) return `Tienes ${rep} ejercicio${rep === 1 ? '' : 's'} para repasar hoy. ¡Empieza por ahí!`;
+    }
+    const dia = Math.floor(Date.now() / 86400000);
+    return CONSEJOS[(dia + ui.tip) % CONSEJOS.length];
+  }
+  // «rinde uno de 2018 a 2027», según los exámenes que hay en el banco
+  function rangoReales() {
+    const ys = (IDX.bancoExamenes || []).filter((g) => g.ids.length >= 12).map((g) => +((g.ex.match(/20\d\d/) || [0])[0])).filter(Boolean);
+    if (!ys.length) return 'preguntas de la UNCP';
+    const a = Math.min(...ys), z = Math.max(...ys);
+    return a === z ? 'rinde el de ' + a : `rinde uno de ${a} a ${z}`;
+  }
   V.inicio = function () {
     const d = E.d, tot = E.totales(), dias = diasParaExamen(), rep = E.pendientesRepaso().length;
     const AR = IDX.areas || {};
-    const cab = `<header class="hoy-cab"><div><p class="eyebrow">${d.perfil.area ? 'Área ' + d.perfil.area : 'Docente UNCP'}${dias != null && dias >= 0 ? ` · faltan ${dias} día${dias === 1 ? '' : 's'} para tu examen` : ''}</p><h1>${d.perfil.nombre ? 'Hola, ' + esc(d.perfil.nombre) : 'Hola'}</h1></div>
-      <div class="pildoras"><span class="pildora">${ico('llama')} ${E.racha()} día${E.racha() === 1 ? '' : 's'} seguidos</span><span class="pildora">${ico('ok')} ${tot.hoy} hoy</span></div></header>`;
+    const racha = E.racha();
+    const cab = `<header class="hoy-cab"><div class="saludo"><button class="buho-btn" data-acc="buho-tip" aria-label="Otro consejo del profe">${buho('hola', 'm')}</button><div><p class="eyebrow">${d.perfil.area ? 'Área ' + d.perfil.area : 'Docente UNCP'}${dias != null && dias >= 0 ? ` · faltan ${dias} día${dias === 1 ? '' : 's'} para tu examen` : ''}</p><h1>${d.perfil.nombre ? 'Hola, ' + esc(d.perfil.nombre) : 'Hola'}</h1><p class="dice" aria-live="polite">${esc(dichoDelProfe(rep))}</p></div></div>
+      <div class="pildoras"><span class="pildora${racha ? ' viva' : ''}">${ico('llama')} ${racha} día${racha === 1 ? '' : 's'} seguidos</span><span class="pildora">${ico('ok')} ${tot.hoy} hoy</span>${btnTema('pildora')}</div></header>`;
     let foco;
     if (!d.perfil.area) {
       foco = `<section class="foco"><p class="eyebrow">Antes de empezar</p><h2>¿A qué área postulas?</h2><p>El examen cambia según el área: cuántas preguntas trae cada curso y qué temas se repiten más. Con tu área ajusto el plan, el diagnóstico y los simulacros.</p>
@@ -521,7 +576,7 @@
     const nErr = Object.keys(E.d.ej).filter((id) => E.d.ej[id][0] !== 1).length;
     const atajos = `<section class="atajos">
       <a class="atajo" href="#repaso"><span class="at-ico">${ico('repetir')}</span><strong>Repaso</strong><span>${rep ? rep + ' pendiente' + (rep === 1 ? '' : 's') + ' hoy' : 'Nada pendiente hoy'}</span></a>
-      <a class="atajo" href="#examenes"><span class="at-ico">${ico('reloj')}</span><strong>Examen real</strong><span>rinde uno de 2024 a 2027</span></a>
+      <a class="atajo" href="#examenes"><span class="at-ico">${ico('reloj')}</span><strong>Examen real</strong><span>${rangoReales()}</span></a>
       <a class="atajo" href="#errores"><span class="at-ico">${ico('alerta')}</span><strong>Mis errores</strong><span>${nErr ? nErr + ' por corregir' : 'Aún no tienes'}</span></a></section>`;
     const bienvenida = d.perfil.vioGuia || tot.n > 0 ? '' : `<section class="bienvenida"><div><p class="eyebrow">Cómo funciona</p><h2>Cuatro cosas y ya sabes usarlo</h2></div>
       <ol class="pasos-uso">
@@ -647,7 +702,7 @@
     if (fase === 'n2') { if (ok) { g.res[it.tema] = 2; g.i++; g.fase = null; } else if (it.n1) g.fase = 'n1'; else { g.res[it.tema] = 0; g.i++; g.fase = null; } }
     else { g.res[it.tema] = ok ? 1 : 0; g.i++; g.fase = null; }
     if (g.i >= g.cola.length) terminarDiag();
-    E.guardar(); repintar(true);
+    E.guardar(); ui.anim = 'paso'; repintar(true);
   }
   function terminarDiag() {
     const g = E.d.diag, VAL = { 2: 0.62, 1: 0.36, 0: 0.12 };
@@ -787,7 +842,7 @@
     if (s && s.cargando) return cargando('Armando tu simulacro…');
     if (s && !s.fin) return vistaSimPlayer();
     if (s && s.fin) {
-      return `<div class="pagina angosto"><p class="eyebrow">${s.real ? 'Examen real' : 'Simulacro'} · ${esc(s.tipo)}</p><h1>${s.ok} de ${s.ids.length} correctas (${pct(s.ok / s.ids.length)} %)</h1>
+      return `<div class="pagina angosto"><div class="fin-cab" style="justify-content:flex-start">${buho(s.ok >= s.ids.length * 0.5 ? 'fiesta' : 'animo', 'm')}</div><p class="eyebrow">${s.real ? 'Examen real' : 'Simulacro'} · ${esc(s.tipo)}</p><h1>${s.ok} de ${s.ids.length} correctas (${pct(s.ok / s.ids.length)} %)</h1>
         <p>Tiempo usado: ${tiempoTxt(s.seg)} de ${tiempoTxt(s.dur)}. Tu plan ya se actualizó con estos resultados.</p>
         <ul class="niveles">${FORMATO.filter((b) => s.porB[b.id]).map((b) => `<li><span class="curso-n">${b.nombre}</span><span class="barra"><i style="width:${pct(s.porB[b.id].ok / s.porB[b.id].n)}%"></i></span><span class="curso-d">${s.porB[b.id].ok} de ${s.porB[b.id].n}</span></li>`).join('')}</ul>
         <div class="fila"><button class="btn btn-primario btn-grande" data-acc="sim-nuevo">Rendir otro examen</button><a class="btn btn-suave" href="#errores">Ver mis errores</a></div>
@@ -836,6 +891,9 @@
   V.ajustes = function () {
     const p = E.d.perfil;
     return `<div class="pagina angosto"><p class="eyebrow">Tus datos</p><h1>Ajustes</h1>
+      <section><h2>Apariencia</h2><p class="guia">El modo claro usa fondo blanco. El oscuro descansa la vista de noche.</p>
+      <div class="segmento" role="group" aria-label="Tema"><button data-acc="tema-set" data-t="claro" class="${oscuro() ? '' : 'on'}" aria-pressed="${!oscuro()}">${ico('sol')} Claro</button><button data-acc="tema-set" data-t="oscuro" class="${oscuro() ? 'on' : ''}" aria-pressed="${oscuro()}">${ico('luna')} Oscuro</button></div></section>
+      <h2>Tu perfil</h2>
       <form class="form" id="form-perfil">
         <label for="pf-nombre">¿Cómo te llamo?</label><input id="pf-nombre" type="text" maxlength="40" value="${esc(p.nombre)}" autocomplete="given-name">
         <label for="pf-area">Área a la que postulas</label><select id="pf-area">${['', 'I', 'II', 'III', 'IV', 'V'].map((a) => `<option value="${a}"${p.area === a ? ' selected' : ''}>${a ? 'Área ' + a : 'Aún no lo sé'}</option>`).join('')}</select>
@@ -1058,8 +1116,8 @@ Solución original: ${e.trad.join(' ')}`;
   function pintarNav() {
     const r = rutaActual(), rep = E.pendientesRepaso().length;
     const activo = (h) => r === h || (h === 'plan' && r === 'ruta') || (h === 'cursos' && (r === 'temas' || r.startsWith('tema-'))) || (h === 'examenes' && r === 'simulacro') || (h === 'recursos' && ['progreso', 'errores', 'formulario', 'guia', 'repaso', 'reto', 'diagnostico'].includes(r));
-    $('#nav').innerHTML = '<span class="nav-marca">Docente<br>UNCP</span>' + NAV.map(([h, n, i]) => `<a href="#${h}" class="${activo(h) ? 'on' : ''}"${activo(h) ? ' aria-current="page"' : ''}>${ico(i)}<span>${n}</span>${h === 'inicio' && rep ? `<b class="globo" aria-label="${rep} en repaso">${rep}</b>` : ''}</a>`).join('') +
-      `<a href="#ajustes" class="nav-aj ${r === 'ajustes' ? 'on' : ''}">${ico('ajustes')}<span>Ajustes</span></a>`;
+    $('#nav').innerHTML = `<span class="nav-marca">${buho('quieto', 'xs')}<span>Docente<br>UNCP</span></span>` + NAV.map(([h, n, i]) => `<a href="#${h}" class="${activo(h) ? 'on' : ''}"${activo(h) ? ' aria-current="page"' : ''}>${ico(i)}<span>${n}</span>${h === 'inicio' && rep ? `<b class="globo" aria-label="${rep} en repaso">${rep}</b>` : ''}</a>`).join('') +
+      btnTema('nav-tema') + `<a href="#ajustes" class="nav-aj ${r === 'ajustes' ? 'on' : ''}">${ico('ajustes')}<span>Ajustes</span></a>`;
   }
   function pintar() {
     const r = rutaActual(), v = $('#vista');
@@ -1072,6 +1130,7 @@ Solución original: ${e.trad.join(' ')}`;
       else if (r.startsWith('clase-')) html = vistaClase(r.slice(6));
       else html = (V[r] || V.inicio)();
     } catch (err) { html = fallo('Algo falló al mostrar esta página.'); if (window.console) console.error(err); }
+    v.className = ui.anim ? 'anim-' + ui.anim : ''; ui.anim = null;
     v.innerHTML = html;
     HJ.montar(v);
     document.body.classList.toggle('modo-player', ui.modoPlayer);
@@ -1082,7 +1141,7 @@ Solución original: ${e.trad.join(' ')}`;
   let rutaPrev = '';
   function alNavegar() {
     const r = rutaActual();
-    if (r !== rutaPrev) { ui.cajon = null; ui.confirmar = null; pintarCajon(); }
+    if (r !== rutaPrev) { ui.cajon = null; ui.confirmar = null; pintarCajon(); ui.anim = 'pagina'; }
     pintar();
     if (r !== rutaPrev) { window.scrollTo(0, 0); const h = $('#vista h1'); if (h && !ui.modoPlayer) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
     rutaPrev = r;
@@ -1121,7 +1180,7 @@ Solución original: ${e.trad.join(' ')}`;
   const ACC = {
     siguiente() { avanzar(); },
     continuar() { avanzar(); },
-    anterior() { if (ui.pl && ui.pl.i > 0) { ui.pl.i--; repintar(true); } },
+    anterior() { if (ui.pl && ui.pl.i > 0) { ui.pl.i--; ui.anim = 'paso'; repintar(true); } },
     comprobar() { comprobar(); },
     salir() { salirPlayer(); },
     otro() { ui.pl = null; repintar(true); },
@@ -1149,14 +1208,17 @@ Solución original: ${e.trad.join(' ')}`;
     },
     'filtro-err'(b) { ui.filtroErr = b.dataset.c; repintar(); },
     'filtro-form'(b) { ui.filtroForm.curso = b.dataset.c; repintar(); },
+    tema() { E.d.perfil.tema = oscuro() ? 'claro' : 'oscuro'; E.guardar(); aplicarTema(); repintar(); },
+    'tema-set'(b) { E.d.perfil.tema = b.dataset.t; E.guardar(); aplicarTema(); repintar(); },
+    'buho-tip'() { ui.tip++; ui.anim = 'buho'; repintar(); },
     'guia-ok'() { E.d.perfil.vioGuia = 1; E.guardar(); repintar(); },
     gemelo() { pedirGemelo(); },
     'sim-ir'(b) { if (ui.sim) { ui.sim.i = +b.dataset.k; ui.sim.rejilla = false; ui.confirmar = null; repintar(true); } },
-    'sim-sig'() { if (ui.sim && ui.sim.i < ui.sim.ids.length - 1) { ui.sim.i++; repintar(true); } },
-    'sim-ant'() { if (ui.sim && ui.sim.i > 0) { ui.sim.i--; repintar(true); } },
+    'sim-sig'() { if (ui.sim && ui.sim.i < ui.sim.ids.length - 1) { ui.sim.i++; ui.anim = 'paso'; repintar(true); } },
+    'sim-ant'() { if (ui.sim && ui.sim.i > 0) { ui.sim.i--; ui.anim = 'paso'; repintar(true); } },
     'sim-rejilla'() { if (ui.sim) { ui.sim.rejilla = !ui.sim.rejilla; repintar(true); } },
     'sim-fin'() { ui.confirmar = 'sim-fin'; repintar(); },
-    'sim-fin-si'() { ui.confirmar = null; terminarSim(); repintar(true); },
+    'sim-fin-si'() { ui.confirmar = null; terminarSim(); ui.anim = 'pagina'; repintar(true); if (ui.sim && ui.sim.ok >= ui.sim.ids.length * 0.5) setTimeout(() => BH.confeti(46), 300); },
     'sim-salir'() { ui.confirmar = 'sim-salir'; repintar(); },
     'sim-salir-si'() { if (ui.sim) clearInterval(ui.sim.reloj); ui.sim = null; ui.confirmar = null; ir('examenes'); },
     'sim-nuevo'() { ui.sim = null; ir('examenes'); },
@@ -1171,8 +1233,11 @@ Solución original: ${e.trad.join(' ')}`;
   };
 
   function iniciar() {
-    E.alCambiar = (q) => { if (q === 'remoto') { ui.ej = {}; ui.pl = null; pintar(); } else if (rutaActual() === 'ajustes') pintar(); };
+    E.alCambiar = (q) => { if (q === 'remoto') { ui.ej = {}; ui.pl = null; aplicarTema(); pintar(); } else if (rutaActual() === 'ajustes') pintar(); };
     E.cargar();
+    aplicarTema();
+    const fab = $('#chat-fab'); if (fab) fab.innerHTML = buho('quieto', 'xs') + 'Pregúntale al profe';
+    const cc = $('.chat-cab strong'); if (cc) cc.innerHTML = buho('hola', 'xs') + 'El profe';
     document.addEventListener('click', (ev) => {
       const b = ev.target.closest('[data-acc]'); if (!b || b.tagName === 'INPUT' || b.disabled) return;
       const acc = b.dataset.acc;
