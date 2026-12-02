@@ -146,6 +146,17 @@
     document.documentElement.setAttribute('data-theme', oscuro() ? 'dark' : 'light');
     const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = oscuro() ? '#171d21' : '#ffffff';
   }
+  // El color nuevo se abre en círculo desde el botón (si el navegador sabe hacerlo).
+  function cambiarTema(t, btn) {
+    const aplicar = () => { E.d.perfil.tema = t; E.guardar(); aplicarTema(); repintar(); };
+    let quieto = false; try { quieto = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* nada */ }
+    if (!document.startViewTransition || quieto || !btn) { aplicar(); return; }
+    const r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const vt = document.startViewTransition(aplicar);
+    vt.ready.then(() => document.documentElement.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${R}px at ${x}px ${y}px)`] },
+      { duration: 600, easing: 'cubic-bezier(.2, .8, .2, 1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+  }
   const btnTema = (cls) => `<button class="${cls} btn-tema" data-acc="tema" aria-label="${oscuro() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}">${ico(oscuro() ? 'sol' : 'luna')}<span>${oscuro() ? 'Claro' : 'Oscuro'}</span></button>`;
 
   // ───────────────────────── carga de cursos ─────────────────────────
@@ -167,7 +178,7 @@
     }));
   }
   const cargarCursos = (ids) => Promise.all([...new Set(ids)].map(cargarCurso));
-  const cargando = (t) => `<div class="cargando">${buho('piensa', 'm')}<p>${esc(t || 'Abriendo el cuaderno…')}</p></div>`;
+  const cargando = (t) => `<div class="cargando">${buho('lee', 'm')}<p>${esc(t || 'Abriendo el cuaderno…')}</p></div>`;
   const fallo = (t) => `<div class="pagina angosto"><div class="vacio">${buho('animo', 's')}<p>${esc(t || 'No se pudo cargar esta parte. Revisa tu conexión y vuelve a intentar.')}</p><a class="btn" href="#inicio">Volver a Hoy</a></div></div>`;
 
   // ───────────────────────── escalera de niveles ─────────────────────────
@@ -426,7 +437,7 @@
       if (R.sup && R.sig) prim = btnPrim('clase', `Subir al nivel ${R.sig} ` + ico('flecha'), ` data-id="${P.tid}" data-modo="practica" data-n="${R.sig}"`);
       else if (R.quedan > 0) prim = btnPrim('clase', 'Otra tanda de este nivel', ` data-id="${P.tid}" data-modo="practica" data-n="${P.n}"`);
       else prim = btnPrim('salir', 'Volver al tema');
-      return { main: `<section class="pl-fin"><div class="fin-cab">${buho(R.sup ? 'fiesta' : 'animo', 'l')}${anillo(niv, 96)}</div><p class="eyebrow">Nivel ${P.n} · ${NIVEL[P.n]}</p><h1>${titulo}</h1>${tira}<p>${msg}</p></section>`, bar: (prim.includes('data-acc="salir"') ? '<span></span>' : volver) + prim };
+      return { main: `<section class="pl-fin"><div class="fin-cab">${buho(R.sup ? 'fiesta' : 'animo', 'l')}${anillo(niv, 96)}</div>${R.sup ? `<span class="insignia">${ico('trofeo')} ¡Nivel ${P.n} superado!</span>` : ''}<p class="eyebrow">Nivel ${P.n} · ${NIVEL[P.n]}</p><h1${R.sup ? ' class="logro"' : ''}>${titulo}</h1>${tira}<p>${msg}</p></section>`, bar: (prim.includes('data-acc="salir"') ? '<span></span>' : volver) + prim };
     }
     if (P.tipo === 'reto') prim = btnPrim('otro', 'Otro reto ' + ico('repetir'));
     else if (P.tipo === 'repaso' && E.pendientesRepaso().length) prim = btnPrim('otro', 'Seguir repasando ' + ico('flecha'));
@@ -472,7 +483,7 @@
     }
     ui.anim = 'veredicto';
     repintar();
-    if (ok && !st.ayuda) { const b = $('.pl-feed'), r = b && b.getBoundingClientRect(); BH.confeti(16, r ? r.left + 30 : null, r ? r.top : null); }
+    if (ok && !st.ayuda) { const b = $('.pl-feed'), r = b && b.getBoundingClientRect(); BH.confeti(16, r ? r.left + 30 : null, r ? r.top : null); BH.estrellas($('.pl-main .opt.ok')); }
   }
 
   // ───────────────────────── páginas ─────────────────────────
@@ -554,7 +565,7 @@
     const d = E.d, tot = E.totales(), dias = diasParaExamen(), rep = E.pendientesRepaso().length;
     const AR = IDX.areas || {};
     const racha = E.racha();
-    const cab = `<header class="hoy-cab"><div class="saludo"><button class="buho-btn" data-acc="buho-tip" aria-label="Otro consejo del profe">${buho('hola', 'm')}</button><div><p class="eyebrow">${d.perfil.area ? 'Área ' + d.perfil.area : 'Docente UNCP'}${dias != null && dias >= 0 ? ` · faltan ${dias} día${dias === 1 ? '' : 's'} para tu examen` : ''}</p><h1>${d.perfil.nombre ? 'Hola, ' + esc(d.perfil.nombre) : 'Hola'}</h1><p class="dice" aria-live="polite">${esc(dichoDelProfe(rep))}</p></div></div>
+    const cab = `<header class="hoy-cab"><div class="saludo"><button class="buho-btn" data-acc="buho-tip" data-t="${ui.truco == null ? '' : ui.truco}" aria-label="Otro consejo del profe">${buho('hola', 'm')}</button><div><p class="eyebrow">${d.perfil.area ? 'Área ' + d.perfil.area : 'Docente UNCP'}${dias != null && dias >= 0 ? ` · faltan ${dias} día${dias === 1 ? '' : 's'} para tu examen` : ''}</p><h1>${d.perfil.nombre ? 'Hola, ' + esc(d.perfil.nombre) : 'Hola'}</h1><p class="dice" aria-live="polite"><span class="dice-f">${esc(dichoDelProfe(rep))}</span><span class="dice-t" aria-hidden="true"></span></p></div></div>
       <div class="pildoras"><span class="pildora${racha ? ' viva' : ''}">${ico('llama')} ${racha} día${racha === 1 ? '' : 's'} seguidos</span><span class="pildora">${ico('ok')} ${tot.hoy} hoy</span>${btnTema('pildora')}</div></header>`;
     let foco;
     if (!d.perfil.area) {
@@ -637,7 +648,7 @@
       if (!ts.length) return '';
       return `<section class="curso-sec"><div class="curso-cab"><h2>${esc(c.nombre)}</h2><span class="barra"><i style="width:${pct(dominioCurso(c))}%"></i></span><span class="mini">${ts.length} tema${ts.length === 1 ? '' : 's'}</span></div><ol class="lista-temas">${ts.map((t) => filaTema(TEMAS[t.id])).join('')}</ol></section>`;
     }).join('');
-    return secs || `<div class="vacio"><p>No encontré temas con «${esc(f.q)}». Prueba con otra palabra.</p></div>`;
+    return secs || `<div class="vacio">${buho('piensa', 's')}<p>No encontré temas con «${esc(f.q)}». Prueba con otra palabra.</p></div>`;
   }
   V.cursos = function () {
     const f = ui.filtro;
@@ -956,7 +967,7 @@
       ${ids.length ? `<div class="fila"><button class="btn btn-primario btn-grande" data-acc="practicar-errores">${ico('repetir')} Volver a intentar ${Math.min(10, vis.length)}${f ? ' de este curso' : ''}</button></div>
       ${cursosCon.length > 1 ? `<div class="chips-filtro"><button class="chipf${!f ? ' on' : ''}" data-acc="filtro-err" data-c="">Todos (${ids.length})</button>${cursosCon.map((c) => `<button class="chipf${f === c.id ? ' on' : ''}" data-acc="filtro-err" data-c="${c.id}">${esc(c.nombre)}</button>`).join('')}</div>` : ''}
       <div class="err-lista">${vis.slice(0, 80).map(fila).join('')}</div>${vis.length > 80 ? `<p class="mini">Se muestran los 80 más recientes de ${vis.length}.</p>` : ''}`
-      : '<div class="vacio"><p>Todavía no tienes errores guardados. Cuando falles un ejercicio o lo resuelvas mirando la solución, aparecerá aquí.</p></div>'}</div>`;
+      : '<div class="vacio">' + buho('feliz', 's') + '<p>Todavía no tienes errores guardados. Cuando falles un ejercicio o lo resuelvas mirando la solución, aparecerá aquí.</p></div>'}</div>`;
   };
 
   // ── Formulario general ──
@@ -967,7 +978,7 @@
       if (!ts.length) return '';
       return `<section class="curso-sec"><h2>${esc(c.nombre)}</h2>${ts.map((t) => `<details class="form-item" data-form-lazy="${t.id}"${q ? ' open' : ''}><summary>${esc(DATOS[c.id].temas[t.id].titulo)}</summary><div class="form-c">${q ? rico(DATOS[c.id].temas[t.id].formulas) + `<a class="mini" href="#tema-${t.id}">Ir a la lección</a>` : ''}</div></details>`).join('')}</section>`;
     }).join('');
-    return secs || `<div class="vacio"><p>No encontré fórmulas con «${esc(f.q)}».</p></div>`;
+    return secs || `<div class="vacio">${buho('piensa', 's')}<p>No encontré fórmulas con «${esc(f.q)}».</p></div>`;
   }
   V.formulario = function () {
     if (todosLosCursos().some((c) => !DATOS[c])) { cargarCursos(todosLosCursos()).then(pintar, () => { $('#vista').innerHTML = fallo(); }); return cargando('Juntando todas las fórmulas…'); }
@@ -1130,9 +1141,12 @@ Solución original: ${e.trad.join(' ')}`;
       else if (r.startsWith('clase-')) html = vistaClase(r.slice(6));
       else html = (V[r] || V.inicio)();
     } catch (err) { html = fallo('Algo falló al mostrar esta página.'); if (window.console) console.error(err); }
-    v.className = ui.anim ? 'anim-' + ui.anim : ''; ui.anim = null;
+    const an = ui.anim;
+    v.className = an ? 'anim-' + an : ''; ui.anim = null;
     v.innerHTML = html;
     HJ.montar(v);
+    if (an === 'pagina' || an === 'buho') BH.escribir(v.querySelector('.dice'), v.querySelector('.saludo .buho'));
+    if (an === 'pagina') BH.contar(v);
     document.body.classList.toggle('modo-player', ui.modoPlayer);
     pintarNav(); pintarChat();
     document.title = 'Docente UNCP';
@@ -1208,9 +1222,9 @@ Solución original: ${e.trad.join(' ')}`;
     },
     'filtro-err'(b) { ui.filtroErr = b.dataset.c; repintar(); },
     'filtro-form'(b) { ui.filtroForm.curso = b.dataset.c; repintar(); },
-    tema() { E.d.perfil.tema = oscuro() ? 'claro' : 'oscuro'; E.guardar(); aplicarTema(); repintar(); },
-    'tema-set'(b) { E.d.perfil.tema = b.dataset.t; E.guardar(); aplicarTema(); repintar(); },
-    'buho-tip'() { ui.tip++; ui.anim = 'buho'; repintar(); },
+    tema(b) { cambiarTema(oscuro() ? 'claro' : 'oscuro', b); },
+    'tema-set'(b) { if (b.dataset.t !== (oscuro() ? 'oscuro' : 'claro')) cambiarTema(b.dataset.t, b); },
+    'buho-tip'() { ui.tip++; ui.truco = ui.truco == null ? 0 : (ui.truco + 1) % 3; ui.anim = 'buho'; repintar(); },
     'guia-ok'() { E.d.perfil.vioGuia = 1; E.guardar(); repintar(); },
     gemelo() { pedirGemelo(); },
     'sim-ir'(b) { if (ui.sim) { ui.sim.i = +b.dataset.k; ui.sim.rejilla = false; ui.confirmar = null; repintar(true); } },
