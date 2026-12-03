@@ -52,7 +52,7 @@ Si sobre una carga actúan varias, cada una ejerce su propia fuerza de Coulomb, 
 2. Calcula el módulo de cada fuerza con Coulomb.
 3. Suma como vectores: en la misma recta, suma o resta; si son perpendiculares, Pitágoras; en otro caso, descompón.
 
-@fig {"t":"geo","pts":{"A":[0,0],"B":[3,0],"C":[6,0],"_f1":[3,-0.45],"_f2":[5,-0.45],"_g1":[3,-0.95],"_g2":[4,-0.95]},"lab":{"A":"A (+4 µC)","B":"B (+1 µC)","C":"C (−2 µC)"},"labpos":{"A":"N","B":"N","C":"N"},"circ":[{"c":"A","r":0.15,"fill":true},{"c":"B","r":0.15,"fill":true},{"c":"C","r":0.15,"fill":true}],"seg":[["A","C","dash"],["_f1","_f2","force","0,4 N"],["_g1","_g2","force","0,2 N"]],"w":320,"cap":"Fuerzas sobre la carga de B (AB = BC = 30 cm): la repulsión de A (0,4 N) y la atracción de C (0,2 N) apuntan hacia C"}
+@fig {"t":"geo","pts":{"_a":[0,0],"_b":[3,0],"_c":[6,0],"_f1":[3,-0.45],"_f2":[5,-0.45],"_g1":[3,-0.95],"_g2":[4,-0.95]},"circ":[{"c":"_a","r":0.15,"fill":true},{"c":"_b","r":0.15,"fill":true},{"c":"_c","r":0.15,"fill":true}],"txt":[{"at":[0,0.5],"t":"A (+4 µC)"},{"at":[3,0.5],"t":"B (+1 µC)"},{"at":[6,0.5],"t":"C (−2 µC)"}],"seg":[["_a","_c","dash"],["_f1","_f2","force","0,4 N"],["_g1","_g2","force","0,2 N"]],"w":320,"cap":"Fuerzas sobre la carga de B (AB = BC = 30 cm): la repulsión de A (0,4 N) y la atracción de C (0,2 N) apuntan hacia C"}
 
 > **Ejemplo:** en una recta, $q_A = +4\ \mu\text{C}$, $q_B = +1\ \mu\text{C}$ a $30\ \text{cm}$ de $A$, y $q_C = -2\ \mu\text{C}$ a $30\ \text{cm}$ de $B$, del otro lado. Sobre $q_B$: $A$ la repele con $\dfrac{9 \times 10^9 \times 4 \times 10^{-6} \times 10^{-6}}{0{,}09} = 0{,}4\ \text{N}$ (alejándola de $A$, hacia $C$) y $C$ la atrae con $\dfrac{9 \times 10^9 \times 2 \times 10^{-6} \times 10^{-6}}{0{,}09} = 0{,}2\ \text{N}$ (hacia $C$). Como apuntan igual, se suman: $0{,}6\ \text{N}$ hacia $C$.
 
@@ -280,7 +280,7 @@ nivel: 2
 @q
 Tres cargas puntuales están en una recta, como muestra la figura: $q_A = +3\ \mu\text{C}$, $q_B = -1\ \mu\text{C}$ y $q_C = +2\ \mu\text{C}$, con $AB = 30\ \text{cm}$ y $BC = 10\ \text{cm}$. ¿Cuál es la fuerza eléctrica resultante sobre $q_B$?
 
-@fig {"t":"geo","pts":{"A":[0,0],"B":[3,0],"C":[4,0]},"labpos":{"A":"N","B":"N","C":"N"},"circ":[{"c":"A","r":0.12,"fill":true},{"c":"B","r":0.12,"fill":true},{"c":"C","r":0.12,"fill":true}],"seg":[["A","C","dash"]],"txt":[{"at":[0,-0.42],"t":"+3 µC"},{"at":[3,-0.42],"t":"−1 µC"},{"at":[4,-0.42],"t":"+2 µC"},{"at":[1.5,0.5],"t":"30 cm"},{"at":[3.5,0.5],"t":"10 cm"}],"w":340}
+@fig {"t":"geo","pts":{"_a":[0,0],"_b":[3,0],"_c":[4,0]},"circ":[{"c":"_a","r":0.12,"fill":true},{"c":"_b","r":0.12,"fill":true},{"c":"_c","r":0.12,"fill":true}],"seg":[["_a","_c","dash"]],"txt":[{"at":[0,0.32],"t":"A"},{"at":[3,0.32],"t":"B"},{"at":[4,0.32],"t":"C"},{"at":[0,-0.42],"t":"+3 µC"},{"at":[3,-0.42],"t":"−1 µC"},{"at":[4,-0.42],"t":"+2 µC"},{"at":[1.5,0.32],"t":"30 cm"},{"at":[3.5,0.32],"t":"10 cm"}],"w":340}
 @opts
 A) $2{,}1\ \text{N}$, hacia $C$
 B) $1{,}5\ \text{N}$, hacia $C$
@@ -367,7 +367,7 @@ nivel: 3
 @q
 Una esferita $A$ de $30\ \text{g}$ y carga $+2\ \mu\text{C}$ cuelga de un hilo aislante. Al acercarle otra esferita $B$, fija, el hilo se inclina hacia $B$ hasta formar $53^\circ$ con la vertical; en el equilibrio, $A$ y $B$ quedan a la misma altura y separadas $30\ \text{cm}$. ¿Cuál es la carga de $B$? ($g = 10\ \text{m/s}^2$)
 
-@fig {"t":"geo","pts":{"_c1":[1.2,4],"_c2":[-1.2,4],"_o":[0,4],"_v":[0,2.2],"A":[2,2.5],"B":[5,2.5],"_b0":[5,2.3],"_b1":[5,0.8],"_f1":[4.4,0.8],"_f2":[5.6,0.8]},"labpos":{"A":"S","B":"N"},"circ":[{"c":"A","r":0.18,"fill":true},{"c":"B","r":0.18,"fill":true}],"seg":[["_c1","_c2","ground"],["_o","A"],["_o","_v","dash"],["A","B","dash"],["_b0","_b1","bold"],["_f1","_f2","ground"]],"ang":[{"v":"_o","a":"_v","b":"A","t":"53°"}],"len":[["A","B","30 cm"]],"w":280}
+@fig {"t":"geo","pts":{"_c1":[1.2,4],"_c2":[-1.2,4],"_o":[0,4],"_v":[0,2.2],"A":[2,2.5],"B":[5,2.5],"_b0":[5,2.3],"_b1":[5,0.8],"_f1":[4.4,0.8],"_f2":[5.6,0.8]},"labpos":{"A":"SW","B":"NE"},"circ":[{"c":"A","r":0.15,"fill":true},{"c":"B","r":0.15,"fill":true}],"seg":[["_c1","_c2","ground"],["_o","A"],["_o","_v","dash"],["A","B","dash"],["_b0","_b1","bold"],["_f1","_f2","ground"]],"ang":[{"v":"_o","a":"_v","b":"A","t":"53°"}],"len":[["A","B","30 cm"]],"w":280}
 @opts
 A) $+2\ \mu\text{C}$
 B) $-2\ \mu\text{C}$
@@ -398,7 +398,7 @@ nivel: 3
 @q
 En dos vértices de un triángulo equilátero de $30\ \text{cm}$ de lado hay cargas de $+2\ \mu\text{C}$ cada una. ¿Cuál es el módulo del campo eléctrico en el tercer vértice $P$?
 
-@fig {"t":"geo","pts":{"A":[0,0],"B":[3,0],"P":[1.5,2.598]},"lab":{"A":"+2 µC","B":"+2 µC"},"labpos":{"A":"SW","B":"SE","P":"N"},"circ":[{"c":"A","r":0.15,"fill":true},{"c":"B","r":0.15,"fill":true}],"seg":[["A","B"],["B","P"],["P","A"]],"len":[["A","B","30 cm"]],"w":220}
+@fig {"t":"geo","pts":{"_a":[0,0],"_b":[3,0],"P":[1.5,2.598]},"labpos":{"P":"N"},"circ":[{"c":"_a","r":0.15,"fill":true},{"c":"_b","r":0.15,"fill":true}],"seg":[["_a","_b"],["_b","P"],["P","_a"]],"len":[["_a","_b","30 cm"]],"txt":[{"at":[-0.35,-0.4],"t":"+2 µC"},{"at":[3.35,-0.4],"t":"+2 µC"}],"w":220}
 @opts
 A) $4 \times 10^5\ \text{N/C}$
 B) $2 \times 10^5\ \text{N/C}$

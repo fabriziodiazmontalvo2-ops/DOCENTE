@@ -70,7 +70,7 @@ $h_1$ y $h_2$ se miden **desde la línea de A y B** hacia arriba. El líquido me
 
 > **Ejemplo:** con aceite ($800\ \text{kg/m}^3$) y agua, una columna de $10\ \text{cm}$ de agua equilibra $h_1 = \dfrac{1000(10)}{800} = 12{,}5\ \text{cm}$ de aceite.
 
-> **Truco:** con tres líquidos, traza la horizontal por la separación **más baja** y suma en cada rama las columnas que quedan encima, cada una con su densidad (o su peso específico): $\sum \rho h$ de una rama $= \sum \rho h$ de la otra. Por ejemplo, si en una rama hay $3\ \text{cm}$ de un líquido de $2\ \text{g/cm}^3$ y encima $4\ \text{cm}$ de agua, y en la otra solo aceite de $0{,}8\ \text{g/cm}^3$, la columna de aceite mide $\dfrac{2(3) + 1(4)}{0{,}8} = 12{,}5\ \text{cm}$.
+> **Truco:** con tres líquidos, traza la horizontal por la separación **más baja** y suma en cada rama las columnas que quedan encima, cada una con su densidad (o su peso específico): $\sum \rho h$ de una rama $= \sum \rho h$ de la otra. Por ejemplo, si sobre esa horizontal una rama tiene $3\ \text{cm}$ de un líquido de $2\ \text{g/cm}^3$ y encima $4\ \text{cm}$ de agua, y la otra rama tiene solo aceite de $0{,}8\ \text{g/cm}^3$, la columna de aceite mide $\dfrac{2(3) + 1(4)}{0{,}8} = 12{,}5\ \text{cm}$.
 
 @teoria Principio de Pascal y prensa hidráulica
 La presión que se aplica a un líquido encerrado se transmite íntegra a todos sus puntos (**principio de Pascal**). En la **prensa hidráulica**, una fuerza pequeña $F_1$ sobre el émbolo menor produce una fuerza grande $F_2$ en el émbolo mayor:

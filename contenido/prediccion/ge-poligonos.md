@@ -39,20 +39,20 @@ tema: ge-poligonos
 nivel: 4
 pred: 2027-I
 @q
-En el trapecio rectángulo ABCD, recto en A y en B, las bases miden BC = 4 y AD = 14. Si la diagonal $\overline{AC}$ forma con la base $\overline{AD}$ un ángulo que es el doble del ángulo ADC, calcula AC.
+En el trapecio rectángulo ABCD, recto en A y en B, las bases miden BC = 4 y AD = 14. Si la diagonal $\overline{AC}$ forma con la base $\overline{AD}$ un ángulo que es el doble del ángulo ADC, calcula el área del trapecio.
 
 @fig {"t":"geo","pts":{"A":[0,0],"B":[0,4.472],"C":[4,4.472],"D":[14,0]},"seg":[["A","B"],["B","C"],["C","D"],["D","A"],["A","C"]],"ang":[{"v":"A","a":"D","b":"C","t":"2θ"},{"v":"D","a":"C","b":"A","t":"θ"},{"v":"A","a":"D","b":"B","right":true},{"v":"B","a":"C","b":"A","right":true}],"len":[["B","C","4"],["A","D","14"]],"w":380}
 @opts
-A) 5
-B) $2\sqrt{10}$
-C) 8
-D) 10
-E) 6
+A) 54
+B) $9\sqrt{5}$
+C) 36
+D) $36\sqrt{5}$
+E) $18\sqrt{5}$
 @ans E
 @idea
-Un ángulo $2\theta$ frente a otro $\theta$ (como en el trapecio de ángulos $2\theta$ y $\theta$): se construye un **triángulo isósceles** que «parta» el ángulo doble, usando que el **ángulo exterior** de un triángulo es la suma de los dos interiores no adyacentes.
+Falta la altura del trapecio, y para hallarla primero se calcula la diagonal AC. Con un ángulo $2\theta$ frente a otro $\theta$ se construye un **triángulo isósceles** que «parta» el ángulo doble, usando que el **ángulo exterior** de un triángulo es la suma de los dos interiores no adyacentes.
 @pista
-Traza la altura $\overline{CH}$. ¿Cuánto mide AH? Ubica E en $\overline{AD}$ con $HE = AH$.
+Traza la altura $\overline{CH}$. ¿Cuánto mide AH? Ubica E en $\overline{AD}$ con $HE = AH$ y calcula primero AC.
 @trad
 Traza $\overline{CH} \perp \overline{AD}$. ABCH es un rectángulo, así que $AH = BC = 4$ y $HD = 14 - 4 = 10$.
 
@@ -64,13 +64,17 @@ $$2\theta = m\angle ECD + \theta \;\Rightarrow\; m\angle ECD = \theta = m\angle 
 
 El triángulo CED es isósceles: $EC = ED = 6$. Por lo tanto $AC = CE = 6$.
 
-**Respuesta: 6 (E).**
+Altura del trapecio, con Pitágoras en el triángulo ABC: $AB = \sqrt{AC^2 - BC^2} = \sqrt{36 - 16} = 2\sqrt{5}$.
+
+$$\text{Área} = \frac{BC + AD}{2} \cdot AB = \frac{4 + 14}{2} \cdot 2\sqrt{5} = 18\sqrt{5}$$
+
+**Respuesta: $18\sqrt{5}$ (E).**
 @fast
 Con $h = CH$: $\tan\theta = \dfrac{h}{10}$ y $\tan 2\theta = \dfrac{h}{4}$. Usa $\tan 2\theta = \dfrac{2\tan\theta}{1 - \tan^2\theta}$:
 
 $$\frac{h/5}{1 - h^2/100} = \frac{h}{4} \;\Rightarrow\; \frac{4}{5} = 1 - \frac{h^2}{100} \;\Rightarrow\; h^2 = 20$$
 
-$AC = \sqrt{4^2 + 20} = 6$.
+Así $h = 2\sqrt{5}$ y el área es $\dfrac{4 + 14}{2} \cdot 2\sqrt{5} = 18\sqrt{5}$.
 
 @ejercicio
 id: ge-poligonos-p03
