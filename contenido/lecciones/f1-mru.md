@@ -6,10 +6,12 @@ prerrequisitos: nv-ecuaciones, f1-vectores
 @examen
 En los últimos exámenes la UNCP pregunta cinemática casi siempre **con una gráfica**. Los modelos que se repiten:
 
-- **Gráfica x–t de un MRU:** hallar la velocidad (la pendiente), la posición en un instante o la ecuación de posición $x = x_0 + vt$.
-- **Encuentro de dos móviles**, con datos o leyendo dos rectas en una gráfica x–t: el punto donde se cruzan es el encuentro.
+- **Gráfica x–t de un MRU:** hallar la velocidad (la pendiente), la posición en un instante (Primera Selección 2026) o la ecuación de posición $x = x_0 + vt$.
+- **Encuentro de dos móviles**, con datos o leyendo dos rectas en una gráfica x–t (UNCP 2024-I): el punto donde se cruzan es el encuentro, y el tiempo puede salir en fracción.
+- **Móviles que salen del mismo punto en direcciones perpendiculares** (UNCP 2026-II): la separación crece según Pitágoras.
 - **MRUV con fórmulas:** arranque desde el reposo, frenado, distancia recorrida en un segundo determinado.
 - **Gráfica v–t:** el área bajo la recta es el desplazamiento y la pendiente es la aceleración. En la gráfica a–t, el área es el cambio de velocidad.
+- **Proposiciones V o F sobre una gráfica** x–t o v–t (Primera Selección 2022, UNCP 2022-II): sentido del movimiento, desplazamiento, rapidez media, instante en que el móvil invierte su sentido.
 - **Tablas de distancia y tiempo** de un móvil con velocidad constante (proporcionalidad directa).
 
 Lo primero siempre: decide si la velocidad es **constante** (MRU) o **cambia de manera uniforme** (MRUV), y pasa todo a m, s y m/s.
@@ -53,6 +55,10 @@ Dos móviles con MRU, separados una distancia $d$, parten **al mismo tiempo**:
 > **Ejemplo:** dos ciclistas separados 600 m van al encuentro con 8 m/s y 7 m/s: $t_e = \dfrac{600}{8 + 7} = 40$ s. Si el de 8 m/s persiguiera al de 7 m/s: $t_{al} = \dfrac{600}{8 - 7} = 600$ s.
 
 > **Truco:** piensa en cuánto **se acorta la separación** cada segundo: $v_A + v_B$ si se acercan, $v_A - v_B$ si uno persigue al otro. Con la misma idea calculas cuánto se separan si se alejan.
+
+**Direcciones perpendiculares:** si parten del mismo punto, uno hacia el norte y otro hacia el este, sus recorridos $v_At$ y $v_Bt$ son los catetos de un triángulo rectángulo. La separación es la hipotenusa: $\ d = t\sqrt{v_A^{2} + v_B^{2}}$.
+
+> **Ejemplo:** desde un cruce salen dos ciclistas, uno al norte con 5 m/s y otro al este con 12 m/s. Cada segundo se separan $\sqrt{5^{2} + 12^{2}} = 13$ m, así que estarán a 390 m después de $\dfrac{390}{13} = 30$ s.
 
 @teoria Gráfica x–t en el MRU
 En el MRU la gráfica posición–tiempo es una **recta**:
@@ -129,6 +135,7 @@ Resumen de las tres gráficas:
 - Desplazamiento $\Delta x = x_f - x_i$; $\ v_m = \dfrac{\Delta x}{\Delta t}$; rapidez media $= \dfrac{d}{t}$
 - MRU: $d = vt$, $\ x = x_0 + vt$
 - Encuentro: $t_e = \dfrac{d}{v_A + v_B}$; $\ $ alcance: $t_{al} = \dfrac{d}{v_A - v_B}$
+- Perpendiculares desde el mismo punto: separación $d = t\sqrt{v_A^{2} + v_B^{2}}$
 - MRUV: $v_f = v_0 \pm at$, $\ d = v_0t \pm \tfrac{1}{2}at^{2}$, $\ v_f^{2} = v_0^{2} \pm 2ad$, $\ d = \left(\tfrac{v_0 + v_f}{2}\right)t$
 - $n$-ésimo segundo: $d_n = v_0 \pm \tfrac{1}{2}a(2n - 1)$; $\ $ desde el reposo recorre 1, 3, 5, 7… veces $\tfrac{a}{2}$ en cada segundo
 - x–t: pendiente $= v$; $\ $ v–t: pendiente $= a$, área $=$ desplazamiento; $\ $ a–t: área $= \Delta v$
@@ -175,9 +182,9 @@ La rapidez cambia de manera uniforme: es **MRUV**. Para la aceleración, el dato
 @trad
 Esquema: $v_0 = 36$ km/h $= 10$ m/s, $\ v_f = 72$ km/h $= 20$ m/s, $\ d = 75$ m; acelera (signo $+$).
 
-Aceleración, con la fórmula sin tiempo:
+Aceleración, con la fórmula sin tiempo, $v_f^{2} = v_0^{2} + 2ad$:
 
-$$v_f^{2} = v_0^{2} + 2ad \quad\Rightarrow\quad 20^{2} = 10^{2} + 2a(75) \quad\Rightarrow\quad 300 = 150a \quad\Rightarrow\quad a = 2\ \text{m/s}^{2}$$
+$$20^{2} = 10^{2} + 2a(75) \quad\Rightarrow\quad 300 = 150a \quad\Rightarrow\quad a = 2\ \text{m/s}^{2}$$
 
 Tiempo: $v_f = v_0 + at \Rightarrow 20 = 10 + 2t \Rightarrow t = 5$ s.
 
@@ -334,7 +341,9 @@ Frena hasta detenerse: **MRUV** con $v_f = 0$. No hay dato de tiempo ni lo piden
 @trad
 Esquema: $v_0 = 72$ km/h $= 20$ m/s, $\ v_f = 0$, $\ d = 40$ m; frena (signo $-$).
 
-$$v_f^{2} = v_0^{2} - 2ad \quad\Rightarrow\quad 0 = 20^{2} - 2a(40) \quad\Rightarrow\quad 80a = 400 \quad\Rightarrow\quad a = 5\ \text{m/s}^{2}$$
+Fórmula sin tiempo, $v_f^{2} = v_0^{2} - 2ad$:
+
+$$0 = 20^{2} - 2a(40) \quad\Rightarrow\quad 80a = 400 \quad\Rightarrow\quad a = 5\ \text{m/s}^{2}$$
 
 **Respuesta: 5 m/s² (E).** La A sale de olvidar el 2 de la fórmula, la C de no convertir 72 km/h y la D de dividir la rapidez entre la distancia.
 @fast
@@ -344,32 +353,38 @@ Con la rapidez media: frena de 20 a 0, así que su rapidez media es 10 m/s y tar
 id: f1-mru-e06
 nivel: 2
 @q
-La gráfica v–t muestra el movimiento de un auto. ¿Qué distancia recorre en los 10 s?
+La gráfica v–t muestra el movimiento de un auto que se desplaza en línea recta. Indica la verdad (V) o falsedad (F) de las proposiciones:
 
 @fig {"t":"geo","pts":{"_o":[0,0],"_t2":[11.3,0],"_v2":[0,9.3],"_q0":[0,2],"_q6":[6,8],"_q10":[10,8],"_f6":[6,0],"_f10":[10,0],"_g8":[0,8]},"seg":[["_o","_t2","arrow"],["_o","_v2","arrow"],["_q0","_q6","bold"],["_q6","_q10","bold"],["_q6","_f6","dash"],["_q10","_f10","dash"],["_q6","_g8","dash"]],"shade":[["_o","_q0","_q6","_q10","_f10"]],"txt":[{"at":[11.6,-0.5],"t":"t (s)"},{"at":[1.3,9.4],"t":"v (m/s)"},{"at":[-0.5,2],"t":"4"},{"at":[-0.6,8],"t":"16"},{"at":[6,-0.5],"t":"6"},{"at":[10,-0.5],"t":"10"}],"w":260}
+
+I. Entre $t = 0$ y $t = 6$ s, su aceleración es 2 m/s².
+
+II. Entre $t = 6$ s y $t = 10$ s, el auto está en reposo.
+
+III. En los 10 s recorre 124 m.
 @opts
-A) 160 m
-B) 112 m
-C) 124 m
-D) 64 m
-E) 136 m
+A) VVV
+B) FFV
+C) VFV
+D) VFF
+E) FVF
 @ans C
 @idea
-Piden distancia con una **gráfica v–t** que no baja del eje: es el **área** bajo la gráfica (tarjeta **Gráfica v–t: pendiente y área**). Se parte en un trapecio y un rectángulo.
+Proposiciones sobre una **gráfica v–t**: la pendiente es la aceleración y el área es el desplazamiento (tarjeta **Gráfica v–t: pendiente y área**). La trampa está en la II: un tramo **horizontal** en la v–t es un MRU, no reposo.
 @pista
-El primer tramo es un trapecio de bases 4 y 16.
+En una gráfica v–t, ¿qué significa un tramo horizontal a la altura de 16 m/s? Para la III, parte el área en un trapecio y un rectángulo.
 @trad
 Esquema: de 0 a 6 s la velocidad sube de 4 a 16 m/s (MRUV); de 6 a 10 s se mantiene en 16 m/s (MRU).
 
-Trapecio (0 a 6 s): $\left(\dfrac{4 + 16}{2}\right)(6) = 60$ m.
+I. Pendiente del primer tramo: $a = \dfrac{16 - 4}{6 - 0} = \dfrac{12}{6} = 2$ m/s². **Verdadera.**
 
-Rectángulo (6 a 10 s): $16 \cdot 4 = 64$ m.
+II. Entre 6 y 10 s la velocidad vale 16 m/s, no cero: el auto avanza con MRU. Estaría en reposo si la gráfica fuera por el eje del tiempo. **Falsa.**
 
-Distancia total: $60 + 64 = 124$ m.
+III. Área: trapecio de 0 a 6 s, $\left(\dfrac{4 + 16}{2}\right)(6) = 60$ m, más rectángulo de 6 a 10 s, $16 \cdot 4 = 64$ m. Total: $60 + 64 = 124$ m. **Verdadera.**
 
-**Respuesta: 124 m (C).** La B sale de tomar el primer tramo como triángulo (olvidar que parte con 4 m/s) y la A, de suponer 16 m/s todo el tiempo.
+**Respuesta: VFV (C).** La A confunde un tramo horizontal de la v–t con reposo; la D sale de calcular mal el área, por ejemplo tomando el primer tramo como triángulo (112 m); la B falla la pendiente (por ejemplo, $16 \div 6$).
 @fast
-Todo el recorrido es un rectángulo de $16 \times 10 = 160$ menos el triángulo vacío de arriba a la izquierda, $\tfrac{1}{2}(6)(12) = 36$: $160 - 36 = 124$ m.
+Para la III: el rectángulo completo de $16 \times 10 = 160$ menos el triángulo vacío de arriba a la izquierda, $\tfrac{1}{2}(6)(12) = 36$, da $160 - 36 = 124$ m.
 
 @ejercicio
 id: f1-mru-e07

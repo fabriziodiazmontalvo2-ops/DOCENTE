@@ -83,7 +83,9 @@ $$\Delta y = v_0\,t - \frac{1}{2}g\,t^{2} = v_0\,t - 5\,t^{2} \qquad\qquad v_f =
 
 > **Ejemplo:** desde una torre de 25 m se lanza una piedra hacia arriba con 20 m/s. Al llegar al piso, $\Delta y = -25$ m:
 >
-> $$-25 = 20t - 5t^{2} \;\Rightarrow\; t^{2} - 4t - 5 = 0 \;\Rightarrow\; (t - 5)(t + 1) = 0 \;\Rightarrow\; t = 5\ \text{s}$$
+> $$-25 = 20t - 5t^{2} \;\Rightarrow\; t^{2} - 4t - 5 = 0$$
+>
+> $$(t - 5)(t + 1) = 0 \;\Rightarrow\; t = 5\ \text{s}$$
 >
 > Su velocidad al llegar es $v_f = 20 - 10(5) = -30$ m/s, o sea 30 m/s hacia abajo.
 
@@ -148,7 +150,7 @@ Esquema: positivo hacia arriba; $v_0 = +10$ m/s; al llegar al piso, $\Delta y = 
 
 Ecuación vectorial:
 
-$$-40 = 10t - 5t^{2} \;\Rightarrow\; 5t^{2} - 10t - 40 = 0 \;\Rightarrow\; t^{2} - 2t - 8 = 0 \;\Rightarrow\; (t - 4)(t + 2) = 0$$
+$$-40 = 10t - 5t^{2} \;\Rightarrow\; t^{2} - 2t - 8 = 0 \;\Rightarrow\; (t - 4)(t + 2) = 0$$
 
 Se descarta $t = -2$: el tiempo es $t = 4$ s.
 
@@ -225,7 +227,9 @@ En la altura máxima la velocidad es cero. ¿Qué fórmula no usa el tiempo?
 @trad
 Esquema: sube con $v_0 = 25$ m/s hasta $v_f = 0$; frena (signo $-$).
 
-$$v_f^{2} = v_0^{2} - 2gH \;\Rightarrow\; 0 = 25^{2} - 2(10)H \;\Rightarrow\; H = \frac{625}{20} = 31{,}25\ \text{m}$$
+Fórmula sin tiempo: $v_f^{2} = v_0^{2} - 2gH$.
+
+$$0 = 25^{2} - 2(10)H \;\Rightarrow\; H = \frac{625}{20} = 31{,}25\ \text{m}$$
 
 **Respuesta: 31,25 m (A).** La B sale de olvidar el 2 del denominador, la C es el tiempo de subida (2,5 s) y la D es la rapidez media de la subida.
 @fast

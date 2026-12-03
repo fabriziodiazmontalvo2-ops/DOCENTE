@@ -6,7 +6,7 @@ prerrequisitos: nv-potencias, al-exponentes
 @examen
 Es el primer tema de Física y la UNCP lo pregunta de forma corta: sale en un minuto si tienes la tabla de dimensiones en la cabeza. Los modelos que se repiten son:
 
-- **De la ecuación dimensional a la unidad o a la magnitud.** Te dan algo como $MLT^{-2}$ o $ML^{2}T^{-2}$ y preguntan qué unidad del SI le corresponde (newton, joule, watt, pascal…) o de qué magnitud se trata.
+- **De la ecuación dimensional a la unidad o a la magnitud.** Te dan algo como $LMT^{-2}$ o $ML^{2}T^{-2}$ y preguntan qué unidad del SI le corresponde (newton, joule, watt, pascal…) o de qué magnitud se trata. Así salió en la UNCP 2019-I.
 - **Principio de homogeneidad.** Una fórmula con constantes desconocidas, como $x = At + Bt^{2}$, y piden la dimensión de una constante o de un cociente entre ellas.
 - **Hallar exponentes.** Una magnitud depende de otras (el periodo de un péndulo, la velocidad de una onda) y piden la fórmula o la suma de los exponentes.
 - **Proposiciones V/F** sobre magnitudes fundamentales y derivadas, escalares y vectoriales, unidades y prefijos.

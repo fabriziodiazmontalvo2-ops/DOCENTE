@@ -3,30 +3,36 @@ id: f1-vectores-r01
 tema: f1-vectores
 nivel: 3
 @q
-Dos vectores $\vec{A}$ y $\vec{B}$, de módulos 8 y 5, salen del mismo punto y forman un ángulo de $60^\circ$. Halla el módulo de su diferencia, $|\vec{A} - \vec{B}|$.
+En el triángulo $ABC$ de la figura, el punto $N$ está sobre el lado $\overline{BC}$ y cumple $BN = 2\,NC$. Expresa el vector $\vec{x} = \overrightarrow{AN}$ en función de $\vec{a} = \overrightarrow{AB}$ y $\vec{b} = \overrightarrow{AC}$.
+
+@fig {"t":"geo","pts":{"A":[0,0],"B":[6,0],"C":[3,4.5],"N":[4,3]},"seg":[["A","B","force"],["A","C","force"],["B","C"],["A","N","arrow"]],"txt":[{"at":[3,-0.55],"t":"a"},{"at":[1.1,2.6],"t":"b"},{"at":[2.35,1.15],"t":"x"},{"at":[5.5,1.85],"t":"2k"},{"at":[3.95,4.05],"t":"k"}],"w":260}
 @opts
-A) $\sqrt{129}$
-B) 7
-C) 13
-D) 3
-E) $\sqrt{89}$
+A) $\dfrac{2\vec{a} + \vec{b}}{3}$
+B) $\dfrac{\vec{a} + 2\vec{b}}{3}$
+C) $\dfrac{\vec{a} + \vec{b}}{2}$
+D) $\dfrac{5\vec{a} - 2\vec{b}}{3}$
+E) $2\vec{b} - \vec{a}$
 @ans B
 @idea
-Tarjeta «Resultante máxima, mínima y diferencia de vectores»: la diferencia es la **otra diagonal** del paralelogramo. Su fórmula es la del paralelogramo con el signo del coseno cambiado.
+Tarjeta «Método del polígono», parte «Un vector en función de otros»: se va de $A$ a $N$ por un camino de flechas conocidas. El dato $BN = 2\,NC$ dice qué fracción de $\overrightarrow{BC}$ es $\overrightarrow{BN}$.
 @pista
-$|\vec{A} - \vec{B}|^{2} = A^{2} + B^{2} - 2AB\cos\theta$.
+Ve de $A$ a $N$ pasando por $B$: $\overrightarrow{AN} = \overrightarrow{AB} + \overrightarrow{BN}$. ¿Cómo se escribe $\overrightarrow{BC}$ con $\vec{a}$ y $\vec{b}$?
 @trad
-Esquema: $\vec{A}$ y $\vec{B}$ salen del mismo origen con $60^\circ$ entre ellos; la diferencia va de la punta de $\vec{B}$ a la punta de $\vec{A}$.
+Esquema: en la figura, $\overline{BC}$ queda partido en $BN = 2k$ y $NC = k$; entonces $BN$ es $\tfrac{2}{3}$ de $BC$.
 
-Fórmula de la diferencia:
+Lado $\overrightarrow{BC}$, yendo de $B$ a $A$ (al revés de $\vec{a}$) y luego de $A$ a $C$:
 
-$$D = \sqrt{A^{2} + B^{2} - 2AB\cos\theta} = \sqrt{64 + 25 - 2(8)(5)\left(\tfrac{1}{2}\right)}$$
+$$\overrightarrow{BC} = -\vec{a} + \vec{b}$$
 
-$$D = \sqrt{89 - 40} = \sqrt{49} = 7$$
+Tramo $\overrightarrow{BN}$: $\ \overrightarrow{BN} = \tfrac{2}{3}\,\overrightarrow{BC} = \tfrac{2}{3}(\vec{b} - \vec{a})$.
 
-**Respuesta: 7 (B).** La A es la resultante $|\vec{A} + \vec{B}|$ (signo $+$), la E corresponde a vectores perpendiculares y la C y la D son la máxima y la mínima.
+Polígono $A \to B \to N$:
+
+$$\vec{x} = \vec{a} + \frac{2}{3}(\vec{b} - \vec{a}) = \frac{1}{3}\vec{a} + \frac{2}{3}\vec{b} = \frac{\vec{a} + 2\vec{b}}{3}$$
+
+**Respuesta: $\dfrac{\vec{a} + 2\vec{b}}{3}$ (B).** La A invierte la razón (pondría a $N$ más cerca de $B$); la C trata a $N$ como punto medio; la D toma $\overrightarrow{BC} = \vec{a} - \vec{b}$; la E toma $\overrightarrow{BN} = 2\,\overrightarrow{BC}$.
 @fast
-Restar $\vec{B}$ es sumar $-\vec{B}$, que forma con $\vec{A}$ el ángulo suplementario, $120^\circ$. Con 8 y 5 a $120^\circ$: $64 + 25 - 40 = 49$, así que $D = 7$. **Respuesta: (B).**
+$N$ está más cerca de $C$, así que $\vec{b}$ pesa más. Con $BN : NC = 2 : 1$, cada vector lleva como peso el tramo **opuesto**: $\vec{x} = \dfrac{1\cdot\vec{a} + 2\cdot\vec{b}}{1 + 2}$. **Respuesta: (B).**
 
 @ejercicio
 id: f1-vectores-r02

@@ -6,7 +6,8 @@ prerrequisitos: tr-agudos, f1-dimensional
 @examen
 La UNCP pregunta vectores directamente o como primer paso de un problema de fuerzas. Los modelos que se repiten:
 
-- **Vectores en una cuadrícula o dentro de una figura** (cuadrado, hexágono): piden el módulo de una combinación como $|\vec{A} + \vec{B} + \vec{C} - \vec{D}|$. Se resuelve contando cuadraditos o con el método del polígono.
+- **Vectores en una cuadrícula o dentro de una figura** (cuadrado, hexágono): piden el módulo de una combinación como $|\vec{A} + \vec{B} + \vec{C} - \vec{D}|$, como en la Primera Selección 2018. Se resuelve contando cuadraditos o con el método del polígono.
+- **Un vector en función de otros** dentro de un triángulo, con un punto que divide un lado en una razón o con el baricentro, como en la UNCP 2023-II: se sigue un camino de flechas.
 - **Resultante de dos vectores que forman un ángulo** (fórmula del paralelogramo), casi siempre con ángulos notables: $37^\circ$, $53^\circ$, $60^\circ$, $90^\circ$, $120^\circ$.
 - **Resultante máxima y mínima**: con ellas se halla cada módulo y luego la resultante para otro ángulo.
 - **Descomposición rectangular** de varias fuerzas con ángulos de $37^\circ$, $53^\circ$, $30^\circ$ o $45^\circ$.
@@ -42,6 +43,12 @@ Para sumar varios vectores, colócalos **uno a continuación del otro**: el orig
 **Restar** es sumar el opuesto: $\vec{A} - \vec{B} = \vec{A} + (-\vec{B})$. En la cuadrícula, a $\vec{B}$ le cambias los dos signos.
 
 > **Truco:** si los vectores forman un **polígono cerrado** (la punta del último cae en el origen del primero), la resultante es **cero**. Y si dos caminos de flechas van del mismo punto inicial al mismo punto final, los dos suman lo mismo.
+
+**Un vector en función de otros:** para escribir $\overrightarrow{PQ}$ con vectores conocidos, ve de $P$ a $Q$ por un camino de flechas conocidas. Si recorres una flecha al revés, entra con signo menos.
+
+> **Ejemplo:** en el triángulo $ABC$, con $\overrightarrow{AB} = \vec{a}$ y $\overrightarrow{AC} = \vec{b}$: $\ \overrightarrow{BC} = \overrightarrow{BA} + \overrightarrow{AC} = -\vec{a} + \vec{b}$. Si $M$ es el punto medio de $\overline{BC}$: $\ \overrightarrow{AM} = \vec{a} + \tfrac{1}{2}(\vec{b} - \vec{a}) = \dfrac{\vec{a} + \vec{b}}{2}$.
+
+> **Truco:** si $N$ está en $\overline{BC}$ con $BN : NC = m : n$, entonces $\overrightarrow{AN} = \dfrac{n\,\vec{a} + m\,\vec{b}}{m + n}$: pesa más el vértice que está más cerca de $N$. Y si $G$ es el baricentro del triángulo, $\overrightarrow{AG} = \dfrac{\vec{a} + \vec{b}}{3}$.
 
 @teoria Método del paralelogramo
 Si dos vectores $\vec{A}$ y $\vec{B}$ salen del **mismo origen** y forman un ángulo $\theta$, la resultante es la diagonal del paralelogramo que forman:
@@ -123,6 +130,7 @@ $$\vec{A} = (x;\ y) = x\,\hat{i} + y\,\hat{j} \qquad\qquad |\vec{A}| = \sqrt{x^{
 
 @formulas
 - Polígono: $\vec{R}$ va del origen del primero a la punta del último; polígono cerrado $\Rightarrow R = 0$
+- Vector en función de otros: $N$ en $\overline{BC}$ con $BN : NC = m : n \Rightarrow \overrightarrow{AN} = \dfrac{n\,\overrightarrow{AB} + m\,\overrightarrow{AC}}{m + n}$; $\ $ baricentro: $\overrightarrow{AG} = \dfrac{\overrightarrow{AB} + \overrightarrow{AC}}{3}$
 - Paralelogramo: $R = \sqrt{A^{2} + B^{2} + 2AB\cos\theta}$; $\quad$ diferencia: $D = \sqrt{A^{2} + B^{2} - 2AB\cos\theta}$
 - $R_{\text{máx}} = A + B$, $\ R_{\text{mín}} = A - B$, $\ A - B \le R \le A + B$
 - Iguales: $60^\circ \to A\sqrt{3}$, $\ 90^\circ \to A\sqrt{2}$, $\ 120^\circ \to A$
