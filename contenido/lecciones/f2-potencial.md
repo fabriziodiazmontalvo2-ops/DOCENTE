@@ -38,7 +38,7 @@ El potencial que crean varias cargas en un punto $P$ es la **suma algebraica** d
 
 $$V_P = \frac{kq_1}{d_1} + \frac{kq_2}{d_2} + \frac{kq_3}{d_3} + \dots$$
 
-@fig {"t":"geo","pts":{"P":[0,0],"q1":[3,0],"q2":[0,4],"_e":[4.7,0]},"seg":[["P","q1","dash"],["P","q2","dash"]],"circ":[{"c":"q1","r":0.16,"fill":true},{"c":"q2","r":0.16,"fill":true}],"ang":[{"v":"P","a":"q1","b":"q2","right":true}],"len":[["P","q1","3 m"],["P","q2","4 m"]],"dots":["P"],"lab":{"q1":"q₁ = +6 μC","q2":"q₂ = −4 μC"},"w":280}
+@fig {"t":"geo","pts":{"P":[0,0],"_q1":[3,0],"_q2":[0,4],"_e":[3.7,0]},"seg":[["P","_q1","dash"],["P","_q2","dash"]],"circ":[{"c":"_q1","r":0.12,"fill":true},{"c":"_q2","r":0.12,"fill":true}],"ang":[{"v":"P","a":"_q1","b":"_q2","right":true}],"len":[["P","_q1","3 m"],["P","_q2","4 m"]],"dots":["P"],"txt":[{"at":[3,0.45],"t":"q₁ = +6 μC"},{"at":[1.3,4],"t":"q₂ = −4 μC"}],"w":280}
 
 > **Ejemplo:** en la figura, $V_P = 9\,000\left(\dfrac{+6}{3} + \dfrac{-4}{4}\right) = 9\,000\,(2 - 1) = 9\,000\ \text{V}$.
 
@@ -86,7 +86,7 @@ donde $d$ es la distancia entre $A$ y $B$ medida **a lo largo de las líneas de 
 - Si te mueves perpendicular al campo, el potencial no cambia.
 - Entre las placas, $V = E\,d$ con $d$ la separación. Por eso $E$ también se mide en V/m ($1\ \text{V/m} = 1\ \text{N/C}$).
 
-@fig {"t":"geo","pts":{"_p1":[0,0],"_p2":[0,4.5],"_n1":[7,0],"_n2":[7,4.5],"_e1":[0.4,0.25],"_e2":[6.6,0.25],"_f1":[0.4,4.25],"_f2":[6.6,4.25],"A":[1.5,0.75],"B":[5.5,3.75],"H":[5.5,0.75]},"seg":[["_p1","_p2","bold"],["_n1","_n2","bold"],["_e1","_e2","arrow"],["_f1","_f2","arrow"],["A","B"],["A","H","dash"],["H","B","dash"]],"ang":[{"v":"A","a":"H","b":"B","t":"37°"}],"len":[["A","H","d"],["A","B","0,25 m"]],"dots":["A","B"],"lab":{"H":""},"txt":[{"at":[-0.4,3.6],"t":"+"},{"at":[-0.4,2.25],"t":"+"},{"at":[-0.4,0.9],"t":"+"},{"at":[7.4,3.6],"t":"−"},{"at":[7.4,2.25],"t":"−"},{"at":[7.4,0.9],"t":"−"},{"at":[6.2,4.65],"t":"E"}],"w":320}
+@fig {"t":"geo","pts":{"_p1":[0,0],"_p2":[0,5.4],"_n1":[7,0],"_n2":[7,5.4],"_e1":[0.4,0.3],"_e2":[6.6,0.3],"_f1":[0.4,5.1],"_f2":[6.6,5.1],"A":[1.5,1.2],"B":[5.5,4.2],"H":[5.5,1.2]},"seg":[["_p1","_p2","bold"],["_n1","_n2","bold"],["_e1","_e2","arrow"],["_f1","_f2","arrow"],["A","B"],["A","H","dash"],["H","B","dash"]],"ang":[{"v":"A","a":"H","b":"B","t":"37°"}],"len":[["A","H","d"],["A","B","0,25 m"]],"dots":["A","B"],"lab":{"H":""},"txt":[{"at":[-0.4,4.2],"t":"+"},{"at":[-0.4,2.7],"t":"+"},{"at":[-0.4,1.2],"t":"+"},{"at":[7.4,4.2],"t":"−"},{"at":[7.4,2.7],"t":"−"},{"at":[7.4,1.2],"t":"−"},{"at":[6.2,5.55],"t":"E"}],"w":320}
 
 > **Ejemplo:** con $E = 500\ \text{N/C}$, si $AB = 0{,}25\ \text{m}$ forma $37^\circ$ con el campo, entonces $d = 0{,}25 \cos 37^\circ = 0{,}2\ \text{m}$ y $V_A - V_B = 500 \times 0{,}2 = 100\ \text{V}$.
 
@@ -116,7 +116,7 @@ $$C = \frac{\kappa\,\varepsilon_0 A}{d} \qquad \varepsilon_0 = 8{,}85 \times 10^
 
 $\kappa$ es la **constante dieléctrica** del aislante ($\kappa = 1$ para el vacío o el aire). Más área o menos separación dan más capacidad, y un dieléctrico la multiplica por $\kappa$.
 
-@fig {"t":"geo","pts":{"_l1":[0,0],"_l2":[0,3],"_r1":[1.2,0],"_r2":[1.2,3],"_lm":[0,1.5],"_rm":[1.2,1.5],"_w1":[-1.5,1.5],"_w2":[-1.5,-1.2],"_w3":[2.7,-1.2],"_w4":[2.7,1.5],"_dm":[0.6,3.45],"_d1":[0,3.45],"_d2":[1.2,3.45]},"seg":[["_l1","_l2","bold"],["_r1","_r2","bold"],["_dm","_d1","arrow"],["_dm","_d2","arrow"]],"fill":[["_l1","_r1","_r2","_l2"]],"el":[["_lm","_w1","w"],["_w1","_w2","w"],["_w2","_w3","bat","V"],["_w3","_w4","w"],["_w4","_rm","w"]],"txt":[{"at":[0.6,2.1],"t":"κ"},{"at":[0.6,3.85],"t":"d"},{"at":[-0.45,2.6],"t":"A"}],"w":240,"cap":"Placas de área A separadas d, con dieléctrico κ"}
+@fig {"t":"geo","pts":{"_l1":[0,0],"_l2":[0,3],"_r1":[1.2,0],"_r2":[1.2,3],"_lm":[0,1.5],"_rm":[1.2,1.5],"_w1":[-1.5,1.5],"_w2":[-1.5,-1.2],"_w3":[2.7,-1.2],"_w4":[2.7,1.5],"_dm":[0.6,3.45],"_d1":[0,3.45],"_d2":[1.2,3.45]},"seg":[["_l1","_l2","bold"],["_r1","_r2","bold"],["_dm","_d1","arrow"],["_dm","_d2","arrow"]],"fill":[["_l1","_r1","_r2","_l2"]],"el":[["_lm","_w1","w"],["_w1","_w2","w"],["_w2","_w3","bat","V"],["_w3","_w4","w"],["_w4","_rm","w"]],"txt":[{"at":[0.6,2.1],"t":"κ"},{"at":[0.6,3.85],"t":"d"},{"at":[-0.8,2.6],"t":"área A"}],"w":240,"cap":"Placas de área A separadas d, con dieléctrico κ"}
 
 > **Ejemplo:** placas de $0{,}2\ \text{m}^2$ separadas $1\ \text{mm}$ en aire: $C = \dfrac{(8{,}85 \times 10^{-12})(0{,}2)}{0{,}001} = 1{,}77 \times 10^{-9}\ \text{F}$. Si la separación se duplica, $C$ se reduce a la mitad.
 
@@ -177,7 +177,7 @@ $$V_1 = V_2 = V \qquad Q = Q_1 + Q_2 \qquad C_{eq} = C_1 + C_2 + \dots$$
 @q
 Las cargas $q_1 = +12\ \mu\text{C}$ y $q_2 = -5\ \mu\text{C}$ están fijas en los vértices $A$ y $B$ del triángulo rectángulo $APB$, recto en $P$. Si $AB = 50\ \text{cm}$ y el ángulo en $A$ mide $37^\circ$, calcula el potencial eléctrico en el vértice $P$.
 
-@fig {"t":"geo","pts":{"A":[0,0],"B":[5,0],"P":[3.2,2.4]},"seg":[["A","B","dash"],["A","P"],["B","P"]],"circ":[{"c":"A","r":0.15,"fill":true},{"c":"B","r":0.15,"fill":true}],"ang":[{"v":"A","a":"B","b":"P","t":"37°"},{"v":"P","a":"A","b":"B","right":true}],"len":[["A","B","50 cm"]],"dots":["P"],"lab":{"A":"A (+12 μC)","B":"B (−5 μC)"},"w":300}
+@fig {"t":"geo","pts":{"A":[0,0],"B":[5,0],"P":[3.2,2.4]},"seg":[["A","B","dash"],["A","P"],["B","P"]],"circ":[{"c":"A","r":0.12,"fill":true},{"c":"B","r":0.12,"fill":true}],"ang":[{"v":"A","a":"B","b":"P","t":"37°"},{"v":"P","a":"A","b":"B","right":true}],"len":[["A","B","50 cm"]],"dots":["P"],"labpos":{"A":"W","B":"E"},"txt":[{"at":[0,-0.6],"t":"q₁ = +12 μC"},{"at":[5,-0.6],"t":"q₂ = −5 μC"}],"w":300}
 @idea
 Se aplica la tarjeta **Potencial de varias cargas: suma con signo**. Piden un potencial (un escalar) en un punto donde actúan dos cargas: se halla el de cada una con su signo y se suman. El ángulo de $37^\circ$ delata el triángulo $3$-$4$-$5$, que da las distancias.
 @trad
@@ -201,7 +201,7 @@ Con $q$ en μC y $d$ en metros usa $V = 9\,000\,\dfrac{q}{d}$: $V_1 = 9\,000 \cd
 @q
 Las cargas $q_1 = +3\ \mu\text{C}$ y $q_2 = -2\ \mu\text{C}$ están fijas en dos vértices de un rectángulo de $40\ \text{cm} \times 30\ \text{cm}$, como muestra la figura. ¿Qué trabajo debe hacer un agente externo para llevar lentamente una carga $q_0 = +2\ \mu\text{C}$ desde el vértice $A$ hasta el vértice $B$?
 
-@fig {"t":"geo","pts":{"q1":[0,0],"q2":[4,0],"A":[4,3],"B":[0,3]},"seg":[["q1","q2","dash"],["q2","A","dash"],["B","q1","dash"],["A","B","arrow"]],"circ":[{"c":"q1","r":0.15,"fill":true},{"c":"q2","r":0.15,"fill":true}],"len":[["q1","q2","40 cm"],["q2","A","30 cm"]],"dots":["A","B"],"lab":{"q1":"+3 μC","q2":"−2 μC"},"w":280}
+@fig {"t":"geo","pts":{"_q1":[0,0],"_q2":[4,0],"A":[4,3],"B":[0,3]},"seg":[["_q1","_q2","dash"],["_q2","A","dash"],["B","_q1","dash"],["A","B","arrow"]],"circ":[{"c":"_q1","r":0.1,"fill":true},{"c":"_q2","r":0.1,"fill":true}],"len":[["_q1","_q2","40 cm"],["_q2","A","30 cm"]],"dots":["A","B"],"txt":[{"at":[0,-0.5],"t":"q₁ = +3 μC"},{"at":[4,-0.5],"t":"q₂ = −2 μC"}],"w":280}
 @idea
 Se aplica **Trabajo eléctrico y energía potencial**: el trabajo del agente externo es $W_{A\to B}^{\text{ext}} = q_0(V_B - V_A)$. Antes se hallan $V_A$ y $V_B$ con **Potencial de varias cargas: suma con signo**. Las diagonales del rectángulo miden $50\ \text{cm}$ (terna $3$-$4$-$5$).
 @trad
@@ -328,7 +328,7 @@ nivel: 2
 @q
 En los vértices de un cuadrado de lado $6\sqrt{2}\ \text{cm}$ se fijan las cargas $+3\ \mu\text{C}$, $-5\ \mu\text{C}$, $+4\ \mu\text{C}$ y $+2\ \mu\text{C}$, como muestra la figura. Calcula el potencial eléctrico en el centro $O$ del cuadrado.
 
-@fig {"t":"geo","pts":{"A":[0,0],"B":[6,0],"C":[6,6],"D":[0,6],"O":[3,3]},"seg":[["A","B"],["B","C"],["C","D"],["D","A"],["A","C","dash"],["B","D","dash"]],"circ":[{"c":"A","r":0.25,"fill":true},{"c":"B","r":0.25,"fill":true},{"c":"C","r":0.25,"fill":true},{"c":"D","r":0.25,"fill":true}],"dots":["O"],"lab":{"A":"+3 μC","B":"−5 μC","C":"+4 μC","D":"+2 μC"},"w":240}
+@fig {"t":"geo","pts":{"A":[0,0],"B":[6,0],"C":[6,6],"D":[0,6],"O":[3,3]},"seg":[["A","B"],["B","C"],["C","D"],["D","A"],["A","C","dash"],["B","D","dash"]],"circ":[{"c":"A","r":0.15,"fill":true},{"c":"B","r":0.15,"fill":true},{"c":"C","r":0.15,"fill":true},{"c":"D","r":0.15,"fill":true}],"dots":["O"],"lab":{"A":"+3 μC","B":"−5 μC","C":"+4 μC","D":"+2 μC"},"labpos":{"O":"E"},"w":240}
 @opts
 A) $0$
 B) $300\ \text{kV}$
@@ -359,7 +359,7 @@ nivel: 2
 @q
 En una región hay un campo eléctrico uniforme de $4 \times 10^{4}\ \text{N/C}$ dirigido hacia la derecha. Una carga $q = +5\ \mu\text{C}$ se lleva desde $A$ hasta $B$; el segmento $AB$ mide $50\ \text{cm}$ y forma $37^\circ$ con las líneas de campo. Calcula el trabajo que realiza el campo eléctrico.
 
-@fig {"t":"geo","pts":{"A":[0,0],"B":[4,3],"H":[4,0],"_e1":[-1,-0.7],"_e2":[5.6,-0.7],"_f1":[-1,1.5],"_f2":[5.6,1.5],"_g1":[-1,3.7],"_g2":[5.6,3.7]},"seg":[["_e1","_e2","arrow"],["_f1","_f2","arrow"],["_g1","_g2","arrow"],["A","B","bold"],["A","H","dash"],["H","B","dash"]],"ang":[{"v":"A","a":"H","b":"B","t":"37°"}],"len":[["A","B","50 cm"]],"dots":["A","B"],"lab":{"H":""},"txt":[{"at":[5.9,4.1],"t":"E"}],"w":300}
+@fig {"t":"geo","pts":{"A":[0,0],"B":[4,3],"H":[4,0],"_e1":[-1,-0.8],"_e2":[5.6,-0.8],"_g1":[-1,3.8],"_g2":[5.6,3.8]},"seg":[["_e1","_e2","arrow"],["_g1","_g2","arrow"],["A","B","bold"],["A","H","dash"],["H","B","dash"]],"ang":[{"v":"A","a":"H","b":"B","t":"37°"}],"len":[["A","B","50 cm"]],"dots":["A","B"],"lab":{"H":""},"txt":[{"at":[5.9,4.2],"t":"E"}],"w":300}
 @opts
 A) $0{,}06\ \text{J}$
 B) $0{,}08\ \text{J}$
