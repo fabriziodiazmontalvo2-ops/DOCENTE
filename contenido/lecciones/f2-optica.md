@@ -342,7 +342,7 @@ $i = \dfrac{of}{o - f} = \dfrac{(60)(20)}{60 - 20} = 30\ \text{cm}$, positivo: r
 id: f2-optica-e05
 nivel: 2
 @q
-Un foco está a $4\ \text{m}$ de altura sobre el piso. En un punto $P$ del piso, a $3\ \text{m}$ del pie de la vertical que pasa por el foco, la iluminación es de $4\ \text{lx}$. Determina la intensidad luminosa del foco.
+Un foco $L$ está a $4\ \text{m}$ de altura sobre el piso. En un punto $P$ del piso, a $3\ \text{m}$ del pie de la vertical que pasa por el foco, la iluminación es de $4\ \text{lx}$. Determina la intensidad luminosa del foco.
 
 @fig {"t":"geo","pts":{"L":[0,4],"_f":[0,0],"P":[3,0],"_g1":[-1.2,0],"_g2":[4.4,0]},"circ":[{"c":"L","r":0.22,"fill":true}],"seg":[["_g1","_g2","ground"],["L","_f","dash"],["L","P"]],"ang":[{"v":"_f","a":"P","b":"L","right":true}],"len":[["L","_f","4 m"]],"txt":[{"at":[1.5,0.35],"t":"3 m"}],"labpos":{"L":"N","P":"SE"},"w":200}
 @opts
@@ -357,7 +357,7 @@ Se aplica **Fotometría: iluminación**: los rayos llegan inclinados al punto $P
 @pista
 La distancia del foco a $P$ es la hipotenusa. El ángulo $\theta$ es el que forma el rayo con la vertical, que es la normal al piso.
 @trad
-**Esquema.** Triángulo rectángulo de altura $4\ \text{m}$ y base $3\ \text{m}$: $d = 5\ \text{m}$. El rayo forma $\theta$ con la vertical, con $\cos\theta = \dfrac{4}{5}$.
+**Esquema.** Triángulo rectángulo de altura $4\ \text{m}$ y base $3\ \text{m}$: la distancia del foco $L$ al punto $P$ es la hipotenusa, $d = 5\ \text{m}$. El rayo $LP$ forma $\theta$ con la vertical, con $\cos\theta = \dfrac{4}{5}$.
 
 **Ley de Lambert.** $E = \dfrac{I\cos\theta}{d^2} \Rightarrow I = \dfrac{E\,d^2}{\cos\theta}$.
 

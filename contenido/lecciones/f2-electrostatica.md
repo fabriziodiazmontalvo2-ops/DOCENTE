@@ -215,7 +215,7 @@ Ley: $n = \dfrac{\lvert q \rvert}{e}$.
 
 Reemplaza: $n = \dfrac{4{,}8 \times 10^{-6}\ \text{C}}{1{,}6 \times 10^{-19}\ \text{C}} = 3 \times 10^{13}$.
 
-**Respuesta: $3 \times 10^{13}$ electrones (A).** La C multiplica en vez de dividir; la D invierte la división; la E olvida dividir entre $1{,}6$; la B se equivoca en la potencia de 10.
+**Respuesta: $3 \times 10^{13}$ electrones (A).** La C multiplica en vez de dividir; la D resta mal los exponentes ($\dfrac{10^{-6}}{10^{-19}} = 10^{-6-(-19)} = 10^{13}$, no $10^{-13}$); la E olvida dividir entre $1{,}6$; la B se equivoca en la potencia de 10.
 @fast
 $\dfrac{4{,}8}{1{,}6} = 3$ y $\dfrac{10^{-6}}{10^{-19}} = 10^{13}$. Un número de electrones tiene que salir grande y positivo: eso descarta C y D al toque.
 
@@ -328,7 +328,7 @@ Ley: $E_1 = \dfrac{9 \times 10^9 \times 4 \times 10^{-6}}{0{,}09} = 4 \times 10^
 
 Como apuntan en el mismo sentido: $E = 4 \times 10^5 + 2 \times 10^5 = 6 \times 10^5\ \text{N/C}$, hacia la carga negativa.
 
-**Respuesta: $6 \times 10^5\ \text{N/C}$, hacia la carga negativa (A).** La B resta los campos como si se opusieran; la D usa $60\ \text{cm}$ en vez de la mitad; la E supone que en el punto medio todo se anula, lo que solo pasaría con cargas iguales del mismo signo.
+**Respuesta: $6 \times 10^5\ \text{N/C}$, hacia la carga negativa (A).** La B dibuja el campo de la carga positiva apuntando hacia ella y por eso resta los campos; la C acierta el módulo pero invierte el sentido; la D usa $60\ \text{cm}$ en vez de la mitad; la E supone que en el punto medio todo se anula, lo que solo pasaría con cargas iguales del mismo signo.
 @fast
 A $30\ \text{cm}$, cada microcoulomb aporta $10^5\ \text{N/C}$. Los dos campos van hacia la negativa: $4 + 2 = 6$, o sea $6 \times 10^5\ \text{N/C}$.
 
