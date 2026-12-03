@@ -36,7 +36,14 @@
     const radio = (c) => (c.r != null ? c.r : dist(P[c.c], P[c.thru]));
     for (const k in P) { xs.push(P[k][0]); ys.push(P[k][1]); }
     for (const c of f.circ || []) { const o = P[c.c], r = radio(c); xs.push(o[0] - r, o[0] + r); ys.push(o[1] - r, o[1] + r); }
-    for (const a of f.arc || []) { const o = P[a.c]; xs.push(o[0] - a.r, o[0] + a.r); ys.push(o[1] - a.r, o[1] + a.r); }
+    // Un arco ocupa solo lo que recorre: sus extremos y los cuartos de vuelta (0°, 90°…) que cruza.
+    for (const a of f.arc || []) {
+      const o = P[a.c];
+      if (!(a.a1 > a.a0)) { xs.push(o[0] - a.r, o[0] + a.r); ys.push(o[1] - a.r, o[1] + a.r); continue; }
+      const angs = [a.a0, a.a1];
+      for (let k = Math.ceil(a.a0 / 90) * 90; k < a.a1; k += 90) angs.push(k);
+      for (const g of angs) { const t = g * Math.PI / 180; xs.push(o[0] + a.r * Math.cos(t)); ys.push(o[1] + a.r * Math.sin(t)); }
+    }
     for (const t of f.txt || []) { xs.push(t.at[0]); ys.push(t.at[1]); }
     const ax = f.axes ? (typeof f.axes === 'object' ? f.axes : {}) : null;
     const curvas = (f.fn || []).map((fn) => {
