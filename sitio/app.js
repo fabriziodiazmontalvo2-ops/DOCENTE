@@ -14,6 +14,12 @@
   const SIMBOLOS = ['π', '√', 'x²', 'A', '¿?', '%'];
   const escena = (estado) => `<div class="escena" aria-hidden="true">${SIMBOLOS.map((t, i) => `<i style="--i:${i}">${t}</i>`).join('')}${buho(estado, 's')}</div>`;
   const esquina = (estado) => `<span class="buho-esquina">${buho(estado, 'xs')}</span>`;
+  // Cada curso tiene su color y su símbolo: se ven en las tarjetas, los filtros, el formulario y el plan.
+  const CURSO_ESTILO = { nv: ['#f08c2e', '±'], ar: ['#e8336a', '÷'], es: ['#16a39a', '%'], al: ['#7b5cff', 'x²'], ge: ['#1e8fe0', '△'], tr: ['#12a36b', 'θ'], rm: ['#e8a412', '∞'], co: ['#ef5b4b', 'Aa'], li: ['#a04fd0', '❝'], rv: ['#0ea5c6', '¿?'] };
+  const cc = (cid) => `--cc:${(CURSO_ESTILO[cid] || ['#a02c4f'])[0]}`;
+  const tileCurso = (cid, cls) => `<span class="c-tile${cls ? ' ' + cls : ''}" style="${cc(cid)}" aria-hidden="true">${(CURSO_ESTILO[cid] || [0, '•'])[1]}</span>`;
+  const chipsCurso = (sel, acc) => `<button class="chipf${!sel ? ' on' : ''}" data-acc="${acc}" data-c="" aria-pressed="${!sel}">Todos</button>${IDX.cursos.map((c) => `<button class="chipf chip-c${sel === c.id ? ' on' : ''}" style="${cc(c.id)}" data-acc="${acc}" data-c="${c.id}" aria-pressed="${sel === c.id}"><i class="chip-dot"></i>${esc(c.nombre)}</button>`).join('')}`;
+  const cursoDeLeccion = (L) => { for (const c of IDX.cursos) { const D = DATOS[c.id]; if (D && Object.values(D.temas).includes(L)) return c.id; } return ''; };
   // Marca opcional (versión personalizada para una academia): nombre, lema y logo en dos piezas.
   const MARCA = window.DOCENTE_MARCA || null;
   const NOMBRE = MARCA ? MARCA.nombre : 'Docente UNCP';
@@ -284,7 +290,7 @@
     cl.sort((a, b) => (b.clave - a.clave) || (a.i - b.i));
     const hayClave = cl.some((x) => x.clave);
     return cl.map((x) => `<details class="teo-item"${x.clave ? ' open' : ''}><summary><span>${esc(x.c.t)}</span>${x.clave ? '<b class="clave">Clave para este problema</b>' : ''}</summary><div class="teo-c">${rico(x.c.c)}</div></details>`).join('') +
-      (L.formulas ? `<details class="teo-item formulario"${hayClave ? '' : ' open'}><summary><span>Formulario del tema</span></summary><div class="teo-c">${rico(L.formulas)}</div></details>` : '') +
+      (L.formulas ? `<details class="teo-item formulario"${hayClave ? '' : ' open'} style="${cc(cursoDeLeccion(L))}"><summary><span>${ico('formula')} Formulario del tema</span></summary><div class="teo-c fichas">${rico(L.formulas)}</div></details>` : '') +
       (L.errores ? `<details class="teo-item"><summary><span>Errores que el examen aprovecha</span></summary><div class="teo-c">${rico(L.errores)}</div></details>` : '');
   }
 
@@ -402,7 +408,7 @@
       main = `<article class="pl-texto">${esquina(p.i % 2 ? 'piensa' : 'lee')}<p class="eyebrow">Teoría · ${p.i + 1} de ${L.teoria.length}</p><h1>${esc(c.t)}</h1>${rico(c.c)}</article>`;
       bar = btnAnt(P) + btnPrim('siguiente', (ult ? (P.pasos[P.i + 1].t === 'formulario' ? 'Ver el formulario' : 'Terminar la teoría') : 'Siguiente') + ' ' + ico('flecha'));
     } else if (p.t === 'formulario') {
-      main = `<article class="pl-texto">${esquina('guino')}<p class="eyebrow">Para memorizar</p><h1>Formulario del tema</h1>${L.formulas ? rico(L.formulas) : ''}${L.errores ? `<h2>Errores que el examen aprovecha</h2>${rico(L.errores)}` : ''}</article>`;
+      main = `<article class="pl-texto">${esquina('guino')}<p class="eyebrow">Para memorizar</p><h1>Formulario del tema</h1>${L.formulas ? `<div class="fichas" style="${cc(TEMAS[P.tid] ? TEMAS[P.tid].curso.id : '')}">${rico(L.formulas)}</div>` : ''}${L.errores ? `<h2>Errores que el examen aprovecha</h2>${rico(L.errores)}` : ''}</article>`;
       bar = btnAnt(P) + btnPrim('siguiente', 'Terminar la teoría ' + ico('flecha'));
     } else if (p.t === 'ejemplo') {
       const x = L.ejemplos[p.i], key = 'ex:' + P.tid + ':' + p.i, st = estEj(key);
@@ -596,17 +602,17 @@
         <div class="foco-acc"><a class="btn btn-primario btn-grande" href="#diagnostico">${ico('diana')} ${enCurso ? 'Continuar el diagnóstico' : 'Hacer el diagnóstico'}</a><a class="btn btn-suave" href="#cursos">Ir directo a los cursos</a></div></section>`;
     } else {
       const pl = armarPlan(), S = pl.sem[pl.actual], pend = pendientes(S), prim = pend[0];
-      foco = `<section class="foco"><p class="eyebrow">Semana ${S.n} de ${pl.N} · ${faseDe(pl, pl.actual)}</p>
+      foco = `<section class="foco foco-hoy"${prim ? ` style="${cc(TEMAS[prim[1]].curso.id)}"` : ''}>${prim ? tileCurso(TEMAS[prim[1]].curso.id, 'foco-tile') : ''}<p class="eyebrow">Semana ${S.n} de ${pl.N} · ${faseDe(pl, pl.actual)}</p>
         ${prim ? `<h2>${esc(TEMAS[prim[1]].titulo)}</h2><p class="foco-sub">${esc(TEMAS[prim[1]].curso.nombre)} · ${QUE[prim[0]]}</p>
           <div class="foco-acc"><button class="btn btn-primario btn-grande" data-acc="plan-ir" data-id="${prim[1]}" data-n="${TAREA[prim[0]].n}">${ico('play')} Empezar</button><span class="mini">${pend.length} tarea${pend.length === 1 ? '' : 's'} esta semana · <a href="#plan">ver el plan</a></span></div>`
           : `<h2>¡Semana completa!</h2><p>Hiciste todo lo de esta semana. Mídete con un simulacro o adelanta la siguiente.</p><div class="foco-acc"><a class="btn btn-primario btn-grande" href="#simulacro">${ico('reloj')} Hacer un simulacro</a><a class="btn btn-suave" href="#plan">Ver el plan</a></div>`}
-        ${pend.length > 1 ? `<ol class="despues">${pend.slice(1, 4).map(([g, id]) => `<li><button class="fila-tarea" data-acc="plan-ir" data-id="${id}" data-n="${TAREA[g].n}"><span class="ft-t"><strong>${esc(TEMAS[id].titulo)}</strong><small>${QUE[g]}</small></span>${ico('flecha')}</button></li>`).join('')}</ol>` : ''}</section>`;
+        ${pend.length > 1 ? `<ol class="despues">${pend.slice(1, 4).map(([g, id]) => `<li><button class="fila-tarea" style="${cc(TEMAS[id].curso.id)}" data-acc="plan-ir" data-id="${id}" data-n="${TAREA[g].n}">${tileCurso(TEMAS[id].curso.id, 'mini')}<span class="ft-t"><strong>${esc(TEMAS[id].titulo)}</strong><small>${QUE[g]}</small></span>${ico('flecha')}</button></li>`).join('')}</ol>` : ''}</section>`;
     }
     const nErr = Object.keys(E.d.ej).filter((id) => E.d.ej[id][0] !== 1).length;
     const atajos = `<section class="atajos">
-      <a class="atajo" href="#repaso"><span class="at-ico">${ico('repetir')}</span><strong>Repaso</strong><span>${rep ? rep + ' pendiente' + (rep === 1 ? '' : 's') + ' hoy' : 'Nada pendiente hoy'}</span></a>
-      <a class="atajo" href="#examenes"><span class="at-ico">${ico('reloj')}</span><strong>Examen real</strong><span>${rangoReales()}</span></a>
-      <a class="atajo" href="#errores"><span class="at-ico">${ico('alerta')}</span><strong>Mis errores</strong><span>${nErr ? nErr + ' por corregir' : 'Aún no tienes'}</span></a></section>`;
+      <a class="atajo" href="#repaso" style="--cc:#7b5cff"><span class="at-ico">${ico('repetir')}</span><strong>Repaso</strong><span>${rep ? rep + ' pendiente' + (rep === 1 ? '' : 's') + ' hoy' : 'Nada pendiente hoy'}</span></a>
+      <a class="atajo" href="#examenes" style="--cc:#1e8fe0"><span class="at-ico">${ico('reloj')}</span><strong>Examen real</strong><span>${rangoReales()}</span></a>
+      <a class="atajo" href="#errores" style="--cc:#ef5b4b"><span class="at-ico">${ico('alerta')}</span><strong>Mis errores</strong><span>${nErr ? nErr + ' por corregir' : 'Aún no tienes'}</span></a></section>`;
     const bienvenida = d.perfil.vioGuia || tot.n > 0 ? '' : `<section class="bienvenida"><div><p class="eyebrow">Cómo funciona</p><h2>Cuatro cosas y ya sabes usarlo</h2></div>
       <ol class="pasos-uso">
         <li><span class="pu-ico">${ico('play')}</span><strong>Toca «Empezar»</strong><span>Cada día te digo qué estudiar según tu plan.</span></li>
@@ -623,7 +629,7 @@
       <div><span class="num">${E.enRepaso()}</span><span class="rot">en repaso</span></div></section>`;
     const cursos = `<section><div class="sec-cab"><h2>Tus cursos</h2><a href="#cursos">Ver todos</a></div><div class="cursos">${IDX.cursos.map((c) => {
       const m = dominioCurso(c);
-      return `<button class="curso" data-acc="ver-curso" data-c="${c.id}"><span class="curso-n">${esc(c.nombre)}</span><span class="barra"><i style="width:${pct(m)}%"></i></span><span class="curso-d">${c.temas.length} temas · ${pct(m)} % de la escalera</span></button>`;
+      return `<button class="curso" style="${cc(c.id)}" data-acc="ver-curso" data-c="${c.id}"><span class="curso-cab2">${tileCurso(c.id)}<span class="curso-n">${esc(c.nombre)}</span></span><span class="barra"><i style="width:${pct(m)}%"></i></span><span class="curso-d">${c.temas.length} temas · ${pct(m)} % de la escalera</span></button>`;
     }).join('')}</div></section>`;
     return `<div class="pagina">${cab}${bienvenida}${foco}${atajos}${datos}${cursos}</div>`;
   };
@@ -634,7 +640,7 @@
     const nFund = Math.ceil(pl.W * 0.45), nEx = pl.W - nFund;
     const semanas = pl.sem.map((S, k) => {
       const a = avanceSemana(S), hecha = a.n > 0 && a.ok === a.n;
-      const grupos = ['nuevos', 'examen', 'fuerte'].filter((g) => S[g].length).map((g) => `<div class="sem-g"><h3>${TAREA[g].t} <small>${TAREA[g].nota}</small></h3><ul class="tareas">${S[g].map((id) => { const h = TAREA[g].hecho(id), t = TEMAS[id]; return `<li><button class="tarea${h ? ' lista' : ''}" data-acc="plan-ir" data-id="${id}" data-n="${TAREA[g].n}"><span class="caja">${h ? ico('ok') : ''}</span><span class="tt"><span>${esc(t.titulo)}</span><small>${esc(t.curso.nombre)}${g === 'nuevos' ? '' : ' · tu nivel: ' + nivelTema(id)}</small></span></button></li>`; }).join('')}</ul></div>`).join('');
+      const grupos = ['nuevos', 'examen', 'fuerte'].filter((g) => S[g].length).map((g) => `<div class="sem-g"><h3>${TAREA[g].t} <small>${TAREA[g].nota}</small></h3><ul class="tareas">${S[g].map((id) => { const h = TAREA[g].hecho(id), t = TEMAS[id]; return `<li><button class="tarea${h ? ' lista' : ''}" style="${cc(t.curso.id)}" data-acc="plan-ir" data-id="${id}" data-n="${TAREA[g].n}"><span class="caja">${h ? ico('ok') : ''}</span><span class="tt"><span>${esc(t.titulo)}</span><small><i class="chip-dot"></i>${esc(t.curso.nombre)}${g === 'nuevos' ? '' : ' · tu nivel: ' + nivelTema(id)}</small></span></button></li>`; }).join('')}</ul></div>`).join('');
       const extra = k >= 2 || S.final ? `<div class="sem-g"><h3>Además <small>para medirte</small></h3><ul class="tareas"><li><a class="tarea${simEnSemana(S) ? ' lista' : ''}" href="#simulacro"><span class="caja">${simEnSemana(S) ? ico('ok') : ''}</span><span class="tt"><span>Simulacro de la semana</span><small>${S.final ? 'formato UNCP completo' : 'medio examen o rápido'}</small></span></a></li><li><a class="tarea" href="#repaso"><span class="caja"></span><span class="tt"><span>Repaso de lo que fallaste</span><small>todos los días, 10 minutos</small></span></a></li></ul></div>` : '';
       return `<details class="semana${k === pl.actual ? ' actual' : ''}${hecha ? ' hecha' : ''}"${k === pl.actual ? ' open' : ''}><summary><span class="sem-n">${S.n}</span><span class="sem-t">Semana ${S.n} · ${faseDe(pl, k)}${k === pl.actual ? ' · esta semana' : ''}</span><span class="sem-d">${fechaCorta(S.desde)} al ${fechaCorta(S.hasta)}</span><span class="sem-p">${a.ok} de ${a.n}</span></summary><div class="sem-c">${grupos || '<p class="mini">Semana solo de repaso y simulacros.</p>'}${extra}</div></details>`;
     }).join('');
@@ -664,7 +670,7 @@
     const secs = IDX.cursos.filter((c) => !f.curso || c.id === f.curso).map((c) => {
       const ts = c.temas.filter((t) => !q || norm(t.titulo).includes(q) || norm(c.nombre).includes(q));
       if (!ts.length) return '';
-      return `<section class="curso-sec"><div class="curso-cab"><h2>${esc(c.nombre)}</h2><span class="barra"><i style="width:${pct(dominioCurso(c))}%"></i></span><span class="mini">${ts.length} tema${ts.length === 1 ? '' : 's'}</span></div><ol class="lista-temas">${ts.map((t) => filaTema(TEMAS[t.id])).join('')}</ol></section>`;
+      return `<section class="curso-sec" style="${cc(c.id)}"><div class="curso-cab">${tileCurso(c.id)}<h2>${esc(c.nombre)}</h2><span class="barra"><i style="width:${pct(dominioCurso(c))}%"></i></span><span class="mini">${ts.length} tema${ts.length === 1 ? '' : 's'}</span></div><ol class="lista-temas">${ts.map((t) => filaTema(TEMAS[t.id])).join('')}</ol></section>`;
     }).join('');
     return secs || `<div class="vacio">${buho('piensa', 's')}<p>No encontré temas con «${esc(f.q)}». Prueba con otra palabra.</p></div>`;
   }
@@ -672,7 +678,7 @@
     const f = ui.filtro;
     return `<div class="pagina"><header class="cab-buho"><div><p class="eyebrow">Temario oficial UNCP</p><h1>Cursos</h1></div>${escena('lee')}</header>
       <label class="buscar">${ico('buscar')}<input id="buscar" type="search" placeholder="Busca un tema: conjuntos, edades, tildes…" value="${esc(f.q)}" autocomplete="off" aria-label="Buscar un tema"></label>
-      <div class="chips-filtro" role="group" aria-label="Filtrar por curso"><button class="chipf${!f.curso ? ' on' : ''}" data-acc="filtro-curso" data-c="" aria-pressed="${!f.curso}">Todos</button>${IDX.cursos.map((c) => `<button class="chipf${f.curso === c.id ? ' on' : ''}" data-acc="filtro-curso" data-c="${c.id}" aria-pressed="${f.curso === c.id}">${esc(c.nombre)}</button>`).join('')}</div>
+      <div class="chips-filtro" role="group" aria-label="Filtrar por curso">${chipsCurso(f.curso, 'filtro-curso')}</div>
       <p class="mini leyenda">${anillo(3, 22)} El anillo muestra cuántos de los 6 niveles superaste. Las rayitas indican cuánto se repite el tema en el examen${E.d.perfil.area ? ' de tu área' : ''}.</p>
       <div id="lista-cursos">${htmlListaCursos()}</div></div>`;
   };
@@ -689,9 +695,9 @@
       return `<button class="peldano${R && R.sup ? ' sup' : ''}${sig.modo === 'practica' && sig.n === n ? ' sig' : ''}" data-acc="clase" data-id="${tid}" data-modo="practica" data-n="${n}"${xs.length ? '' : ' disabled'}><span class="p-n">${R && R.sup ? ico('ok') : n}</span><span class="p-t">${NIVEL[n]}</span><span class="p-c">${xs.length ? R.ok + ' de ' + xs.length : 'sin ejercicios'}</span>${nr ? `<span class="p-r">${nr} de examen</span>` : ''}</button>`;
     }).join('');
     const paso = (hecho, n, titulo, txt, acciones) => `<li class="${hecho ? 'hecho' : ''}"><span class="rt-n">${hecho ? ico('ok') : n}</span><div class="rt-c"><h2>${titulo}</h2><p>${txt}</p>${acciones}</div></li>`;
-    return `<div class="pagina tema-v">
+    return `<div class="pagina tema-v" style="${cc(t.curso.id)}">
       <a class="volver" href="#cursos">${ico('atras')} ${esc(t.curso.nombre)}</a>
-      <header class="tema-cab">${anillo(niv, 76)}<div class="tema-cab-t"><h1>${esc(L.titulo)}</h1>${L.resumen ? `<p class="bajada">${esc(L.resumen)}</p>` : ''}<div class="tema-meta"><span class="estado ${es.c}">${es.t}${m != null ? ' · ' + pct(m) + ' %' : ''}</span>${frecTexto(t) ? `<span class="mini">${esc(frecTexto(t))}</span>` : ''}</div></div></header>
+      <header class="tema-cab">${tileCurso(t.curso.id, 'tema-glifo')}${anillo(niv, 76)}<div class="tema-cab-t"><h1>${esc(L.titulo)}</h1>${L.resumen ? `<p class="bajada">${esc(L.resumen)}</p>` : ''}<div class="tema-meta"><span class="estado ${es.c}">${es.t}${m != null ? ' · ' + pct(m) + ' %' : ''}</span>${frecTexto(t) ? `<span class="mini">${esc(frecTexto(t))}</span>` : ''}</div></div></header>
       <div class="tema-acc"><button class="btn btn-primario btn-grande" data-acc="clase" data-id="${tid}" data-modo="${sig.modo}" data-n="${sig.n || 0}">${ico('play')} ${esc(sig.txt)}</button>${L.teoria.length ? `<button class="btn btn-grande" data-acc="cajon" data-id="${tid}">${ico('libro')} Formulario y teoría</button>` : ''}</div>
       <ol class="ruta-tema">
         ${paso(T.teo, 1, 'Aprende la teoría', `${L.teoria.length} tarjetas: una idea por pantalla, con su ejemplo y su figura.`, `<button class="btn" data-acc="clase" data-id="${tid}" data-modo="aprender">${T.teo ? 'Repasar' : 'Empezar'}</button>`)}
@@ -914,7 +920,7 @@
       <div class="dias" role="img" aria-label="Ejercicios resueltos por día en los últimos 14 días">${dias.map((x) => `<div class="dia"><span class="dia-n">${x.n || ''}</span><i style="height:${Math.round(x.n / mx * 100)}%"></i><span class="dia-d">${x.d}</span></div>`).join('')}</div>
       ${Object.keys(E.d.ritmo || {}).length ? `<h2>Tu ritmo</h2><p class="guia">Tiempo promedio por ejercicio resuelto sin ayuda. En el examen tienes unos 2:15 por pregunta.</p><ul class="niveles">${IDX.cursos.filter((c) => E.d.ritmo[c.id] && E.d.ritmo[c.id][0]).map((c) => { const R = E.d.ritmo[c.id], prom = R[1] / R[0]; return `<li><span class="curso-n">${esc(c.nombre)}</span><span class="barra${prom > RITMO ? ' lenta' : ''}"><i style="width:${Math.min(100, pct(prom / (RITMO * 2)))}%"></i></span><span class="curso-d">${tiempoTxt(prom)} · ${R[0]} ejercicios</span></li>`; }).join('')}</ul>` : ''}
       <h2>Escalera por curso</h2>
-      ${IDX.cursos.map((c) => `<details class="prog-curso"><summary><span class="curso-n">${esc(c.nombre)}</span><span class="barra"><i style="width:${pct(dominioCurso(c))}%"></i></span><span class="curso-d">${pct(dominioCurso(c))} %</span></summary><ol class="lista-temas">${c.temas.map((t) => filaTema(TEMAS[t.id])).join('')}</ol></details>`).join('')}
+      ${IDX.cursos.map((c) => `<details class="prog-curso" style="${cc(c.id)}"><summary><span class="curso-n">${tileCurso(c.id, 'mini')}${esc(c.nombre)}</span><span class="barra"><i style="width:${pct(dominioCurso(c))}%"></i></span><span class="curso-d">${pct(dominioCurso(c))} %</span></summary><ol class="lista-temas">${c.temas.map((t) => filaTema(TEMAS[t.id])).join('')}</ol></details>`).join('')}
       ${E.d.sim.length ? `<h2>Simulacros</h2><div class="tabla-scroll"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Aciertos</th><th>Tiempo</th></tr></thead><tbody>${E.d.sim.slice().reverse().map((h) => `<tr><td>${esc(h.f)}</td><td>${esc(h.tipo)}</td><td>${h.ok} de ${h.n} (${pct(h.ok / h.n)} %)</td><td>${tiempoTxt(h.seg)}</td></tr>`).join('')}</tbody></table></div>` : ''}</div>`;
   };
   V.ajustes = function () {
@@ -989,22 +995,40 @@
   };
 
   // ── Formulario general ──
+  const itemsFormula = (txt) => String(txt || '').split('\n').filter((l) => /^\s*[-*] /.test(l)).map((l) => l.replace(/^\s*[-*] /, ''));
+  const nForm = (txt) => itemsFormula(txt).length || 1;
+  const cuerpoFormulas = (tid) => { const L = leccionDe(tid); return L ? rico(L.formulas) + `<a class="fi-ir" href="#tema-${tid}">Ir a la lección ${ico('flecha')}</a>` : ''; };
+  function formAzar() {
+    const todas = [];
+    for (const c of IDX.cursos) for (const t of c.temas) { const L = DATOS[c.id] && DATOS[c.id].temas[t.id]; if (L && L.formulas) for (const x of itemsFormula(L.formulas)) todas.push([c, t.id, L.titulo, x]); }
+    if (!todas.length) return '';
+    const [c, tid, tit, x] = todas[Math.floor(Math.random() * todas.length)];
+    return `<div class="fa-cab">${tileCurso(c.id)}<div><p class="eyebrow">Fórmula al azar · ${esc(c.nombre)}</p><strong>${esc(tit)}</strong></div></div>
+      <div class="fa-f">${rico(x)}</div>
+      <div class="fa-acc"><button class="btn btn-suave" data-acc="form-azar">${ico('repetir')} Otra fórmula</button><a class="fi-ir" href="#tema-${tid}">Ir al tema ${ico('flecha')}</a></div>`;
+  }
   function htmlListaFormulas() {
     const f = ui.filtroForm, q = norm(f.q.trim());
     const secs = IDX.cursos.filter((c) => !f.curso || c.id === f.curso).map((c) => {
       const ts = c.temas.filter((t) => { const L = DATOS[c.id] && DATOS[c.id].temas[t.id]; return L && L.formulas && (!q || norm(t.titulo).includes(q) || norm(L.formulas).includes(q)); });
       if (!ts.length) return '';
-      return `<section class="curso-sec"><h2>${esc(c.nombre)}</h2>${ts.map((t) => `<details class="form-item" data-form-lazy="${t.id}"${q ? ' open' : ''}><summary>${esc(DATOS[c.id].temas[t.id].titulo)}</summary><div class="form-c">${q ? rico(DATOS[c.id].temas[t.id].formulas) + `<a class="mini" href="#tema-${t.id}">Ir a la lección</a>` : ''}</div></details>`).join('')}</section>`;
+      const n = ts.reduce((k, t) => k + nForm(DATOS[c.id].temas[t.id].formulas), 0);
+      return `<section class="curso-sec f-sec" style="${cc(c.id)}"><h2 class="f-sec-cab">${tileCurso(c.id)}<span>${esc(c.nombre)}</span><small>${ts.length} tema${ts.length === 1 ? '' : 's'} · ${n} fórmula${n === 1 ? '' : 's'}</small></h2>
+        <div class="f-temas">${ts.map((t, k) => { const L = DATOS[c.id].temas[t.id], nf = nForm(L.formulas); return `<details class="form-item" data-form-lazy="${t.id}"${q ? ' open' : ''}><summary><span class="fi-n">${String(k + 1).padStart(2, '0')}</span><span class="fi-t"><strong>${esc(L.titulo)}</strong><small>${nf} fórmula${nf === 1 ? '' : 's'}</small></span></summary><div class="form-c fichas">${q ? cuerpoFormulas(t.id) : ''}</div></details>`; }).join('')}</div></section>`;
     }).join('');
     return secs || `<div class="vacio">${buho('piensa', 's')}<p>No encontré fórmulas con «${esc(f.q)}».</p></div>`;
   }
   V.formulario = function () {
     if (todosLosCursos().some((c) => !DATOS[c])) { cargarCursos(todosLosCursos()).then(pintar, () => { $('#vista').innerHTML = fallo(); }); return cargando('Juntando todas las fórmulas…'); }
     const f = ui.filtroForm;
-    return `<div class="pagina angosto"><header class="cab-buho"><div><p class="eyebrow">Herramienta</p><h1>Formulario general</h1></div>${escena('piensa')}</header>
-      <p class="bajada">Las fórmulas y reglas que debes tener en la cabeza el día del examen, tema por tema. Busca por tema o por palabra (por ejemplo «MCM», «mediana», «tilde»).</p>
-      <label class="buscar">${ico('buscar')}<input id="buscar-form" type="search" placeholder="Busca una fórmula o un tema…" value="${esc(f.q)}" autocomplete="off" aria-label="Buscar en el formulario"></label>
-      <div class="chips-filtro"><button class="chipf${!f.curso ? ' on' : ''}" data-acc="filtro-form" data-c="">Todos</button>${IDX.cursos.map((c) => `<button class="chipf${f.curso === c.id ? ' on' : ''}" data-acc="filtro-form" data-c="${c.id}">${esc(c.nombre)}</button>`).join('')}</div>
+    let nT = 0, nF = 0;
+    for (const c of IDX.cursos) for (const t of c.temas) { const L = DATOS[c.id] && DATOS[c.id].temas[t.id]; if (L && L.formulas) { nT++; nF += nForm(L.formulas); } }
+    return `<div class="pagina angosto form-v">
+      <header class="f-hero"><div class="f-hero-t"><p class="eyebrow">Herramienta</p><h1>Formulario general</h1><p>Las fórmulas y reglas que debes tener en la cabeza el día del examen, tema por tema.</p>
+        <div class="f-stats"><span><b class="num">${nF}</b> fórmulas</span><span><b class="num">${nT}</b> temas</span><span><b class="num">${IDX.cursos.length}</b> cursos</span></div></div>${escena('piensa')}</header>
+      <section class="f-azar" id="f-azar" aria-live="polite">${formAzar()}</section>
+      <label class="buscar">${ico('buscar')}<input id="buscar-form" type="search" placeholder="Busca una fórmula o un tema: «MCM», «mediana», «tilde»…" value="${esc(f.q)}" autocomplete="off" aria-label="Buscar en el formulario"></label>
+      <div class="chips-filtro" role="group" aria-label="Filtrar por curso">${chipsCurso(f.curso, 'filtro-form')}</div>
       <div id="lista-formulas">${htmlListaFormulas()}</div></div>`;
   };
 
@@ -1242,6 +1266,7 @@ Solución original: ${e.trad.join(' ')}`;
     },
     'filtro-err'(b) { ui.filtroErr = b.dataset.c; repintar(); },
     'filtro-form'(b) { ui.filtroForm.curso = b.dataset.c; repintar(); },
+    'form-azar'() { const c = $('#f-azar'); if (!c) return; c.classList.remove('gira'); void c.offsetWidth; c.innerHTML = formAzar(); c.classList.add('gira'); },
     tema(b) { cambiarTema(oscuro() ? 'claro' : 'oscuro', b); },
     'tema-set'(b) { if (b.dataset.t !== (oscuro() ? 'oscuro' : 'claro')) cambiarTema(b.dataset.t, b); },
     'buho-tip'() {
@@ -1330,7 +1355,7 @@ Solución original: ${e.trad.join(' ')}`;
       const d = ev.target; if (!d.open) return;
       const c = d.querySelector('.err-c, .form-c'); if (!c || c.childElementCount) return;
       if (d.dataset.ejLazy) { const e = EJ[d.dataset.ejLazy]; if (e) { c.innerHTML = htmlEjCuerpo(e, 'consulta'); HJ.montar(c); } }
-      else if (d.dataset.formLazy) { const L = leccionDe(d.dataset.formLazy); if (L) c.innerHTML = rico(L.formulas) + `<a class="mini" href="#tema-${d.dataset.formLazy}">Ir a la lección</a>`; }
+      else if (d.dataset.formLazy) c.innerHTML = cuerpoFormulas(d.dataset.formLazy);
     }, true);
     setInterval(() => {
       const el = $('#crono'); if (!el || el.dataset.vivo !== '1') return;
