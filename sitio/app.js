@@ -10,6 +10,9 @@
   const DATOS = (window.DOCENTE_DATOS = window.DOCENTE_DATOS || {});
   const TX = window.DocenteTexto, E = window.DocenteEstado, HJ = window.DocenteHoja, BH = window.DocenteBuho;
   const buho = (estado, tam, clase) => BH.html(estado, tam, clase);
+  // Marca opcional (versión personalizada para una academia): nombre, lema y logo en dos piezas.
+  const MARCA = window.DOCENTE_MARCA || null;
+  const NOMBRE = MARCA ? MARCA.nombre : 'Docente UNCP';
   const esc = TX.esc, rico = TX.rico, linea = TX.linea;
   const $ = (s, r) => (r || document).querySelector(s);
   const LETRAS = ['A', 'B', 'C', 'D', 'E'];
@@ -547,7 +550,7 @@
   function dichoDelProfe(rep) {
     const d = E.d, n = d.perfil.nombre ? esc(d.perfil.nombre).split(' ')[0] : '';
     if (!ui.tip) {
-      if (!d.perfil.area) return `¡Hola${n ? ', ' + n : ''}! Soy tu profe búho. Elige tu área y armamos tu plan.`;
+      if (!d.perfil.area) return `¡Hola${n ? ', ' + n : ''}! Soy tu profe búho${MARCA ? ' de ' + esc(NOMBRE) : ''}. Elige tu área y armamos tu plan.`;
       if (!d.diag.hecho) return 'Primero veamos cuánto sabes. Sin presión: es solo para ordenar tu plan.';
       if (rep) return `Tienes ${rep} ejercicio${rep === 1 ? '' : 's'} para repasar hoy. ¡Empieza por ahí!`;
     }
@@ -565,7 +568,7 @@
     const d = E.d, tot = E.totales(), dias = diasParaExamen(), rep = E.pendientesRepaso().length;
     const AR = IDX.areas || {};
     const racha = E.racha();
-    const cab = `<header class="hoy-cab"><div class="saludo"><button class="buho-btn" data-acc="buho-tip" data-t="${ui.truco == null ? '' : ui.truco}" aria-label="Otro consejo del profe">${buho('hola', 'm')}</button><div><p class="eyebrow">${d.perfil.area ? 'Área ' + d.perfil.area : 'Docente UNCP'}${dias != null && dias >= 0 ? ` · faltan ${dias} día${dias === 1 ? '' : 's'} para tu examen` : ''}</p><h1>${d.perfil.nombre ? 'Hola, ' + esc(d.perfil.nombre) : 'Hola'}</h1><p class="dice" aria-live="polite"><span class="dice-f">${esc(dichoDelProfe(rep))}</span><span class="dice-t" aria-hidden="true"></span></p></div></div>
+    const cab = (MARCA ? `<div class="marca-movil"><img src="${MARCA.engranaje}" alt=""><img src="${MARCA.texto}" alt="${esc(NOMBRE)}"></div>` : '') + `<header class="hoy-cab"><div class="saludo"><button class="buho-btn" data-acc="buho-tip" data-t="${ui.truco == null ? '' : ui.truco}" aria-label="Otro consejo del profe">${buho('hola', 'm')}</button><div><p class="eyebrow">${d.perfil.area ? (MARCA ? esc(NOMBRE) + ' · ' : '') + 'Área ' + d.perfil.area : esc(NOMBRE)}${dias != null && dias >= 0 ? ` · faltan ${dias} día${dias === 1 ? '' : 's'} para tu examen` : ''}</p><h1>${d.perfil.nombre ? 'Hola, ' + esc(d.perfil.nombre) : 'Hola'}</h1><p class="dice" aria-live="polite"><span class="dice-f">${esc(dichoDelProfe(rep))}</span><span class="dice-t" aria-hidden="true"></span></p></div></div>
       <div class="pildoras"><span class="pildora${racha ? ' viva' : ''}">${ico('llama')} ${racha} día${racha === 1 ? '' : 's'} seguidos</span><span class="pildora">${ico('ok')} ${tot.hoy} hoy</span>${btnTema('pildora')}</div></header>`;
     let foco;
     if (!d.perfil.area) {
@@ -924,7 +927,7 @@
       </ol>
       <p class="mini">Atajos con teclado: 1 a 5 (o A a E) eligen la alternativa y Enter comprueba o continúa.</p>
       <h2>Dónde se guarda tu avance</h2>
-      <p>${E.remoto === 'cuenta' ? 'En tu cuenta de Claude: puedes seguir en otro dispositivo con la misma cuenta.' : E.remoto === 'conectando' ? 'Conectando con tu cuenta…' : 'Solo en este navegador. Si abres el programa dentro de Claude con tu sesión iniciada, se guarda también en tu cuenta.'}</p>
+      <p>${E.remoto === 'cuenta' ? 'En tu cuenta de Claude: puedes seguir en otro dispositivo con la misma cuenta.' : E.remoto === 'conectando' ? 'Conectando con tu cuenta…' : (MARCA ? 'En este navegador y en este dispositivo.' : 'Solo en este navegador. Si abres el programa dentro de Claude con tu sesión iniciada, se guarda también en tu cuenta.')}</p>${MARCA ? `<h2>Acerca de</h2><p>Aplicación de ${esc(NOMBRE)} para preparar el examen de admisión de la UNCP: teoría, práctica por niveles y exámenes reales resueltos.</p>` : ''}
       <h2>Tu plan</h2>
       <p>El plan empezó el ${E.d.plan.inicio ? fechaCorta(E.d.plan.inicio) : 'día que lo abras'}. Si dejaste de estudiar unos días, reinicia la cuenta de semanas desde hoy sin perder tu avance.</p>
       <div class="fila"><button class="btn" data-acc="plan-reiniciar">Reiniciar las semanas desde hoy</button></div>
@@ -993,7 +996,7 @@
   // ── Guía del examen ──
   V.guia = function () {
     return `<div class="pagina angosto guia-v"><p class="eyebrow">Guía</p><h1>Cómo prepararte y cómo rendir el examen</h1>
-      <h2>Cómo usar Docente UNCP</h2>
+      <h2>Cómo usar ${esc(NOMBRE)}</h2>
       <ol class="pasos-uso grande">
         <li><span class="pu-ico">${ico('casa')}</span><strong>Hoy</strong><span>Abre la app y toca «Empezar». Te digo qué toca según tu plan de semanas. Diez minutos de repaso al inicio y luego la tarea del día.</span></li>
         <li><span class="pu-ico">${ico('libro')}</span><strong>Una clase tiene 3 pasos</strong><span>Teoría (una idea por pantalla), ejemplos resueltos (la idea clave te dice qué teoría usar y qué dato del enunciado la delata) y práctica por niveles.</span></li>
@@ -1127,7 +1130,9 @@ Solución original: ${e.trad.join(' ')}`;
   function pintarNav() {
     const r = rutaActual(), rep = E.pendientesRepaso().length;
     const activo = (h) => r === h || (h === 'plan' && r === 'ruta') || (h === 'cursos' && (r === 'temas' || r.startsWith('tema-'))) || (h === 'examenes' && r === 'simulacro') || (h === 'recursos' && ['progreso', 'errores', 'formulario', 'guia', 'repaso', 'reto', 'diagnostico'].includes(r));
-    $('#nav').innerHTML = `<span class="nav-marca">${buho('quieto', 'xs')}<span>Docente<br>UNCP</span></span>` + NAV.map(([h, n, i]) => `<a href="#${h}" class="${activo(h) ? 'on' : ''}"${activo(h) ? ' aria-current="page"' : ''}>${ico(i)}<span>${n}</span>${h === 'inicio' && rep ? `<b class="globo" aria-label="${rep} en repaso">${rep}</b>` : ''}</a>`).join('') +
+    const marca = MARCA ? `<span class="nav-marca con-logo"><img class="logo-eng" src="${MARCA.engranaje}" alt=""><img class="logo-txt" src="${MARCA.texto}" alt="${esc(NOMBRE)}"></span>`
+      : `<span class="nav-marca">${buho('quieto', 'xs')}<span>Docente<br>UNCP</span></span>`;
+    $('#nav').innerHTML = marca + NAV.map(([h, n, i]) => `<a href="#${h}" class="${activo(h) ? 'on' : ''}"${activo(h) ? ' aria-current="page"' : ''}>${ico(i)}<span>${n}</span>${h === 'inicio' && rep ? `<b class="globo" aria-label="${rep} en repaso">${rep}</b>` : ''}</a>`).join('') +
       btnTema('nav-tema') + `<a href="#ajustes" class="nav-aj ${r === 'ajustes' ? 'on' : ''}">${ico('ajustes')}<span>Ajustes</span></a>`;
   }
   function pintar() {
@@ -1149,7 +1154,7 @@ Solución original: ${e.trad.join(' ')}`;
     if (an === 'pagina') BH.contar(v);
     document.body.classList.toggle('modo-player', ui.modoPlayer);
     pintarNav(); pintarChat();
-    document.title = 'Docente UNCP';
+    document.title = MARCA ? MARCA.titulo : 'Docente UNCP';
   }
   function repintar(arriba) { const y = window.scrollY; pintar(); window.scrollTo(0, arriba ? 0 : y); }
   let rutaPrev = '';
@@ -1246,10 +1251,27 @@ Solución original: ${e.trad.join(' ')}`;
     'chat-sug'(b) { enviarProfe(b.textContent); },
   };
 
+  // Portada al abrir: el logo entra girando, el búho saluda y se va sola (o al tocarla). Una vez por sesión.
+  function mostrarPortada() {
+    let visto = false, quieto = false;
+    try { visto = sessionStorage.getItem('portada') === '1'; sessionStorage.setItem('portada', '1'); } catch (e) { /* sin almacenamiento */ }
+    try { quieto = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* nada */ }
+    if (visto || quieto) return;
+    const d = document.createElement('div');
+    d.id = 'portada'; d.className = 'anim-buho'; d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = MARCA
+      ? `<div class="po-centro"><img class="po-eng" src="${MARCA.engranaje}" alt=""><img class="po-texto" src="${MARCA.texto}" alt=""><p class="po-lema">${esc(MARCA.lema)}</p></div><div class="po-buho">${buho('hola', 'm')}</div>`
+      : `<div class="po-centro"><div class="po-solo">${buho('hola', 'l')}</div><p class="po-nombre">Docente UNCP</p><p class="po-lema">Matemática y Comunicación para la admisión UNCP</p></div>`;
+    document.body.appendChild(d);
+    const cerrar = () => { if (d.classList.contains('sale')) return; d.classList.add('sale'); setTimeout(() => d.remove(), 500); };
+    d.addEventListener('click', cerrar);
+    setTimeout(cerrar, MARCA ? 2700 : 2000);
+  }
   function iniciar() {
     E.alCambiar = (q) => { if (q === 'remoto') { ui.ej = {}; ui.pl = null; aplicarTema(); pintar(); } else if (rutaActual() === 'ajustes') pintar(); };
     E.cargar();
     aplicarTema();
+    mostrarPortada();
     const fab = $('#chat-fab'); if (fab) fab.innerHTML = buho('quieto', 'xs') + 'Pregúntale al profe';
     const cc = $('.chat-cab strong'); if (cc) cc.innerHTML = buho('hola', 'xs') + 'El profe';
     document.addEventListener('click', (ev) => {
