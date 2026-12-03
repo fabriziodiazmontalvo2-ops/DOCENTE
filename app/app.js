@@ -363,6 +363,11 @@
   const btnAnt = (P) => (P.i > 0 ? `<button class="btn btn-suave" data-acc="anterior">${ico('atras')} Anterior</button>` : '<span></span>');
 
   // Barra de acción de un ejercicio de práctica.
+  // Al acertar: feliz o guiño con pulgar; al fallar: ánimo o «¡vamos!». Fija por ejercicio para que no cambie al repintar.
+  function poseRespuesta(id, ok) {
+    let h = 0; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 997;
+    return ok ? (h % 2 ? 'guino' : 'feliz') : (h % 2 ? 'vamos' : 'animo');
+  }
   function barEjercicio(e, st) {
     if (!st.hecho) {
       return { bar: `<div class="pl-bar-grupo"><button class="btn-foco${st.sol ? ' on' : ''}" data-acc="resolver" aria-expanded="${st.sol}">${ico('foco')}<span>${st.sol ? 'Ocultar solución' : 'Resolver'}</span></button>${e.pista && !st.pista && !st.sol ? '<button class="btn btn-suave" data-acc="pista">Pista</button>' : ''}</div>` + btnPrim('comprobar', 'Comprobar', st.sel < 0 ? ' disabled' : ''), cls: '' };
@@ -374,7 +379,7 @@
     const gen = ui.gen && ui.gen.de === e.id ? ui.gen : null;
     const igual = ui.profe && ui.profe.json && ui.pl && !e.lectura ? (gen && gen.estado === 'creando' ? `<button class="btn btn-suave" disabled>${ico('chispa')} Creando uno igual…</button>` : `<button class="btn btn-suave" data-acc="gemelo" title="El profe crea un problema del mismo tipo para que practiques">${ico('chispa')} ${gen && gen.estado === 'error' ? 'Reintentar uno igual' : 'Uno igual'}</button>`) : '';
     return {
-      bar: `<div class="pl-feed">${buho(ok ? 'feliz' : 'animo', 'xs')}<div><strong>${titulo}</strong><span>${gen && gen.estado === 'error' ? esc(gen.msg) : nota}</span></div></div><div class="pl-bar-grupo">${st.sol ? '' : `<button class="btn-foco" data-acc="resolver">${ico('foco')}<span>${ok ? 'Ver solución' : 'Resolver'}</span></button>`}${igual}${btnPrim('continuar', 'Continuar ' + ico('flecha'))}</div>`,
+      bar: `<div class="pl-feed">${buho(poseRespuesta(e.id, ok), 'xs')}<div><strong>${titulo}</strong><span>${gen && gen.estado === 'error' ? esc(gen.msg) : nota}</span></div></div><div class="pl-bar-grupo">${st.sol ? '' : `<button class="btn-foco" data-acc="resolver">${ico('foco')}<span>${ok ? 'Ver solución' : 'Resolver'}</span></button>`}${igual}${btnPrim('continuar', 'Continuar ' + ico('flecha'))}</div>`,
       cls: ok ? ' bien' : ' mal',
     };
   }
@@ -440,13 +445,13 @@
       if (R.sup && R.sig) prim = btnPrim('clase', `Subir al nivel ${R.sig} ` + ico('flecha'), ` data-id="${P.tid}" data-modo="practica" data-n="${R.sig}"`);
       else if (R.quedan > 0) prim = btnPrim('clase', 'Otra tanda de este nivel', ` data-id="${P.tid}" data-modo="practica" data-n="${P.n}"`);
       else prim = btnPrim('salir', 'Volver al tema');
-      return { main: `<section class="pl-fin"><div class="fin-cab">${buho(R.sup ? 'fiesta' : 'animo', 'l')}${anillo(niv, 96)}</div>${R.sup ? `<span class="insignia">${ico('trofeo')} ¡Nivel ${P.n} superado!</span>` : ''}<p class="eyebrow">Nivel ${P.n} · ${NIVEL[P.n]}</p><h1${R.sup ? ' class="logro"' : ''}>${titulo}</h1>${tira}<p>${msg}</p></section>`, bar: (prim.includes('data-acc="salir"') ? '<span></span>' : volver) + prim };
+      return { main: `<section class="pl-fin"><div class="fin-cab">${buho(R.sup ? 'heroe' : 'animo', 'l')}${anillo(niv, 96)}</div>${R.sup ? `<span class="insignia">${ico('trofeo')} ¡Nivel ${P.n} superado!</span>` : ''}<p class="eyebrow">Nivel ${P.n} · ${NIVEL[P.n]}</p><h1${R.sup ? ' class="logro"' : ''}>${titulo}</h1>${tira}<p>${msg}</p></section>`, bar: (prim.includes('data-acc="salir"') ? '<span></span>' : volver) + prim };
     }
     if (P.tipo === 'reto') prim = btnPrim('otro', 'Otro reto ' + ico('repetir'));
     else if (P.tipo === 'repaso' && E.pendientesRepaso().length) prim = btnPrim('otro', 'Seguir repasando ' + ico('flecha'));
     else if (P.tipo === 'errores') prim = btnPrim('salir', 'Volver al cuaderno');
     else prim = btnPrim('salir', 'Volver a Hoy');
-    return { main: `<section class="pl-fin">${buho(n && ok >= n * 0.6 ? 'fiesta' : 'animo', 'l')}<p class="eyebrow">${esc(P.titulo)}</p><h1>${titulo}</h1>${tira}<p>${msg}</p></section>`, bar: (prim.includes('data-acc="salir"') ? '<span></span>' : volver) + prim };
+    return { main: `<section class="pl-fin">${buho(n && ok === n ? 'heroe' : n && ok >= n * 0.6 ? 'fiesta' : 'animo', 'l')}<p class="eyebrow">${esc(P.titulo)}</p><h1>${titulo}</h1>${tira}<p>${msg}</p></section>`, bar: (prim.includes('data-acc="salir"') ? '<span></span>' : volver) + prim };
   }
 
   function avanzar() {
@@ -547,6 +552,12 @@
     'Una edad negativa o un ángulo de 200° en un triángulo se descartan sin calcular.',
     'Estudiar un poco todos los días rinde más que una maratón el domingo.',
   ];
+  function poseDelDia() {
+    const d = E.d;
+    if (!d.perfil.area || !d.diag.hecho) return 'hola';
+    if (E.racha() >= 3) return 'heroe';
+    return ['hola', 'guino', 'camina'][Math.floor(Date.now() / 86400000) % 3];
+  }
   function dichoDelProfe(rep) {
     const d = E.d, n = d.perfil.nombre ? esc(d.perfil.nombre).split(' ')[0] : '';
     if (!ui.tip) {
@@ -568,7 +579,7 @@
     const d = E.d, tot = E.totales(), dias = diasParaExamen(), rep = E.pendientesRepaso().length;
     const AR = IDX.areas || {};
     const racha = E.racha();
-    const cab = (MARCA ? `<div class="marca-movil"><img src="${MARCA.engranaje}" alt=""><img src="${MARCA.texto}" alt="${esc(NOMBRE)}"></div>` : '') + `<header class="hoy-cab"><div class="saludo"><button class="buho-btn" data-acc="buho-tip" data-t="${ui.truco == null ? '' : ui.truco}" aria-label="Otro consejo del profe">${buho('hola', 'm')}</button><div><p class="eyebrow">${d.perfil.area ? (MARCA ? esc(NOMBRE) + ' · ' : '') + 'Área ' + d.perfil.area : esc(NOMBRE)}${dias != null && dias >= 0 ? ` · faltan ${dias} día${dias === 1 ? '' : 's'} para tu examen` : ''}</p><h1>${d.perfil.nombre ? 'Hola, ' + esc(d.perfil.nombre) : 'Hola'}</h1><p class="dice" aria-live="polite"><span class="dice-f">${esc(dichoDelProfe(rep))}</span><span class="dice-t" aria-hidden="true"></span></p></div></div>
+    const cab = (MARCA ? `<div class="marca-movil"><img src="${MARCA.engranaje}" alt=""><img src="${MARCA.texto}" alt="${esc(NOMBRE)}"></div>` : '') + `<header class="hoy-cab"><div class="saludo"><button class="buho-btn" data-acc="buho-tip" data-t="${ui.truco == null ? '' : ui.truco}" aria-label="Otro consejo del profe">${buho(ui.buhoEstado || poseDelDia(), 'm')}</button><div><p class="eyebrow">${d.perfil.area ? (MARCA ? esc(NOMBRE) + ' · ' : '') + 'Área ' + d.perfil.area : esc(NOMBRE)}${dias != null && dias >= 0 ? ` · faltan ${dias} día${dias === 1 ? '' : 's'} para tu examen` : ''}</p><h1>${d.perfil.nombre ? 'Hola, ' + esc(d.perfil.nombre) : 'Hola'}</h1><p class="dice" aria-live="polite"><span class="dice-f">${esc(dichoDelProfe(rep))}</span><span class="dice-t" aria-hidden="true"></span></p></div></div>
       <div class="pildoras"><span class="pildora${racha ? ' viva' : ''}">${ico('llama')} ${racha} día${racha === 1 ? '' : 's'} seguidos</span><span class="pildora">${ico('ok')} ${tot.hoy} hoy</span>${btnTema('pildora')}</div></header>`;
     let foco;
     if (!d.perfil.area) {
@@ -624,7 +635,7 @@
       return `<details class="semana${k === pl.actual ? ' actual' : ''}${hecha ? ' hecha' : ''}"${k === pl.actual ? ' open' : ''}><summary><span class="sem-n">${S.n}</span><span class="sem-t">Semana ${S.n} · ${faseDe(pl, k)}${k === pl.actual ? ' · esta semana' : ''}</span><span class="sem-d">${fechaCorta(S.desde)} al ${fechaCorta(S.hasta)}</span><span class="sem-p">${a.ok} de ${a.n}</span></summary><div class="sem-c">${grupos || '<p class="mini">Semana solo de repaso y simulacros.</p>'}${extra}</div></details>`;
     }).join('');
     const top = rutaOrdenada().filter((t) => (E.dominio(t.id) || 0) < 0.7).slice(0, 5);
-    return `<div class="pagina"><p class="eyebrow">Tu plan${E.d.perfil.area ? ' · Área ' + E.d.perfil.area : ''}</p><h1>Plan de ${pl.N} semanas</h1>
+    return `<div class="pagina"><header class="cab-buho"><div><p class="eyebrow">Tu plan${E.d.perfil.area ? ' · Área ' + E.d.perfil.area : ''}</p><h1>Plan de ${pl.N} semanas</h1></div>${buho('camina', 's')}</header>
       <p class="bajada">Cada semana avanzas un poco de cada curso. Lo que aprendes una semana (niveles 1 a 3) regresa dos semanas después a <strong>nivel examen</strong> (4 y 5, con preguntas reales de la UNCP) y cuatro semanas después en su versión <strong>más fuerte</strong> (6).${pl.R ? ' Las ' + (pl.R === 1 ? 'última semana es' : 'dos últimas semanas son') + ' de repaso y simulacros.' : ''} Toca una tarea para empezarla.</p>
       <div class="plan-cab">
         <div><span class="num">${act.n}<small> de ${pl.N}</small></span><span class="rot">semana actual</span></div>
@@ -740,7 +751,7 @@
         const m = ts.reduce((a, t) => a + g.res[t.id], 0) / (ts.length * 2);
         return `<li><span class="curso-n">${esc(c.nombre)}</span><span class="barra"><i style="width:${pct(m)}%"></i></span><span class="curso-d">${ts.filter((t) => g.res[t.id] === 2).length} de ${ts.length} a nivel examen</span></li>`;
       }).join('');
-      return `<div class="pagina angosto"><p class="eyebrow">Diagnóstico del ${esc(g.fecha)}</p><h1>Tu punto de partida</h1>
+      return `<div class="pagina angosto"><header class="cab-buho"><div><p class="eyebrow">Diagnóstico del ${esc(g.fecha)}</p><h1>Tu punto de partida</h1></div>${buho('feliz', 's')}</header>
         <p>Con tus respuestas calculé tu nivel en cada tema. Tu plan empieza por lo que más viene en el examen y menos dominas.</p>
         <ul class="niveles">${filas}</ul>
         <h2>Empieza por aquí</h2><ol class="lista-temas">${rutaOrdenada().slice(0, 5).map(filaTema).join('')}</ol>
@@ -748,7 +759,7 @@
     }
     const nR = colaDiag('rapido', ui.diagBloques).length, nC = colaDiag('completo', ui.diagBloques).length;
     if (!nC) return `<div class="pagina angosto"><h1>Diagnóstico</h1><div class="vacio"><p>Todavía no hay preguntas de diagnóstico cargadas.</p></div></div>`;
-    return `<div class="pagina angosto"><p class="eyebrow">Paso 1</p><h1>Diagnóstico de nivel</h1>
+    return `<div class="pagina angosto"><header class="cab-buho"><div><p class="eyebrow">Paso 1</p><h1>Diagnóstico de nivel</h1></div>${buho('piensa', 's')}</header>
       <p class="bajada">Por cada tema te hago una pregunta de nivel examen. Si la aciertas, pasamos al siguiente; si no, una más sencilla para saber si empezamos desde la base. No hay nota.</p>
       <fieldset class="opciones"><legend>¿Qué evaluamos?</legend>
         <label><input type="checkbox" id="dg-mat" data-acc="dg-bloque" data-b="matematica"${ui.diagBloques.matematica ? ' checked' : ''}> Matemática y razonamiento matemático</label>
@@ -764,7 +775,7 @@
   V.repaso = function () {
     if (ui.pl && ui.pl.tipo === 'repaso') return vistaPlayer();
     const ids = E.pendientesRepaso();
-    if (!ids.length) return `<div class="pagina angosto"><p class="eyebrow">Repaso espaciado</p><h1>Nada pendiente</h1><p class="bajada">Aquí regresan los ejercicios que fallaste o resolviste mirando la solución: al día siguiente, y luego a los 3, 7 y 16 días, hasta que los aciertes sin ayuda. En seguimiento: ${E.enRepaso()}.</p><a class="btn btn-primario btn-grande" href="#inicio">Volver a Hoy</a></div>`;
+    if (!ids.length) return `<div class="pagina angosto"><header class="cab-buho"><div><p class="eyebrow">Repaso espaciado</p><h1>Nada pendiente</h1></div>${buho('feliz', 's')}</header><p class="bajada">Aquí regresan los ejercicios que fallaste o resolviste mirando la solución: al día siguiente, y luego a los 3, 7 y 16 días, hasta que los aciertes sin ayuda. En seguimiento: ${E.enRepaso()}.</p><a class="btn btn-primario btn-grande" href="#inicio">Volver a Hoy</a></div>`;
     const cursos = ids.map((id) => { const tid = (E.d.ej[id] || [])[5]; return TEMAS[tid] && TEMAS[tid].curso.id; }).filter(Boolean);
     if (cursos.some((c) => !DATOS[c])) { cargarCursos(cursos).then(pintar, () => { $('#vista').innerHTML = fallo(); }); return cargando('Buscando tus ejercicios pendientes…'); }
     cursos.forEach(indexar);
@@ -856,7 +867,7 @@
     if (s && s.cargando) return cargando('Armando tu simulacro…');
     if (s && !s.fin) return vistaSimPlayer();
     if (s && s.fin) {
-      return `<div class="pagina angosto"><div class="fin-cab" style="justify-content:flex-start">${buho(s.ok >= s.ids.length * 0.5 ? 'fiesta' : 'animo', 'm')}</div><p class="eyebrow">${s.real ? 'Examen real' : 'Simulacro'} · ${esc(s.tipo)}</p><h1>${s.ok} de ${s.ids.length} correctas (${pct(s.ok / s.ids.length)} %)</h1>
+      return `<div class="pagina angosto"><div class="fin-cab" style="justify-content:flex-start">${buho(s.ok >= s.ids.length * 0.5 ? 'heroe' : 'animo', 'm')}</div><p class="eyebrow">${s.real ? 'Examen real' : 'Simulacro'} · ${esc(s.tipo)}</p><h1>${s.ok} de ${s.ids.length} correctas (${pct(s.ok / s.ids.length)} %)</h1>
         <p>Tiempo usado: ${tiempoTxt(s.seg)} de ${tiempoTxt(s.dur)}. Tu plan ya se actualizó con estos resultados.</p>
         <ul class="niveles">${FORMATO.filter((b) => s.porB[b.id]).map((b) => `<li><span class="curso-n">${b.nombre}</span><span class="barra"><i style="width:${pct(s.porB[b.id].ok / s.porB[b.id].n)}%"></i></span><span class="curso-d">${s.porB[b.id].ok} de ${s.porB[b.id].n}</span></li>`).join('')}</ul>
         <div class="fila"><button class="btn btn-primario btn-grande" data-acc="sim-nuevo">Rendir otro examen</button><a class="btn btn-suave" href="#errores">Ver mis errores</a></div>
@@ -872,7 +883,7 @@
     (IDX.bancoExamenes || []).forEach((g, k) => { if (g.ids.length < 12) return; if (!porEx.has(g.ex)) porEx.set(g.ex, []); porEx.get(g.ex).push([g, k]); });
     const mejor = (tipo) => { const xs = E.d.sim.filter((h) => h.tipo === tipo); return xs.length ? Math.max(...xs.map((h) => h.ok / h.n)) : null; };
     const reales = [...porEx.entries()].map(([ex, gs]) => `<div class="ex-real"><strong>${esc(ex)}</strong><div class="ex-areas">${gs.map(([g, k]) => { const m = mejor(g.ex + ' · Área ' + g.area); return `<button class="ex-area${g.area === miA ? ' mia' : ''}" data-acc="real-ini" data-k="${k}"><span>Área ${g.area}</span><small>${g.ids.length} preguntas · ${Math.round(g.ids.length * RITMO / 60)} min${m != null ? ' · tu mejor: ' + pct(m) + ' %' : ''}</small></button>`; }).join('')}</div></div>`).join('');
-    return `<div class="pagina angosto"><p class="eyebrow">Entrenamiento</p><h1>Exámenes</h1>
+    return `<div class="pagina angosto"><header class="cab-buho"><div><p class="eyebrow">Entrenamiento</p><h1>Exámenes</h1></div>${buho('vamos', 's')}</header>
       <p class="bajada">Ríndelos con tiempo, como el día del examen: 2 min 15 s por pregunta, sin foquito hasta el final. Al terminar ves tu nota por bloque y la solución de cada pregunta.</p>
       <h2>Exámenes reales de la UNCP</h2>
       <p class="guia">Las preguntas de Matemática y Comunicación de cada examen, en su orden original. Solo faltan las que dependían de una foto o tenían la clave dudosa.${miA ? ' Tu área está resaltada.' : ''}</p>
@@ -938,7 +949,7 @@
   V.recursos = function () {
     const nErr = Object.keys(E.d.ej).filter((id) => E.d.ej[id][0] !== 1).length, rep = E.pendientesRepaso().length;
     const it = (href, icono, titulo, txt, acc) => `<${acc ? 'button' : 'a'} class="recurso" ${acc ? `data-acc="${acc}"` : `href="#${href}"`}><span class="at-ico">${ico(icono)}</span><strong>${titulo}</strong><span>${txt}</span></${acc ? 'button' : 'a'}>`;
-    return `<div class="pagina"><p class="eyebrow">Herramientas</p><h1>Recursos</h1><p class="bajada">Todo lo que te ayuda a prepararte además de las clases.</p>
+    return `<div class="pagina"><header class="cab-buho"><div><p class="eyebrow">Herramientas</p><h1>Recursos</h1></div>${buho('guino', 's')}</header><p class="bajada">Todo lo que te ayuda a prepararte además de las clases.</p>
       <div class="recursos">
         ${it('errores', 'alerta', 'Cuaderno de errores', nErr ? `${nErr} ejercicios que fallaste o resolviste con ayuda. Revísalos con el foquito y vuelve a intentarlos.` : 'Aquí se guardan los ejercicios que falles, para repasarlos antes del examen.')}
         ${it('formulario', 'formula', 'Formulario general', 'Todas las fórmulas y reglas del temario en un solo lugar, con buscador. Ideal para la última semana.')}
@@ -1160,7 +1171,7 @@ Solución original: ${e.trad.join(' ')}`;
   let rutaPrev = '';
   function alNavegar() {
     const r = rutaActual();
-    if (r !== rutaPrev) { ui.cajon = null; ui.confirmar = null; pintarCajon(); ui.anim = 'pagina'; }
+    if (r !== rutaPrev) { ui.cajon = null; ui.confirmar = null; pintarCajon(); ui.anim = 'pagina'; ui.buhoEstado = null; }
     pintar();
     if (r !== rutaPrev) { window.scrollTo(0, 0); const h = $('#vista h1'); if (h && !ui.modoPlayer) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
     rutaPrev = r;
@@ -1229,7 +1240,11 @@ Solución original: ${e.trad.join(' ')}`;
     'filtro-form'(b) { ui.filtroForm.curso = b.dataset.c; repintar(); },
     tema(b) { cambiarTema(oscuro() ? 'claro' : 'oscuro', b); },
     'tema-set'(b) { if (b.dataset.t !== (oscuro() ? 'oscuro' : 'claro')) cambiarTema(b.dataset.t, b); },
-    'buho-tip'() { ui.tip++; ui.truco = ui.truco == null ? 0 : (ui.truco + 1) % 3; ui.anim = 'buho'; repintar(); },
+    'buho-tip'() {
+      ui.tip++; ui.truco = ui.truco == null ? 0 : (ui.truco + 1) % 6;
+      ui.buhoEstado = [null, null, null, 'guino', 'vamos', 'heroe'][ui.truco];
+      ui.anim = 'buho'; repintar();
+    },
     'guia-ok'() { E.d.perfil.vioGuia = 1; E.guardar(); repintar(); },
     gemelo() { pedirGemelo(); },
     'sim-ir'(b) { if (ui.sim) { ui.sim.i = +b.dataset.k; ui.sim.rejilla = false; ui.confirmar = null; repintar(true); } },
@@ -1260,12 +1275,13 @@ Solución original: ${e.trad.join(' ')}`;
     const d = document.createElement('div');
     d.id = 'portada'; d.className = 'anim-buho'; d.setAttribute('aria-hidden', 'true');
     d.innerHTML = MARCA
-      ? `<div class="po-centro"><img class="po-eng" src="${MARCA.engranaje}" alt=""><img class="po-texto" src="${MARCA.texto}" alt=""><p class="po-lema">${esc(MARCA.lema)}</p></div><div class="po-buho">${buho('hola', 'm')}</div>`
-      : `<div class="po-centro"><div class="po-solo">${buho('hola', 'l')}</div><p class="po-nombre">Docente UNCP</p><p class="po-lema">Matemática y Comunicación para la admisión UNCP</p></div>`;
+      ? `<div class="po-centro"><img class="po-eng" src="${MARCA.engranaje}" alt=""><img class="po-texto" src="${MARCA.texto}" alt=""><p class="po-lema">${esc(MARCA.lema)}</p><div class="po-buho">${buho('camina', 'm')}</div></div>`
+      : `<div class="po-centro"><div class="po-solo">${buho('camina', 'l')}</div><p class="po-nombre">Docente UNCP</p><p class="po-lema">Matemática y Comunicación para la admisión UNCP</p></div>`;
     document.body.appendChild(d);
+    setTimeout(() => { const b = d.querySelector('.buho'); if (b) b.classList.replace('buho-camina', 'buho-hola'); }, MARCA ? 2000 : 1250);
     const cerrar = () => { if (d.classList.contains('sale')) return; d.classList.add('sale'); setTimeout(() => d.remove(), 500); };
     d.addEventListener('click', cerrar);
-    setTimeout(cerrar, MARCA ? 2700 : 2000);
+    setTimeout(cerrar, MARCA ? 3300 : 2600);
   }
   function iniciar() {
     E.alCambiar = (q) => { if (q === 'remoto') { ui.ej = {}; ui.pl = null; aplicarTema(); pintar(); } else if (rutaActual() === 'ajustes') pintar(); };
