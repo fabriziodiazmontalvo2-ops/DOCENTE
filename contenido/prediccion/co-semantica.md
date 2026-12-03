@@ -129,7 +129,7 @@ Secuencia: V F V F V.
 
 **Respuesta: VFVFV (A).**
 @fast
-Dos trampas clásicas: parónimos no son homófonos (II es F) y la polisemia no es homonimia (IV es F). Las otras tres son verdaderas: solo A tiene F justo en II y IV.
+Dos trampas clásicas: parónimos no son homófonos (II es F) y la polisemia no es homonimia (IV es F). Las otras tres son verdaderas, así que la secuencia es VFVFV: solo A.
 
 @ejercicio
 id: co-semantica-p04

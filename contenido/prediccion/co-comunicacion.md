@@ -221,7 +221,7 @@ Secuencia: IV – V – II – I – III.
 
 **Respuesta: IV – V – II – I – III (E).**
 @fast
-Asegura los dos extremos: uñas = nervios = **adaptador** (IV al inicio) y ceño fruncido = emoción = **patógrafo** (III al final). Solo A, C y E cumplen; el pulgar arriba «dice» algo (emblemático, I en el cuarto lugar) y eso deja solo a E.
+Asegura los dos extremos: uñas = nervios = **adaptador** (IV al inicio) y ceño fruncido = emoción = **patógrafo** (III al final). Solo A, C y E cumplen. El pulgar arriba reemplaza una frase (emblemático: I en el cuarto lugar), lo que descarta C; asentir para que el otro siga hablando regula la conversación (V en el segundo lugar), lo que descarta A. Queda E.
 
 @ejercicio
 id: co-comunicacion-p06
