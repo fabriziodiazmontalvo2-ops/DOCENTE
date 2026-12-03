@@ -5,7 +5,7 @@ nivel: 3
 @q
 Desde dos ventanas de un edificio, ubicadas en la misma vertical, se lanzan horizontalmente dos pelotas hacia el mismo lado. La ventana $A$ está a $20\ \text{m}$ del piso y la ventana $B$, a $45\ \text{m}$. Si la pelota de $A$ sale con $30\ \text{m/s}$ y las dos caen en el mismo punto $P$ del piso, ¿con qué rapidez se lanzó la pelota de $B$? ($g = 10\ \text{m/s}^2$)
 
-@fig {"t":"geo","pts":{"_e1":[-14,0],"_e2":[0,0],"_e3":[0,50],"_e4":[-14,50],"A":[0,20],"B":[0,45],"_a2":[-18,20],"_b2":[-18,45],"_g0":[-30,0],"_g1":[72,0],"P":[60,0],"_va":[13,20],"_vb":[13,45]},"fill":[["_e1","_e2","_e3","_e4"]],"fn":[{"f":"20-x*x/180","dom":[0,60]},{"f":"45-x*x/80","dom":[0,60]}],"seg":[["_e2","_e3"],["_e4","_e3"],["_e1","_e4"],["_g0","_g1","ground"],["A","_a2","dash"],["B","_b2","dash"],["A","_va","force"],["B","_vb","force","v"]],"txt":[{"at":[-25,20],"t":"20 m"},{"at":[-25,45],"t":"45 m"},{"at":[9,24],"t":"30 m/s"}],"dots":["P"],"labpos":{"P":"NE"},"w":340}
+@fig {"t":"geo","pts":{"_e1":[-14,0],"_e2":[0,0],"_e3":[0,50],"_e4":[-14,50],"A":[0,20],"B":[0,45],"_a2":[-18,20],"_b2":[-18,45],"_g0":[-30,0],"_g1":[72,0],"P":[60,0],"_va":[13,20],"_vb":[13,45]},"fill":[["_e1","_e2","_e3","_e4"]],"fn":[{"f":"20-x*x/180","dom":[0,60]},{"f":"45-x*x/80","dom":[0,60]}],"seg":[["_e2","_e3"],["_e4","_e3"],["_e1","_e4"],["_g0","_g1","ground"],["A","_a2","dash"],["B","_b2","dash"],["A","_va","force"],["B","_vb","force","v"]],"txt":[{"at":[-25,20],"t":"20 m"},{"at":[-25,45],"t":"45 m"},{"at":[13,24.5],"t":"30 m/s"}],"dots":["P"],"labpos":{"P":"NE"},"w":340}
 @opts
 A) $30\ \text{m/s}$
 B) $45\ \text{m/s}$

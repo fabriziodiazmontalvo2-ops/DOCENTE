@@ -239,7 +239,7 @@ Ley: $Q = m\,c_e\,\Delta T$.
 
 Reemplaza: $Q = 500\ \text{g} \times 1\ \tfrac{\text{cal}}{\text{g}\,{}^\circ\text{C}} \times 60\ {}^\circ\text{C} = 30\,000\ \text{cal} = 30\ \text{kcal}$.
 
-**Respuesta: $30\ \text{kcal}$ (C).** La A usa la temperatura final ($75$) en vez de $\Delta T$; la B usa la inicial; la D suma las temperaturas y divide entre dos; la E se equivoca al pasar de cal a kcal.
+**Respuesta: $30\ \text{kcal}$ (C).** La A usa la temperatura final ($75$) en vez de $\Delta T$; la B usa la inicial; la D suma las temperaturas en vez de restarlas ($500 \times 90$); la E se equivoca al pasar de cal a kcal.
 @fast
 Con agua, $Q$ en calorías es masa por grados: $500 \times 60 = 30\,000\ \text{cal}$. Divide entre $1\,000$ para tener kcal.
 

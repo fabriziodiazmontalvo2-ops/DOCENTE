@@ -4,13 +4,13 @@ resumen: Aprenderás a separar un lanzamiento en un MRU horizontal y una caída 
 prerrequisitos: f1-vectores, f1-mru, f1-caida, tr-agudos
 
 @examen
-En el examen de admisión el movimiento parabólico llega como un problema corto, con ángulos notables y $g = 10\ \text{m/s}^2$. Se repiten estos modelos:
+En el examen de admisión de la UNCP el movimiento parabólico es de los temas de Física que más se repiten: un problema corto, con ángulos notables ($37^\circ$, $53^\circ$, $45^\circ$), $g = 10\ \text{m/s}^2$ y muchas veces con figura. Estos son los modelos:
 
-- **Lanzamiento horizontal** desde una mesa, un edificio, un acantilado o un avión: piden el tiempo de caída, la distancia horizontal o la velocidad al llegar al piso. Lo delatan frases como «se lanza horizontalmente» o «se suelta desde un avión».
-- **Lanzamiento oblicuo desde el piso** con $37^\circ$, $53^\circ$, $45^\circ$ o $30^\circ$: piden la altura máxima, el tiempo de vuelo o el alcance horizontal.
-- **Velocidad en un punto**: la rapidez a los $t$ segundos, el ángulo con que llega al piso o el instante en que la velocidad forma cierto ángulo.
+- **Lanzamiento horizontal** desde una mesa, un edificio o lo alto de una rampa: piden el tiempo de caída, la distancia horizontal o dónde cae (en la rampa o más allá de su pie). Lo delata «se lanza horizontalmente».
+- **Lanzamiento oblicuo desde el piso**: altura máxima, tiempo de vuelo o alcance. Una variante frecuente: con el mismo ángulo, el alcance es proporcional a $v_0^2$.
+- **Velocidad en un punto**: el dato «en el punto más alto su rapidez es…» te regala $v_x$; con la velocidad vertical en otro punto sale el tiempo y, con él, la distancia.
+- **Impacto en un plano inclinado**: el proyectil sale desde la cima o desde el pie de una ladera y cae sobre ella; la condición es $\dfrac{y}{x} = \tan\alpha$.
 - **Proposiciones V/F**: qué pasa en el punto más alto, qué se mantiene constante, qué ángulos dan el mismo alcance.
-- **Nivel alto**: lanzamiento desde lo alto de un edificio, impacto en una ladera o paso sobre un muro.
 
 La clave es siempre la misma: **separar el movimiento** en horizontal y vertical, y unir los dos con el **tiempo**, que es el mismo para ambos.
 
@@ -98,6 +98,8 @@ Si lanzas siempre con la misma rapidez $v_0$ y solo cambias el ángulo:
 
 > **Ojo:** con ángulos complementarios se repite el **alcance**, no la altura ni el tiempo de vuelo. Los tiempos de vuelo están en la razón de los senos: $\dfrac{t_{37^\circ}}{t_{53^\circ}} = \dfrac{0{,}6}{0{,}8} = \dfrac{3}{4}$.
 
+> **Truco:** con el **mismo ángulo**, el alcance y la altura máxima son proporcionales a $v_0^2$. Con $25\ \text{m/s}$ a $37^\circ$ el alcance es $60\ \text{m}$; con el doble de rapidez, $50\ \text{m/s}$, es $4 \cdot 60 = 240\ \text{m}$.
+
 @teoria Velocidad en cualquier punto
 En cualquier instante la velocidad tiene dos componentes: $v_x$, la misma de siempre, y $v_y = v_{0y} - g t$, positiva mientras sube y negativa cuando baja.
 
@@ -123,6 +125,10 @@ $$\frac{\frac{1}{2} g t^2}{v_0\, t} = \tan\alpha \quad\Rightarrow\quad t = \frac
 > **Ejemplo:** desde lo alto de una ladera de $45^\circ$ se lanza horizontalmente una canica con $v_0 = 10\ \text{m/s}$: $t = \dfrac{2 \cdot 10 \cdot 1}{10} = 2\ \text{s}$. Avanza $x = 10 \cdot 2 = 20\ \text{m}$ y baja $y = 5 \cdot 2^2 = 20\ \text{m}$. Sobre la ladera recorre $\sqrt{20^2 + 20^2} = 20\sqrt{2}\ \text{m}$.
 
 > **Truco:** la distancia medida sobre la ladera es $d = \dfrac{x}{\cos\alpha}$. Con $37^\circ$ o $53^\circ$, los valores de $x$, $y$ y $d$ forman un triángulo 3-4-5.
+
+Si el proyectil sale **desde el pie** de la ladera con un ángulo $\theta$ mayor que el de la ladera, la condición es la misma, ahora con $y$ hacia arriba: $\dfrac{v_{0y}\,t - 5t^2}{v_x\, t} = \tan\alpha$. Si el ángulo de lanzamiento se mide desde la ladera, súmale $\alpha$ para tenerlo respecto de la horizontal.
+
+> **Ejemplo:** desde el pie de una ladera de $37^\circ$ se lanza una piedra con $20\sqrt{2}\ \text{m/s}$ a $45^\circ$, de modo que $v_x = v_{0y} = 20\ \text{m/s}$: $\dfrac{20t - 5t^2}{20t} = \dfrac{3}{4} \Rightarrow 20 - 5t = 15 \Rightarrow t = 1\ \text{s}$. Entonces $x = 20\ \text{m}$, $y = 15\ \text{m}$ y cae a $\sqrt{20^2 + 15^2} = 25\ \text{m}$ del pie, medidos sobre la ladera.
 
 @formulas
 - Horizontal (MRU): $x = v_x\, t$
