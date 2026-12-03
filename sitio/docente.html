@@ -13,6 +13,9 @@
   --azul: #7a1f3d; --azul-suave: #f8e8ed; --marca: #a02c4f; --marca-suave: #f8e8ed;
   --b-cuerpo: #86203f; --b-cuerpo-luz: #b9425f; --b-cuerpo-sombra: #571026; --b-ala: #74193a;
   --b-cara: #fff3e4; --b-panza: #f7e0c7; --b-panza-luz: #fff7ec; --b-pluma: #e0bb93; --b-parpado: #f4dcc0;
+  --b-cara-luz: #fffaf3; --b-cara-sombra: #ecd0b4; --b-iris: #de8a1a; --b-iris-luz: #ffd970; --b-pupila: #2a1219; --b-trazo: #3a1220;
+  --b-suelo: #5a1730; --b-raya: #d62839; --b-raya-2: #fff; --b-mochila: #2fb0a8; --b-mochila-sombra: #1d7c76; --b-mochila-franja: rgba(255, 255, 255, .28); --b-mochila-bolsillo: #f2b83a;
+  --b-zapa-acento: var(--b-cuerpo); --b-zapa-suela: var(--b-cuerpo); --b-tirante: #23817b;
   --rojo: #c0412b; --rojo-suave: #fcebe6;
   --resaltador: #f0dc8c; --resaltador-suave: #f9f3d9; --verde: #2e7a57; --verde-suave: #e0f0e6; --ambar: #8f6518; --ambar-suave: #f5ecd3;
   --sobre-azul: #ffffff; --sobre-resaltador: #2c2606;
@@ -34,6 +37,7 @@
     --resaltador: #e2cf7c; --resaltador-suave: #37341f; --verde: #93d3ae; --verde-suave: #213a2c; --ambar: #dfc07e; --ambar-suave: #3a321d;
     --sobre-azul: #2a0b16; --sobre-resaltador: #2c2606;
     --b-cuerpo: #a52f50; --b-cuerpo-luz: #d4587a; --b-cuerpo-sombra: #6a1530; --b-ala: #8c2444;
+    --b-suelo: #000;
     --fig-relleno: #3e2b32; --fig-sombra: #7d7333;
     --c1: #ea8ca5; --c2: #8cc4d4; --c3: #93d3ae; --c4: #e2cf7c; --c5: #c1b4e6; --c6: #86d2d9; --sobre-c: #1a1517;
     --velo: rgba(0, 0, 0, .55);
@@ -49,6 +53,7 @@
     --resaltador: #e2cf7c; --resaltador-suave: #37341f; --verde: #93d3ae; --verde-suave: #213a2c; --ambar: #dfc07e; --ambar-suave: #3a321d;
     --sobre-azul: #2a0b16; --sobre-resaltador: #2c2606;
     --b-cuerpo: #a52f50; --b-cuerpo-luz: #d4587a; --b-cuerpo-sombra: #6a1530; --b-ala: #8c2444;
+    --b-suelo: #000;
     --fig-relleno: #3e2b32; --fig-sombra: #7d7333;
     --c1: #ea8ca5; --c2: #8cc4d4; --c3: #93d3ae; --c4: #e2cf7c; --c5: #c1b4e6; --c6: #86d2d9; --sobre-c: #1a1517;
     --velo: rgba(0, 0, 0, .55);
@@ -614,24 +619,28 @@ body.con-cajon { overflow: hidden; }
 .buho { display: inline-block; position: relative; width: var(--buho); height: calc(var(--buho) * 1.1); flex: none; line-height: 0; }
 .buho-svg { width: 100%; height: 100%; overflow: visible; }
 
-/* colores */
-.b-sombra { fill: rgba(70, 20, 38, .14); }
-:root[data-theme="dark"] .b-sombra { fill: rgba(0, 0, 0, .4); }
-.b-patas circle { fill: #f2a33a; }
+/* colores (los degradados de volumen van dentro del SVG y leen estas variables) */
+.b-patas circle { fill: #f2a33a; stroke: #d9861f; stroke-width: .8; }
 .b-pluma { fill: none; stroke: var(--b-pluma); stroke-width: 1.8; stroke-linecap: round; }
-.b-cara { fill: var(--b-cara); }
-.b-blanco { fill: #fff; stroke: rgba(90, 30, 50, .14); stroke-width: 1.2; }
-.b-pupila { fill: #2a1219; }
+.b-oreja-dentro { fill: var(--b-cuerpo-sombra); opacity: .42; }
+.b-frente { fill: none; stroke: var(--b-cuerpo-sombra); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: .45; }
+.b-blanco { stroke: rgba(90, 20, 45, .16); stroke-width: 1; }
+.b-pupila { fill: var(--b-pupila); }
 .b-brillo { fill: #fff; }
+.b-ojo-sombra { fill: rgba(70, 0, 25, .1); }
+.b-mascara-sombra { fill: rgba(50, 0, 18, .16); }
+.b-pico-sombra { fill: rgba(50, 0, 18, .16); }
 .b-parpado { fill: var(--b-parpado); }
-.b-feliz { fill: none; stroke: #2a1219; stroke-width: 4.4; stroke-linecap: round; opacity: 0; }
-.b-ceja { fill: none; stroke: #4a1624; stroke-width: 3.4; stroke-linecap: round; opacity: 0; transition: opacity .3s, transform .3s; }
-.b-mejilla { fill: #ff8fa3; opacity: .45; transition: opacity .3s; }
-.b-pico-arriba { fill: #f2a33a; } .b-pico-abajo { fill: #d9861f; }
-.b-pico-luz { fill: none; stroke: rgba(255, 255, 255, .65); stroke-width: 1.4; stroke-linecap: round; }
+.b-feliz { fill: none; stroke: var(--b-trazo); stroke-width: 4.6; stroke-linecap: round; opacity: 0; }
+.b-guino path { fill: none; stroke: var(--b-trazo); stroke-width: 4.6; stroke-linecap: round; }
+.b-ceja { fill: none; stroke: var(--b-trazo); stroke-width: 3.6; stroke-linecap: round; opacity: 0; transition: opacity .3s, transform .3s; }
+.b-mejilla { fill: #ff7f9c; opacity: .4; transition: opacity .3s; }
+.b-pico-abajo { fill: #d97c14; }
+.b-pico-luz { fill: none; stroke: rgba(255, 255, 255, .7); stroke-width: 1.4; stroke-linecap: round; }
 .b-boca { fill: #5c1424; opacity: 0; }
 .b-mono path { fill: #eeb23b; stroke: #b97b14; stroke-width: 1.2; stroke-linejoin: round; } .b-mono circle { fill: #c98a1d; }
-.b-ala-linea { fill: none; stroke: rgba(255, 255, 255, .13); stroke-width: 1.6; stroke-linecap: round; }
+.b-ala-sombra { fill: rgba(40, 0, 15, .2); }
+.b-ala-linea { fill: none; stroke: rgba(255, 255, 255, .16); stroke-width: 1.6; stroke-linecap: round; }
 .b-birrete-base { fill: #2b2130; } .b-birrete-top { fill: #3b2d42; }
 .b-birrete-luz { fill: none; stroke: rgba(255, 255, 255, .22); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 :root[data-theme="dark"] .b-birrete-base { fill: #47374e; } :root[data-theme="dark"] .b-birrete-top { fill: #5a4762; }
@@ -648,14 +657,40 @@ body.con-cajon { overflow: hidden; }
 .b-libro-hoja { fill: #fffdf8; stroke: #e5d6c5; stroke-width: 1; }
 .b-libro-linea { fill: none; stroke: #cdb9a6; stroke-width: 1.4; stroke-linecap: round; }
 
+/* piezas de vestuario y de las poses (ocultas hasta que un estado o la marca las usa) */
+.b-aura, .b-zapatillas, .b-capa, .b-mochila, .b-emblema, .b-tirantes, .b-brazo, .b-guino, .b-chispa, .b-polera, .b-manga, .b-traje { display: none; }
+.b-rayo { opacity: 0; }
+.b-rayo path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.b-rayo path:first-child { stroke: #ff2a3d; stroke-width: 3.6; }
+.b-rayo path:last-child { stroke: #fff4f0; stroke-width: 1.1; }
+.b-rayo:nth-of-type(3n) path:first-child { stroke: #ff7a1a; }
+.b-zapa-cuerpo { stroke: #cfc6cf; stroke-width: 1; }
+.b-zapa-punta { fill: #fff; stroke: #ddd4dd; stroke-width: 1; }
+.b-zapa-acento { fill: none; stroke: var(--b-zapa-acento); stroke-width: 3; stroke-linecap: round; }
+.b-zapa-suela { fill: var(--b-zapa-suela); }
+.b-zapa-cordon { fill: none; stroke: #b9aeb9; stroke-width: 1.5; stroke-linecap: round; }
+.b-capa-pliegue { fill: none; stroke: rgba(80, 0, 15, .28); stroke-width: 2; stroke-linecap: round; }
+.b-mochila-franja { fill: none; stroke: var(--b-mochila-franja); stroke-width: 4; }
+.b-mochila-bolsillo { fill: var(--b-mochila-bolsillo); }
+.b-polera-cuello { fill: none; stroke: var(--b-raya); stroke-width: 3.4; stroke-linecap: round; }
+.b-traje-placa { fill: none; stroke: rgba(255, 255, 255, .3); stroke-width: 1.6; stroke-linecap: round; }
+.b-cinto, .b-hebilla { stroke: #a86f0c; stroke-width: .8; }
+.b-emblema circle { stroke: #a86f0c; stroke-width: 1.4; } .b-emblema path { fill: #d7263b; }
+.b-tirantes path { fill: none; stroke: var(--b-tirante); stroke-width: 6.5; stroke-linecap: round; } .b-tirantes rect { fill: #f2b83a; }
+.b-puno ellipse, .b-pulgar { stroke: var(--b-cuerpo-sombra); stroke-width: .9; }
+.b-puno-linea { fill: none; stroke: var(--b-cuerpo-sombra); stroke-width: 1.4; stroke-linecap: round; opacity: .8; }
+.b-chispa { fill: #f5c542; }
+
 /* piezas que se mueven: cada una gira desde su propia base */
-.b-todo, .b-giro, .b-oreja, .b-ala, .b-parpado, .b-borla, .b-sombra, .b-birrete, .b-foco, .b-destellos path, .b-corazon, .b-ceja, .b-boca, .b-libro-pasa { transform-box: fill-box; }
+.b-todo, .b-giro, .b-cabeza, .b-oreja, .b-ala, .b-parpado, .b-borla, .b-sombra, .b-birrete, .b-foco, .b-destellos path, .b-corazon, .b-ceja, .b-boca, .b-libro-pasa,
+.b-brazo, .b-capa, .b-zapa, .b-rayo, .b-aura-luz, .b-chispa, .b-pulgar, .b-mochila, .b-mejilla { transform-box: fill-box; }
 .b-todo { transform-origin: 50% 100%; animation: b-flotar 3.6s ease-in-out infinite; }
 .b-giro { transform-origin: 50% 90%; animation: b-curioso 13s ease-in-out infinite; }
-.b-oreja-izq { transform-origin: 85% 95%; animation: b-oreja-i 7s ease-in-out infinite; }
-.b-oreja-der { transform-origin: 15% 95%; animation: b-oreja-d 7s ease-in-out .1s infinite; }
-.b-ala-izq { transform-origin: 75% 4%; animation: b-ala-i 3.6s ease-in-out infinite; }
-.b-ala-der { transform-origin: 25% 4%; animation: b-ala-d 3.6s ease-in-out infinite; }
+.b-cabeza { transform-origin: 50% 96%; animation: b-cabecea 5.2s ease-in-out infinite; }
+.b-oreja-izq { transform-origin: 80% 100%; animation: b-oreja-i 7s ease-in-out infinite; }
+.b-oreja-der { transform-origin: 20% 100%; animation: b-oreja-d 7s ease-in-out .1s infinite; }
+.b-ala-izq { transform-origin: 78% 4%; animation: b-ala-i 3.6s ease-in-out infinite; }
+.b-ala-der { transform-origin: 22% 4%; animation: b-ala-d 3.6s ease-in-out infinite; }
 .b-parpado { transform-origin: 50% 0; transform: scaleY(0); animation: b-parpadeo 6s infinite; }
 .b-mira { transform: translate(var(--mx, 0px), var(--my, 0px)); transition: transform .25s ease-out; }
 .b-ojeada { animation: b-ojeada 11s ease-in-out infinite; }
@@ -665,34 +700,39 @@ body.con-cajon { overflow: hidden; }
 .b-ceja-izq { transform-origin: 0 50%; } .b-ceja-der { transform-origin: 100% 50%; }
 .b-boca { transform-origin: 50% 0; }
 .b-foco { transform-origin: 50% 100%; }
-.b-destellos path { transform-origin: 50% 50%; }
-.b-corazon { transform-origin: 50% 50%; }
+.b-destellos path, .b-corazon, .b-mejilla { transform-origin: 50% 50%; }
 .b-libro-pasa { transform-origin: 0 50%; }
+.b-brazo-izq { transform-origin: 100% 78%; } .b-brazo-der { transform-origin: 2% 84%; }
+.b-capa { transform-origin: 50% 0; }
+.b-zapa { transform-origin: 50% 100%; }
+.b-rayo, .b-aura-luz, .b-chispa { transform-origin: 50% 50%; }
+.b-pulgar { transform-origin: 50% 100%; }
 
-@keyframes b-flotar { 50% { transform: translateY(-3px) scale(1.012, .99); } }
-@keyframes b-sombra { 50% { transform: scale(.92); opacity: .8; } }
+@keyframes b-flotar { 50% { transform: translateY(-3px) scale(1.015, .985); } }
+@keyframes b-cabecea { 0%, 100% { transform: rotate(0) translateY(0); } 30% { transform: rotate(-2deg) translateY(-.6px); } 62% { transform: rotate(1.6deg) translateY(.4px); } }
+@keyframes b-sombra { 50% { transform: scale(.9); opacity: .75; } }
 @keyframes b-curioso { 0%, 70%, 100% { transform: rotate(0); } 75%, 84% { transform: rotate(7deg); } 89% { transform: rotate(-2deg); } 93% { transform: rotate(0); } }
 @keyframes b-oreja-i { 0%, 86%, 100% { transform: rotate(0); } 89% { transform: rotate(-13deg); } 92% { transform: rotate(7deg); } 95% { transform: rotate(-3deg); } }
 @keyframes b-oreja-d { 0%, 86%, 100% { transform: rotate(0); } 89% { transform: rotate(13deg); } 92% { transform: rotate(-7deg); } 95% { transform: rotate(3deg); } }
-@keyframes b-ala-i { 50% { transform: rotate(3deg); } }
-@keyframes b-ala-d { 50% { transform: rotate(-3deg); } }
+@keyframes b-ala-i { 50% { transform: rotate(4deg); } }
+@keyframes b-ala-d { 50% { transform: rotate(-4deg); } }
 @keyframes b-parpadeo { 0%, 44%, 49%, 89%, 93%, 96%, 100% { transform: scaleY(0); } 46.5%, 91%, 94.5% { transform: scaleY(1); } }
 @keyframes b-ojeada { 0%, 55%, 84%, 100% { transform: translate(0, 0); } 60%, 67% { transform: translate(-3px, .5px); } 72%, 79% { transform: translate(3px, -.5px); } }
 @keyframes b-borla { 50% { transform: rotate(5deg); } }
-@keyframes b-salto { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(0) scale(1.08, .9); } 50% { transform: translateY(-18px) scale(.95, 1.06); } 85% { transform: translateY(0) scale(1.05, .95); } }
+@keyframes b-salto { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(0) scale(1.1, .88); } 50% { transform: translateY(-20px) scale(.94, 1.07); } 85% { transform: translateY(0) scale(1.06, .94); } }
 @keyframes b-sombra-salto { 50% { transform: scale(.55); opacity: .45; } }
-@keyframes b-saludo { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-72deg); } }
+@keyframes b-saludo { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-78deg); } }
 @keyframes b-ladea { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(-3deg) translateY(-2px); } }
 @keyframes b-asiente { 50% { transform: rotate(-6deg) translateY(4px); } }
-@keyframes b-animo { 0%, 45%, 100% { transform: rotate(0); } 12% { transform: rotate(-62deg); } 20% { transform: rotate(-44deg); } 28% { transform: rotate(-62deg); } 36% { transform: rotate(-44deg); } }
+@keyframes b-animo { 0%, 45%, 100% { transform: rotate(0); } 12% { transform: rotate(-70deg); } 20% { transform: rotate(-50deg); } 28% { transform: rotate(-70deg); } 36% { transform: rotate(-50deg); } }
 @keyframes b-corazon { 0% { opacity: 0; transform: translateY(8px) scale(.4); } 20% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-30px) scale(1.15); } }
 @keyframes b-brillo { 50% { transform: scale(1.35); opacity: .6; } }
 @keyframes b-rayos { 50% { opacity: .25; } }
 @keyframes b-foco-on { 0% { opacity: 0; transform: scale(.2) translateY(14px); } 60% { opacity: 1; transform: scale(1.15); } 100% { opacity: 1; transform: scale(1); } }
 @keyframes b-piensa { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(7deg) translateY(-1px); } }
 @keyframes b-destello { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
-@keyframes b-aletea-i { to { transform: rotate(72deg); } }
-@keyframes b-aletea-d { to { transform: rotate(-72deg); } }
+@keyframes b-aletea-i { to { transform: rotate(80deg); } }
+@keyframes b-aletea-d { to { transform: rotate(-80deg); } }
 @keyframes b-birrete { 50% { transform: translateY(-12px) rotate(-8deg); } }
 @keyframes b-lanza { 45% { transform: translateY(-52px) rotate(200deg); } 100% { transform: translateY(0) rotate(360deg); } }
 @keyframes b-vuelta { to { transform: rotate(360deg); } }
@@ -700,6 +740,7 @@ body.con-cajon { overflow: hidden; }
 @keyframes b-boca { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
 @keyframes b-lee { 0% { transform: translateX(-3px); } 78% { transform: translateX(3px); } 90%, 100% { transform: translateX(-3px); } }
 @keyframes b-pagina { 0%, 72% { transform: scaleX(1); } 86% { transform: scaleX(0); } 100% { transform: scaleX(-1); } }
+@keyframes b-mejillas { 50% { transform: scale(1.25); } }
 
 /* habla mientras se escribe su globo */
 .buho.habla .b-pico-abajo { animation: b-habla .22s ease-in-out infinite alternate; }
@@ -708,9 +749,11 @@ body.con-cajon { overflow: hidden; }
 /* feliz y fiesta: ojos felices, cachetes y destellos */
 .buho-feliz .b-ojo, .buho-fiesta .b-ojo { opacity: 0; }
 .buho-feliz .b-feliz, .buho-fiesta .b-feliz { opacity: 1; }
-.buho-feliz .b-mejilla, .buho-fiesta .b-mejilla { opacity: .85; }
+.buho-feliz .b-mejilla, .buho-fiesta .b-mejilla { opacity: .85; animation: b-mejillas 1.8s ease-in-out infinite; }
 .buho-feliz .b-destellos path, .buho-fiesta .b-destellos path { animation: b-destello 1.7s ease-in-out infinite; }
-.b-destellos path:nth-child(2) { animation-delay: .45s !important; } .b-destellos path:nth-child(3) { animation-delay: .9s !important; } .b-destellos path:nth-child(4) { animation-delay: 1.3s !important; }
+.buho-feliz .b-destellos path:nth-child(2), .buho-fiesta .b-destellos path:nth-child(2) { animation-delay: .5s; }
+.buho-feliz .b-destellos path:nth-child(3), .buho-fiesta .b-destellos path:nth-child(3) { animation-delay: .9s; }
+.buho-feliz .b-destellos path:nth-child(4), .buho-fiesta .b-destellos path:nth-child(4) { animation-delay: 1.3s; }
 .buho-fiesta .b-ceja { opacity: 1; transform: translateY(-4px); }
 .buho-fiesta .b-ala-izq { animation: b-aletea-i .4s ease-in-out 8 alternate; }
 .buho-fiesta .b-ala-der { animation: b-aletea-d .4s ease-in-out 8 alternate; }
@@ -718,7 +761,7 @@ body.con-cajon { overflow: hidden; }
 .buho-fiesta .b-sombra { animation: b-sombra-salto .7s cubic-bezier(.3, .7, .4, 1) 3; }
 .buho-fiesta .b-birrete { animation: b-birrete .7s cubic-bezier(.3, .7, .4, 1) .08s 3; }
 
-/* ánimo: cejas comprensivas, cabeza ladeada, ala arriba («¡tú puedes!») y un corazón */
+/* ánimo: cejas comprensivas, cabeza ladeada, brazo arriba («¡tú puedes!») y un corazón */
 .buho-animo .b-ceja { opacity: 1; }
 .buho-animo .b-ceja-izq { transform: rotate(-12deg); } .buho-animo .b-ceja-der { transform: rotate(12deg); }
 .buho-animo .b-giro { animation: b-ladea 3.2s ease-in-out infinite; }
@@ -737,48 +780,26 @@ body.con-cajon { overflow: hidden; }
 
 /* lee: sostiene un libro, los ojos recorren las líneas y pasa la página */
 .buho-lee .b-libro { display: inline; }
-.buho-lee .b-ala-izq { transform: rotate(-24deg); animation: none; }
-.buho-lee .b-ala-der { transform: rotate(24deg); animation: none; }
-.buho-lee .b-mira { transform: translate(0, 3.5px); }
+.buho-lee .b-ala-izq { transform: rotate(-30deg); animation: none; }
+.buho-lee .b-ala-der { transform: rotate(30deg); animation: none; }
+.buho-lee .b-mira { transform: translate(0, 4px); }
 .buho-lee .b-ojeada { animation: b-lee 2.4s ease-in-out infinite; }
 .buho-lee .b-libro-pasa { animation: b-pagina 2.4s ease-in-out infinite; }
 .buho-lee .b-giro { animation: none; }
+.buho-lee .b-cabeza { animation: b-cabecea 2.4s ease-in-out infinite; }
 
-/* piezas de las poses (ocultas hasta que un estado las usa) */
-.b-aura, .b-zapatillas, .b-capa, .b-mochila, .b-emblema, .b-tirantes, .b-brazo, .b-guino, .b-chispa { display: none; }
-.b-rayo { fill: none; stroke: #ff3b4e; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
-.b-rayo:nth-child(odd) { stroke: #f5c542; }
-.b-zapa-cuerpo { fill: #fff; stroke: #d9cdd2; stroke-width: 1.3; }
-.b-zapa-suela { fill: var(--b-cuerpo); }
-.b-zapa-cordon { fill: none; stroke: var(--b-cuerpo); stroke-width: 1.5; stroke-linecap: round; }
-.b-capa-pliegue { fill: none; stroke: rgba(80, 0, 15, .28); stroke-width: 2; stroke-linecap: round; }
-.b-mochila-cuerpo { fill: #2a9d96; } .b-mochila-bolsillo { fill: #f2b83a; }
-.b-emblema circle { fill: #f5c542; stroke: #b97b14; stroke-width: 1.6; } .b-emblema path { fill: #d7263b; }
-.b-tirantes path { fill: none; stroke: #23817b; stroke-width: 7; stroke-linecap: round; } .b-tirantes rect { fill: #f2b83a; }
-.b-puno ellipse, .b-pulgar { fill: var(--b-ala); stroke: var(--b-cuerpo-sombra); stroke-width: 1.4; }
-.b-puno-linea { fill: none; stroke: var(--b-cuerpo-sombra); stroke-width: 1.4; stroke-linecap: round; }
-.b-guino { fill: none; stroke: #2a1219; stroke-width: 4.4; stroke-linecap: round; }
-.b-chispa { fill: #f5c542; }
-
-.b-brazo, .b-capa, .b-zapa, .b-rayo, .b-aura-luz, .b-chispa, .b-pulgar, .b-mochila { transform-box: fill-box; }
-.b-brazo-izq { transform-origin: 88% 92%; } .b-brazo-der { transform-origin: 12% 92%; }
-.b-capa { transform-origin: 50% 0; }
-.b-zapa { transform-origin: 50% 100%; }
-.b-rayo, .b-aura-luz, .b-chispa { transform-origin: 50% 50%; }
-.b-pulgar { transform-origin: 50% 100%; }
-
-@keyframes b-brazo-sube-i { from { transform: rotate(-110deg) scale(.7); opacity: 0; } }
-@keyframes b-brazo-sube-d { from { transform: rotate(110deg) scale(.7); opacity: 0; } }
-@keyframes b-puno { 0%, 40%, 100% { transform: rotate(0); } 8%, 24% { transform: rotate(16deg) translateY(4px); } 16%, 32% { transform: rotate(-4deg); } }
-@keyframes b-pulgar-mueve { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-10deg) translateY(-2px); } 80% { transform: rotate(8deg); } 90% { transform: rotate(-3deg); } }
-@keyframes b-pulgar-bob { 50% { transform: rotate(-6deg) translateY(-2px); } }
-@keyframes b-ladea-der { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(6deg) translateY(-1px); } }
+@keyframes b-brazo-sube-i { from { transform: rotate(-80deg) scale(.75); opacity: 0; } }
+@keyframes b-brazo-sube-d { from { transform: rotate(80deg) scale(.75); opacity: 0; } }
+@keyframes b-puno { 0%, 40%, 100% { transform: rotate(0); } 8%, 24% { transform: rotate(18deg) translateY(3px); } 16%, 32% { transform: rotate(-5deg); } }
+@keyframes b-pulgar-mueve { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-12deg) translateY(-2px); } 80% { transform: rotate(9deg); } 90% { transform: rotate(-3deg); } }
+@keyframes b-pulgar-bob { 50% { transform: rotate(7deg) translateY(-2px); } }
+@keyframes b-ladea-der { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(-5deg) translateY(-1px); } }
 @keyframes b-chispa { 0%, 100% { opacity: 0; transform: scale(.2) rotate(0); } 40%, 60% { opacity: 1; transform: scale(1) rotate(45deg); } }
-@keyframes b-paso { 0%, 50%, 100% { transform: translateY(0) rotate(0); } 22% { transform: translateY(-7px) rotate(-7deg); } }
+@keyframes b-paso { 0%, 50%, 100% { transform: translateY(0) rotate(0); } 22% { transform: translateY(-7px) rotate(-8deg); } }
 @keyframes b-bambolea { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 @keyframes b-rebota { to { transform: translateY(-3px); } }
-@keyframes b-braceo-i { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
-@keyframes b-braceo-d { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@keyframes b-braceo-i { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
+@keyframes b-braceo-d { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
 @keyframes b-capa { 0%, 100% { transform: skewX(0) scaleY(1); } 50% { transform: skewX(-5deg) scaleY(1.04); } }
 @keyframes b-rayo { 0%, 100% { opacity: 0; transform: scale(.7); } 8% { opacity: 1; transform: scale(1.05); } 14% { opacity: .2; } 20% { opacity: 1; } 30% { opacity: 0; transform: scale(1); } }
 @keyframes b-aura { 50% { transform: scale(1.08); opacity: .7; } }
@@ -791,14 +812,14 @@ body.con-cajon { overflow: hidden; }
 .buho-guino .b-chispa, .buho-heroe .b-chispa { display: inline; animation: b-chispa 1.8s ease-in-out .3s infinite; }
 .buho-guino .b-ceja-izq { opacity: 1; transform: translateY(-4px) rotate(-4deg); }
 .buho-guino .b-mejilla, .buho-heroe .b-mejilla, .buho-vamos .b-mejilla { opacity: .8; }
-.buho-guino .b-ala-der, .buho-heroe .b-ala-der { display: none; }
-.buho-guino .b-brazo-der, .buho-heroe .b-brazo-der { display: inline; animation: b-brazo-sube-d .55s cubic-bezier(.3, .7, .4, 1.5) both, b-pulgar-bob 2.2s ease-in-out .6s infinite; }
+.buho-guino .b-ala-izq, .buho-heroe .b-ala-izq { display: none; }
+.buho-guino .b-brazo-izq, .buho-heroe .b-brazo-izq { display: inline; animation: b-brazo-sube-i .55s cubic-bezier(.3, .7, .4, 1.5) both, b-pulgar-bob 2.2s ease-in-out .6s infinite; }
 .buho-guino .b-pulgar, .buho-heroe .b-pulgar { animation: b-pulgar-mueve 2.6s ease-in-out .8s infinite; }
 .buho-guino .b-giro { animation: b-ladea-der 3s ease-in-out infinite; }
 
 /* ¡vamos!: puño arriba, cejas decididas y el pico abierto */
-.buho-vamos .b-ala-izq, .buho-heroe .b-ala-izq { display: none; }
-.buho-vamos .b-brazo-izq, .buho-heroe .b-brazo-izq { display: inline; animation: b-brazo-sube-i .5s cubic-bezier(.3, .7, .4, 1.5) both, b-puno 2.4s ease-in-out .55s infinite; }
+.buho-vamos .b-ala-der, .buho-heroe .b-ala-der { display: none; }
+.buho-vamos .b-brazo-der, .buho-heroe .b-brazo-der { display: inline; animation: b-brazo-sube-d .5s cubic-bezier(.3, .7, .4, 1.5) both, b-puno 2.4s ease-in-out .55s infinite; }
 .buho-vamos .b-ceja, .buho-heroe .b-ceja-izq { opacity: 1; }
 .buho-vamos .b-ceja-izq, .buho-heroe .b-ceja-izq { transform: rotate(12deg); } .buho-vamos .b-ceja-der { transform: rotate(-12deg); }
 .buho-vamos .b-pico-abajo { transform: translateY(3.5px); } .buho-vamos .b-boca { opacity: 1; }
@@ -817,8 +838,9 @@ body.con-cajon { overflow: hidden; }
 .buho-camina .b-sombra { animation: b-sombra .4s ease-in-out infinite alternate; }
 .buho-camina .b-ojeada { animation: none; }
 
-/* héroe: capa al viento, emblema del rayo, guiño, puño y pulgar, y un aura de rayos */
-.buho-heroe .b-capa, .buho-heroe .b-emblema, .buho-heroe .b-aura { display: inline; }
+/* héroe: traje rojo con cinturón dorado, emblema del rayo, capa, guiño, puño y pulgar, y un aura de rayos */
+.buho-heroe .b-capa, .buho-heroe .b-emblema, .buho-heroe .b-aura, .buho-heroe .b-traje { display: inline; }
+.buho-heroe .b-panza, .buho-heroe .b-mono { display: none; }
 .buho-heroe .b-capa { animation: b-capa 1.1s ease-in-out infinite; }
 .buho-heroe .b-todo { animation: b-heroe 2.4s ease-in-out infinite; }
 .buho-heroe .b-sombra { animation: b-sombra-salto 2.4s ease-in-out infinite; }
@@ -827,7 +849,7 @@ body.con-cajon { overflow: hidden; }
 .buho-heroe .b-rayo:nth-of-type(2) { animation-delay: .2s; } .buho-heroe .b-rayo:nth-of-type(3) { animation-delay: .75s; } .buho-heroe .b-rayo:nth-of-type(4) { animation-delay: .4s; }
 .buho-heroe .b-rayo:nth-of-type(5) { animation-delay: 1s; } .buho-heroe .b-rayo:nth-of-type(6) { animation-delay: .55s; } .buho-heroe .b-rayo:nth-of-type(7) { animation-delay: 1.2s; } .buho-heroe .b-rayo:nth-of-type(8) { animation-delay: .9s; }
 .buho-heroe .b-giro { animation: none; }
-:root[data-theme="dark"] .b-aura-luz { opacity: .8; }
+
 
 /* animaciones de una sola vez, según lo que acaba de pasar */
 .anim-pagina .buho-hola .b-ala-der, .anim-buho .buho-hola .b-ala-der { animation: b-saludo .5s ease-in-out 5; }
@@ -1019,10 +1041,58 @@ body.con-cajon { overflow: hidden; }
 .cab-buho { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
 .cab-buho > div { min-width: 0; }
 .cab-buho .buho { margin: 0 4px -2px 0; }
-.anim-pagina .cab-buho .buho { animation: aparecer .5s cubic-bezier(.3, .7, .4, 1.4) .2s both; }
+.anim-pagina .cab-buho .buho { animation: b-entra .7s cubic-bezier(.3, .7, .4, 1.3) .15s both; }
+@keyframes b-entra { 0% { opacity: 0; transform: translateY(26px) scale(.5) rotate(-12deg); } 55% { opacity: 1; transform: translateY(-6px) scale(1.06, .95) rotate(4deg); } 80% { transform: translateY(1px) scale(.98, 1.02) rotate(-1deg); } }
+
+/* la escena de la cabecera: símbolos de Matemática y Comunicación que suben alrededor del búho */
+.escena { position: relative; flex: none; line-height: 0; }
+.escena i { position: absolute; left: 50%; bottom: 46%; font: 700 1rem/1 var(--f-mano); font-style: normal; color: var(--c1); opacity: 0; pointer-events: none; white-space: nowrap;
+  animation: simbolo 5.4s ease-in-out calc(var(--i) * .9s + .6s) infinite; }
+.escena i:nth-child(1) { --x0: -26px; --x1: -50px; --r: -24deg; color: var(--azul); }
+.escena i:nth-child(2) { --x0: 18px; --x1: 40px; --r: 18deg; color: var(--c2); }
+.escena i:nth-child(3) { --x0: -34px; --x1: -30px; --r: 12deg; color: var(--c4); }
+.escena i:nth-child(4) { --x0: 26px; --x1: 52px; --r: -16deg; color: var(--c3); }
+.escena i:nth-child(5) { --x0: -14px; --x1: -42px; --r: 20deg; color: var(--c5); }
+.escena i:nth-child(6) { --x0: 30px; --x1: 24px; --r: -10deg; color: var(--azul); }
+@keyframes simbolo { 0% { opacity: 0; transform: translate(var(--x0), 6px) scale(.5); } 18% { opacity: .9; } 70% { opacity: .55; } 100% { opacity: 0; transform: translate(var(--x1), -58px) scale(1.15) rotate(var(--r)); } }
+
+/* un búho chiquito acompaña cada tarjeta de la clase */
+.buho-esquina { float: right; margin: -.2rem 0 .3rem .7rem; line-height: 0; }
+.anim-pagina .buho-esquina .buho, .anim-paso .buho-esquina .buho { animation: b-entra .6s cubic-bezier(.3, .7, .4, 1.3) .2s both; }
+
+/* tocar al búho: salta, da una vuelta y suelta estrellitas */
+.buho { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.buho.b-toque .b-todo { animation: b-salto .55s cubic-bezier(.3, .7, .4, 1) 2; }
+.buho.b-toque .b-giro { transform-origin: 50% 55%; animation: b-vuelta .7s cubic-bezier(.45, 0, .2, 1) .1s; }
+.buho.b-toque .b-sombra { animation: b-sombra-salto .55s cubic-bezier(.3, .7, .4, 1) 2; }
+.buho.b-toque .b-mejilla { opacity: .9; }
+
+/* sorpresas: de rato en rato un búho a la vista hace algo solo */
+@keyframes b-mira-lados { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-9deg); } 60% { transform: rotate(8deg); } }
+@keyframes b-estira { 0%, 100% { transform: scale(1, 1); } 35% { transform: scale(.94, 1.1) translateY(-4px); } 60% { transform: scale(1.06, .94); } }
+.buho[data-s="salta"] .b-todo { animation: b-salto .6s cubic-bezier(.3, .7, .4, 1) 2; }
+.buho[data-s="salta"] .b-sombra { animation: b-sombra-salto .6s cubic-bezier(.3, .7, .4, 1) 2; }
+.buho[data-s="saluda"] .b-ala-der { animation: b-saludo .45s ease-in-out 4; }
+.buho[data-s="gira"] .b-giro { transform-origin: 50% 55%; animation: b-vuelta .8s cubic-bezier(.45, 0, .2, 1); }
+.buho[data-s="mira"] .b-cabeza { animation: b-mira-lados 1.6s ease-in-out; }
+.buho[data-s="mira"] .b-oreja-izq { animation: b-oreja-i 1.6s ease-in-out; } .buho[data-s="mira"] .b-oreja-der { animation: b-oreja-d 1.6s ease-in-out; }
+.buho[data-s="estira"] .b-todo { animation: b-estira 1s ease-in-out; }
+.buho[data-s="estira"] .b-ala-izq { animation: b-aletea-i .5s ease-in-out 2 alternate; } .buho[data-s="estira"] .b-ala-der { animation: b-aletea-d .5s ease-in-out 2 alternate; }
+
+/* respuesta al tocar botones y tarjetas */
+:is(.btn, .atajo, .recurso, .tema-fila, .ex-real, .opt, .eleccion):active { transform: scale(.97); }
+:is(.btn, .atajo, .recurso, .tema-fila, .ex-real, .opt, .eleccion) { transition: transform .15s ease, box-shadow .2s ease, background-color .2s ease, border-color .2s ease; }
+@media (hover: hover) { :is(.atajo, .recurso, .tema-fila, .ex-real):hover { transform: translateY(-2px); box-shadow: var(--sombra); } }
 
 /* trucos 3 a 5 en Hoy (guiño, ¡vamos!, héroe): un saltito al cambiar de pose */
 .anim-buho .buho-btn:is([data-t="3"], [data-t="4"], [data-t="5"]) .b-todo { animation: b-salto .7s cubic-bezier(.3, .7, .4, 1); }
+
+/* en tablet y escritorio el búho de las cabeceras y el de las tarjetas se ven más grandes */
+@media (min-width: 700px) {
+  .escena .buho { --buho: 88px !important; }
+  .escena i { font-size: 1.15rem; }
+  .buho-esquina .buho { --buho: 62px !important; }
+}
 
 </style>
 <div id="app">

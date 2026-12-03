@@ -24,8 +24,10 @@ const cursos = fs.readdirSync(path.join(SITIO, 'datos')).filter((f) => f.endsWit
 
 let pag = leer('docente.html');
 pag = pag.replace(/<title>[^<]*<\/title>/, () => `<title>${M.titulo}</title><link rel="icon" href="${marca.engranaje}">`);
+const buhoCss = fs.existsSync(path.join(DIR, 'buho.css')) ? fs.readFileSync(path.join(DIR, 'buho.css'), 'utf8') : '';
+// la marca va al final de los estilos de la app (antes de incrustar KaTeX, que trae su propio <style>)
+pag = pag.replace('</style>', () => `:root:not([data-theme="dark"]){--azul:${M.color}}\n${buhoCss}\n</style>`);
 pag = pag.replace('<link rel="stylesheet" href="katex.css">', () => `<style>${leer('katex.css')}</style>`);
-pag = pag.replace('</style>', () => `:root:not([data-theme="dark"]){--azul:${M.color}}\n</style>`);
 pag = pag.replace(/<script src="([^"]+)"><\/script>/g, (_, f) => {
   if (f === 'app.js') return enLinea(`window.DOCENTE_MARCA = ${JSON.stringify(marca)};`) + cursos.map((c) => enLinea(leer('datos/' + c))).join('\n') + '\n' + enLinea(leer(f));
   return enLinea(leer(f));

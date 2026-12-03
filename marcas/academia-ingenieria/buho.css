@@ -1,0 +1,14 @@
+/* Búho con el look de la mascota de la academia: fucsia, antifaz rosado, ojos negros grandes,
+   polera a rayas, piernas y zapatillas blancas. Solo entra en la versión con la marca. */
+:root:not(.sin-marca) {
+  --b-cuerpo: #e8104c; --b-cuerpo-luz: #ff6b95; --b-cuerpo-sombra: #9c0631; --b-ala: #dc0e48;
+  --b-cara: #ffc0cd; --b-cara-luz: #ffe6ec; --b-cara-sombra: #f28ea8; --b-parpado: #ffb0c1;
+  --b-iris: #0c0809; --b-iris-luz: #4b3a41; --b-pupila: #000; --b-trazo: #3a0716;
+  --b-raya: #e3192d; --b-raya-2: #fffafa;
+  --b-mochila: #f5b623; --b-mochila-sombra: #c47f0c; --b-mochila-franja: #2a8fe0; --b-mochila-bolsillo: #3dbb6c; --b-tirante: #2a8fe0;
+  --b-zapa-acento: #9a919a; --b-zapa-suela: #e6e1e8;
+}
+.b-birrete, .b-mono, .b-panza, .b-frente, .b-patas, .b-ala-linea { display: none; }
+.b-polera, .b-manga, .b-zapatillas { display: inline; }
+.buho-heroe .b-polera, .buho-heroe .b-manga, .buho-heroe .b-capa { display: none; }
+.b-mejilla { opacity: .25; }

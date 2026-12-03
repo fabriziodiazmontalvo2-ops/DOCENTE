@@ -10,6 +10,10 @@
   const DATOS = (window.DOCENTE_DATOS = window.DOCENTE_DATOS || {});
   const TX = window.DocenteTexto, E = window.DocenteEstado, HJ = window.DocenteHoja, BH = window.DocenteBuho;
   const buho = (estado, tam, clase) => BH.html(estado, tam, clase);
+  // El búho de las cabeceras, con símbolos de Matemática y Comunicación que flotan a su alrededor.
+  const SIMBOLOS = ['π', '√', 'x²', 'A', '¿?', '%'];
+  const escena = (estado) => `<div class="escena" aria-hidden="true">${SIMBOLOS.map((t, i) => `<i style="--i:${i}">${t}</i>`).join('')}${buho(estado, 's')}</div>`;
+  const esquina = (estado) => `<span class="buho-esquina">${buho(estado, 'xs')}</span>`;
   // Marca opcional (versión personalizada para una academia): nombre, lema y logo en dos piezas.
   const MARCA = window.DOCENTE_MARCA || null;
   const NOMBRE = MARCA ? MARCA.nombre : 'Docente UNCP';
@@ -391,19 +395,19 @@
     let main = '', bar = '', cls = '', tools = '', tid = P.tid;
     if (p.t === 'intro') {
       const t = TEMAS[P.tid];
-      main = `<article class="pl-texto"><p class="eyebrow">Así lo pregunta la UNCP</p><h1>${esc(L.titulo)}</h1>${L.resumen ? `<p class="bajada">${esc(L.resumen)}</p>` : ''}<div class="caja-examen">${rico(L.examen)}</div>${frecTexto(t) ? `<p class="mini">${esc(frecTexto(t))}.</p>` : ''}</article>`;
+      main = `<article class="pl-texto">${esquina('vamos')}<p class="eyebrow">Así lo pregunta la UNCP</p><h1>${esc(L.titulo)}</h1>${L.resumen ? `<p class="bajada">${esc(L.resumen)}</p>` : ''}<div class="caja-examen">${rico(L.examen)}</div>${frecTexto(t) ? `<p class="mini">${esc(frecTexto(t))}.</p>` : ''}</article>`;
       bar = '<span></span>' + btnPrim('siguiente', 'Empezar la teoría ' + ico('flecha'));
     } else if (p.t === 'teoria') {
       const c = L.teoria[p.i], ult = P.pasos[P.i + 1].t !== 'teoria';
-      main = `<article class="pl-texto"><p class="eyebrow">Teoría · ${p.i + 1} de ${L.teoria.length}</p><h1>${esc(c.t)}</h1>${rico(c.c)}</article>`;
+      main = `<article class="pl-texto">${esquina(p.i % 2 ? 'piensa' : 'lee')}<p class="eyebrow">Teoría · ${p.i + 1} de ${L.teoria.length}</p><h1>${esc(c.t)}</h1>${rico(c.c)}</article>`;
       bar = btnAnt(P) + btnPrim('siguiente', (ult ? (P.pasos[P.i + 1].t === 'formulario' ? 'Ver el formulario' : 'Terminar la teoría') : 'Siguiente') + ' ' + ico('flecha'));
     } else if (p.t === 'formulario') {
-      main = `<article class="pl-texto"><p class="eyebrow">Para memorizar</p><h1>Formulario del tema</h1>${L.formulas ? rico(L.formulas) : ''}${L.errores ? `<h2>Errores que el examen aprovecha</h2>${rico(L.errores)}` : ''}</article>`;
+      main = `<article class="pl-texto">${esquina('guino')}<p class="eyebrow">Para memorizar</p><h1>Formulario del tema</h1>${L.formulas ? rico(L.formulas) : ''}${L.errores ? `<h2>Errores que el examen aprovecha</h2>${rico(L.errores)}` : ''}</article>`;
       bar = btnAnt(P) + btnPrim('siguiente', 'Terminar la teoría ' + ico('flecha'));
     } else if (p.t === 'ejemplo') {
       const x = L.ejemplos[p.i], key = 'ex:' + P.tid + ':' + p.i, st = estEj(key);
       const pasos = x[clavePasos(x, st)], quedan = st.sol && st.n[clavePasos(x, st)] < pasos.length;
-      main = `<article class="pl-texto" data-ej="${key}" data-modo="ejemplo"><p class="eyebrow">Ejemplo resuelto · ${p.i + 1} de ${L.ejemplos.length}</p><h1>${esc(x.t || 'De la teoría al ejercicio')}</h1><div class="ej-q">${rico(x.q)}</div>${st.sol ? htmlSolucion(x, st, { sinPaso: true }) : ''}</article>`;
+      main = `<article class="pl-texto" data-ej="${key}" data-modo="ejemplo">${esquina('piensa')}<p class="eyebrow">Ejemplo resuelto · ${p.i + 1} de ${L.ejemplos.length}</p><h1>${esc(x.t || 'De la teoría al ejercicio')}</h1><div class="ej-q">${rico(x.q)}</div>${st.sol ? htmlSolucion(x, st, { sinPaso: true }) : ''}</article>`;
       bar = btnAnt(P) + (!st.sol ? `<button class="btn-foco btn-grande" data-acc="resolver">${ico('foco')}<span>Resolver paso a paso</span></button>` : quedan ? btnPrim('paso', 'Siguiente paso ' + ico('flecha')) : btnPrim('siguiente', (P.pasos[P.i + 1].t === 'fin' ? 'Terminar' : 'Siguiente ejemplo') + ' ' + ico('flecha')));
     } else if (p.t === 'ej') {
       const e = EJ[p.id], st = estEj(p.id);
@@ -635,7 +639,7 @@
       return `<details class="semana${k === pl.actual ? ' actual' : ''}${hecha ? ' hecha' : ''}"${k === pl.actual ? ' open' : ''}><summary><span class="sem-n">${S.n}</span><span class="sem-t">Semana ${S.n} · ${faseDe(pl, k)}${k === pl.actual ? ' · esta semana' : ''}</span><span class="sem-d">${fechaCorta(S.desde)} al ${fechaCorta(S.hasta)}</span><span class="sem-p">${a.ok} de ${a.n}</span></summary><div class="sem-c">${grupos || '<p class="mini">Semana solo de repaso y simulacros.</p>'}${extra}</div></details>`;
     }).join('');
     const top = rutaOrdenada().filter((t) => (E.dominio(t.id) || 0) < 0.7).slice(0, 5);
-    return `<div class="pagina"><header class="cab-buho"><div><p class="eyebrow">Tu plan${E.d.perfil.area ? ' · Área ' + E.d.perfil.area : ''}</p><h1>Plan de ${pl.N} semanas</h1></div>${buho('camina', 's')}</header>
+    return `<div class="pagina"><header class="cab-buho"><div><p class="eyebrow">Tu plan${E.d.perfil.area ? ' · Área ' + E.d.perfil.area : ''}</p><h1>Plan de ${pl.N} semanas</h1></div>${escena('camina')}</header>
       <p class="bajada">Cada semana avanzas un poco de cada curso. Lo que aprendes una semana (niveles 1 a 3) regresa dos semanas después a <strong>nivel examen</strong> (4 y 5, con preguntas reales de la UNCP) y cuatro semanas después en su versión <strong>más fuerte</strong> (6).${pl.R ? ' Las ' + (pl.R === 1 ? 'última semana es' : 'dos últimas semanas son') + ' de repaso y simulacros.' : ''} Toca una tarea para empezarla.</p>
       <div class="plan-cab">
         <div><span class="num">${act.n}<small> de ${pl.N}</small></span><span class="rot">semana actual</span></div>
@@ -666,7 +670,7 @@
   }
   V.cursos = function () {
     const f = ui.filtro;
-    return `<div class="pagina"><p class="eyebrow">Temario oficial UNCP</p><h1>Cursos</h1>
+    return `<div class="pagina"><header class="cab-buho"><div><p class="eyebrow">Temario oficial UNCP</p><h1>Cursos</h1></div>${escena('lee')}</header>
       <label class="buscar">${ico('buscar')}<input id="buscar" type="search" placeholder="Busca un tema: conjuntos, edades, tildes…" value="${esc(f.q)}" autocomplete="off" aria-label="Buscar un tema"></label>
       <div class="chips-filtro" role="group" aria-label="Filtrar por curso"><button class="chipf${!f.curso ? ' on' : ''}" data-acc="filtro-curso" data-c="" aria-pressed="${!f.curso}">Todos</button>${IDX.cursos.map((c) => `<button class="chipf${f.curso === c.id ? ' on' : ''}" data-acc="filtro-curso" data-c="${c.id}" aria-pressed="${f.curso === c.id}">${esc(c.nombre)}</button>`).join('')}</div>
       <p class="mini leyenda">${anillo(3, 22)} El anillo muestra cuántos de los 6 niveles superaste. Las rayitas indican cuánto se repite el tema en el examen${E.d.perfil.area ? ' de tu área' : ''}.</p>
@@ -751,7 +755,7 @@
         const m = ts.reduce((a, t) => a + g.res[t.id], 0) / (ts.length * 2);
         return `<li><span class="curso-n">${esc(c.nombre)}</span><span class="barra"><i style="width:${pct(m)}%"></i></span><span class="curso-d">${ts.filter((t) => g.res[t.id] === 2).length} de ${ts.length} a nivel examen</span></li>`;
       }).join('');
-      return `<div class="pagina angosto"><header class="cab-buho"><div><p class="eyebrow">Diagnóstico del ${esc(g.fecha)}</p><h1>Tu punto de partida</h1></div>${buho('feliz', 's')}</header>
+      return `<div class="pagina angosto"><header class="cab-buho"><div><p class="eyebrow">Diagnóstico del ${esc(g.fecha)}</p><h1>Tu punto de partida</h1></div>${escena('feliz')}</header>
         <p>Con tus respuestas calculé tu nivel en cada tema. Tu plan empieza por lo que más viene en el examen y menos dominas.</p>
         <ul class="niveles">${filas}</ul>
         <h2>Empieza por aquí</h2><ol class="lista-temas">${rutaOrdenada().slice(0, 5).map(filaTema).join('')}</ol>
@@ -759,7 +763,7 @@
     }
     const nR = colaDiag('rapido', ui.diagBloques).length, nC = colaDiag('completo', ui.diagBloques).length;
     if (!nC) return `<div class="pagina angosto"><h1>Diagnóstico</h1><div class="vacio"><p>Todavía no hay preguntas de diagnóstico cargadas.</p></div></div>`;
-    return `<div class="pagina angosto"><header class="cab-buho"><div><p class="eyebrow">Paso 1</p><h1>Diagnóstico de nivel</h1></div>${buho('piensa', 's')}</header>
+    return `<div class="pagina angosto"><header class="cab-buho"><div><p class="eyebrow">Paso 1</p><h1>Diagnóstico de nivel</h1></div>${escena('piensa')}</header>
       <p class="bajada">Por cada tema te hago una pregunta de nivel examen. Si la aciertas, pasamos al siguiente; si no, una más sencilla para saber si empezamos desde la base. No hay nota.</p>
       <fieldset class="opciones"><legend>¿Qué evaluamos?</legend>
         <label><input type="checkbox" id="dg-mat" data-acc="dg-bloque" data-b="matematica"${ui.diagBloques.matematica ? ' checked' : ''}> Matemática y razonamiento matemático</label>
@@ -775,7 +779,7 @@
   V.repaso = function () {
     if (ui.pl && ui.pl.tipo === 'repaso') return vistaPlayer();
     const ids = E.pendientesRepaso();
-    if (!ids.length) return `<div class="pagina angosto"><header class="cab-buho"><div><p class="eyebrow">Repaso espaciado</p><h1>Nada pendiente</h1></div>${buho('feliz', 's')}</header><p class="bajada">Aquí regresan los ejercicios que fallaste o resolviste mirando la solución: al día siguiente, y luego a los 3, 7 y 16 días, hasta que los aciertes sin ayuda. En seguimiento: ${E.enRepaso()}.</p><a class="btn btn-primario btn-grande" href="#inicio">Volver a Hoy</a></div>`;
+    if (!ids.length) return `<div class="pagina angosto"><header class="cab-buho"><div><p class="eyebrow">Repaso espaciado</p><h1>Nada pendiente</h1></div>${escena('feliz')}</header><p class="bajada">Aquí regresan los ejercicios que fallaste o resolviste mirando la solución: al día siguiente, y luego a los 3, 7 y 16 días, hasta que los aciertes sin ayuda. En seguimiento: ${E.enRepaso()}.</p><a class="btn btn-primario btn-grande" href="#inicio">Volver a Hoy</a></div>`;
     const cursos = ids.map((id) => { const tid = (E.d.ej[id] || [])[5]; return TEMAS[tid] && TEMAS[tid].curso.id; }).filter(Boolean);
     if (cursos.some((c) => !DATOS[c])) { cargarCursos(cursos).then(pintar, () => { $('#vista').innerHTML = fallo(); }); return cargando('Buscando tus ejercicios pendientes…'); }
     cursos.forEach(indexar);
@@ -883,7 +887,7 @@
     (IDX.bancoExamenes || []).forEach((g, k) => { if (g.ids.length < 12) return; if (!porEx.has(g.ex)) porEx.set(g.ex, []); porEx.get(g.ex).push([g, k]); });
     const mejor = (tipo) => { const xs = E.d.sim.filter((h) => h.tipo === tipo); return xs.length ? Math.max(...xs.map((h) => h.ok / h.n)) : null; };
     const reales = [...porEx.entries()].map(([ex, gs]) => `<div class="ex-real"><strong>${esc(ex)}</strong><div class="ex-areas">${gs.map(([g, k]) => { const m = mejor(g.ex + ' · Área ' + g.area); return `<button class="ex-area${g.area === miA ? ' mia' : ''}" data-acc="real-ini" data-k="${k}"><span>Área ${g.area}</span><small>${g.ids.length} preguntas · ${Math.round(g.ids.length * RITMO / 60)} min${m != null ? ' · tu mejor: ' + pct(m) + ' %' : ''}</small></button>`; }).join('')}</div></div>`).join('');
-    return `<div class="pagina angosto"><header class="cab-buho"><div><p class="eyebrow">Entrenamiento</p><h1>Exámenes</h1></div>${buho('vamos', 's')}</header>
+    return `<div class="pagina angosto"><header class="cab-buho"><div><p class="eyebrow">Entrenamiento</p><h1>Exámenes</h1></div>${escena('vamos')}</header>
       <p class="bajada">Ríndelos con tiempo, como el día del examen: 2 min 15 s por pregunta, sin foquito hasta el final. Al terminar ves tu nota por bloque y la solución de cada pregunta.</p>
       <h2>Exámenes reales de la UNCP</h2>
       <p class="guia">Las preguntas de Matemática y Comunicación de cada examen, en su orden original. Solo faltan las que dependían de una foto o tenían la clave dudosa.${miA ? ' Tu área está resaltada.' : ''}</p>
@@ -899,7 +903,7 @@
     const tot = E.totales(), dias = [];
     for (let k = 13; k >= 0; k--) { const d = new Date(); d.setDate(d.getDate() - k); const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); dias.push({ d: d.getDate(), n: E.d.dias[key] || 0 }); }
     const mx = Math.max(5, ...dias.map((x) => x.n));
-    return `<div class="pagina angosto"><p class="eyebrow">Tu avance</p><h1>Progreso</h1>
+    return `<div class="pagina angosto"><header class="cab-buho"><div><p class="eyebrow">Tu avance</p><h1>Progreso</h1></div>${escena('feliz')}</header>
       <section class="datos">
         <div><span class="num">${tot.n}</span><span class="rot">ejercicios resueltos</span></div>
         <div><span class="num">${tot.n ? pct(tot.ok / tot.n) + ' %' : '—'}</span><span class="rot">aciertos sin ayuda</span></div>
@@ -915,7 +919,7 @@
   };
   V.ajustes = function () {
     const p = E.d.perfil;
-    return `<div class="pagina angosto"><p class="eyebrow">Tus datos</p><h1>Ajustes</h1>
+    return `<div class="pagina angosto"><header class="cab-buho"><div><p class="eyebrow">Tus datos</p><h1>Ajustes</h1></div>${escena('hola')}</header>
       <section><h2>Apariencia</h2><p class="guia">El modo claro usa fondo blanco. El oscuro descansa la vista de noche.</p>
       <div class="segmento" role="group" aria-label="Tema"><button data-acc="tema-set" data-t="claro" class="${oscuro() ? '' : 'on'}" aria-pressed="${!oscuro()}">${ico('sol')} Claro</button><button data-acc="tema-set" data-t="oscuro" class="${oscuro() ? 'on' : ''}" aria-pressed="${oscuro()}">${ico('luna')} Oscuro</button></div></section>
       <h2>Tu perfil</h2>
@@ -949,7 +953,7 @@
   V.recursos = function () {
     const nErr = Object.keys(E.d.ej).filter((id) => E.d.ej[id][0] !== 1).length, rep = E.pendientesRepaso().length;
     const it = (href, icono, titulo, txt, acc) => `<${acc ? 'button' : 'a'} class="recurso" ${acc ? `data-acc="${acc}"` : `href="#${href}"`}><span class="at-ico">${ico(icono)}</span><strong>${titulo}</strong><span>${txt}</span></${acc ? 'button' : 'a'}>`;
-    return `<div class="pagina"><header class="cab-buho"><div><p class="eyebrow">Herramientas</p><h1>Recursos</h1></div>${buho('guino', 's')}</header><p class="bajada">Todo lo que te ayuda a prepararte además de las clases.</p>
+    return `<div class="pagina"><header class="cab-buho"><div><p class="eyebrow">Herramientas</p><h1>Recursos</h1></div>${escena('guino')}</header><p class="bajada">Todo lo que te ayuda a prepararte además de las clases.</p>
       <div class="recursos">
         ${it('errores', 'alerta', 'Cuaderno de errores', nErr ? `${nErr} ejercicios que fallaste o resolviste con ayuda. Revísalos con el foquito y vuelve a intentarlos.` : 'Aquí se guardan los ejercicios que falles, para repasarlos antes del examen.')}
         ${it('formulario', 'formula', 'Formulario general', 'Todas las fórmulas y reglas del temario en un solo lugar, con buscador. Ideal para la última semana.')}
@@ -976,7 +980,7 @@
     const cursosCon = IDX.cursos.filter((c) => ids.some((id) => TEMAS[EJ[id].tema] && TEMAS[EJ[id].tema].curso.id === c.id));
     const vis = ids.filter((id) => !f || (TEMAS[EJ[id].tema] && TEMAS[EJ[id].tema].curso.id === f));
     const fila = (id) => { const e = EJ[id], r = E.d.ej[id], t = TEMAS[e.tema]; return `<details class="err-item" data-ej-lazy="${esc(id)}"><summary><span class="estado ${r[0] === 0 ? 'bajo' : 'medio'}">${r[0] === 0 ? 'Fallado' : 'Con ayuda'}</span><span class="err-t"><strong>${esc(t ? t.titulo : e.tema)}</strong><small>${esc(e.src || 'Tipo UNCP')} · nivel ${e.nivel}${r[1] > 1 ? ' · ' + r[1] + ' intentos' : ''}</small></span></summary><div class="err-c"></div></details>`; };
-    return `<div class="pagina angosto"><p class="eyebrow">Herramienta</p><h1>Cuaderno de errores</h1>
+    return `<div class="pagina angosto"><header class="cab-buho"><div><p class="eyebrow">Herramienta</p><h1>Cuaderno de errores</h1></div>${escena('animo')}</header>
       <p class="bajada">Los ejercicios que fallaste o resolviste mirando la solución. Ábrelos para ver la respuesta y el foquito; cuando los aciertes sin ayuda, salen de aquí solos.</p>
       ${ids.length ? `<div class="fila"><button class="btn btn-primario btn-grande" data-acc="practicar-errores">${ico('repetir')} Volver a intentar ${Math.min(10, vis.length)}${f ? ' de este curso' : ''}</button></div>
       ${cursosCon.length > 1 ? `<div class="chips-filtro"><button class="chipf${!f ? ' on' : ''}" data-acc="filtro-err" data-c="">Todos (${ids.length})</button>${cursosCon.map((c) => `<button class="chipf${f === c.id ? ' on' : ''}" data-acc="filtro-err" data-c="${c.id}">${esc(c.nombre)}</button>`).join('')}</div>` : ''}
@@ -997,7 +1001,7 @@
   V.formulario = function () {
     if (todosLosCursos().some((c) => !DATOS[c])) { cargarCursos(todosLosCursos()).then(pintar, () => { $('#vista').innerHTML = fallo(); }); return cargando('Juntando todas las fórmulas…'); }
     const f = ui.filtroForm;
-    return `<div class="pagina angosto"><p class="eyebrow">Herramienta</p><h1>Formulario general</h1>
+    return `<div class="pagina angosto"><header class="cab-buho"><div><p class="eyebrow">Herramienta</p><h1>Formulario general</h1></div>${escena('piensa')}</header>
       <p class="bajada">Las fórmulas y reglas que debes tener en la cabeza el día del examen, tema por tema. Busca por tema o por palabra (por ejemplo «MCM», «mediana», «tilde»).</p>
       <label class="buscar">${ico('buscar')}<input id="buscar-form" type="search" placeholder="Busca una fórmula o un tema…" value="${esc(f.q)}" autocomplete="off" aria-label="Buscar en el formulario"></label>
       <div class="chips-filtro"><button class="chipf${!f.curso ? ' on' : ''}" data-acc="filtro-form" data-c="">Todos</button>${IDX.cursos.map((c) => `<button class="chipf${f.curso === c.id ? ' on' : ''}" data-acc="filtro-form" data-c="${c.id}">${esc(c.nombre)}</button>`).join('')}</div>
@@ -1006,7 +1010,7 @@
 
   // ── Guía del examen ──
   V.guia = function () {
-    return `<div class="pagina angosto guia-v"><p class="eyebrow">Guía</p><h1>Cómo prepararte y cómo rendir el examen</h1>
+    return `<div class="pagina angosto guia-v"><header class="cab-buho"><div><p class="eyebrow">Guía</p><h1>Cómo prepararte y cómo rendir el examen</h1></div>${escena('camina')}</header>
       <h2>Cómo usar ${esc(NOMBRE)}</h2>
       <ol class="pasos-uso grande">
         <li><span class="pu-ico">${ico('casa')}</span><strong>Hoy</strong><span>Abre la app y toca «Empezar». Te digo qué toca según tu plan de semanas. Diez minutos de repaso al inicio y luego la tarea del día.</span></li>
@@ -1275,7 +1279,7 @@ Solución original: ${e.trad.join(' ')}`;
     const d = document.createElement('div');
     d.id = 'portada'; d.className = 'anim-buho'; d.setAttribute('aria-hidden', 'true');
     d.innerHTML = MARCA
-      ? `<div class="po-centro"><img class="po-eng" src="${MARCA.engranaje}" alt=""><img class="po-texto" src="${MARCA.texto}" alt=""><p class="po-lema">${esc(MARCA.lema)}</p><div class="po-buho">${buho('camina', 'm')}</div></div>`
+      ? `<div class="po-centro"><img class="po-eng" src="${MARCA.engranaje}" alt=""><img class="po-texto" src="${MARCA.texto}" alt=""><p class="po-lema">${esc(MARCA.lema)}</p><div class="po-buho">${buho('camina', 'l')}</div></div>`
       : `<div class="po-centro"><div class="po-solo">${buho('camina', 'l')}</div><p class="po-nombre">Docente UNCP</p><p class="po-lema">Matemática y Comunicación para la admisión UNCP</p></div>`;
     document.body.appendChild(d);
     setTimeout(() => { const b = d.querySelector('.buho'); if (b) b.classList.replace('buho-camina', 'buho-hola'); }, MARCA ? 2000 : 1250);
