@@ -4,18 +4,16 @@ resumen: Aprenderás a leer la ecuación del MAS, a calcular velocidad, acelerac
 prerrequisitos: f1-circular, f1-dinamica, f1-energia
 
 @examen
-El MAS cierra la mecánica y en la UNCP se pregunta con fórmulas directas, en uno o dos pasos. Lo que ya salió en sus exámenes:
+El MAS se pregunta seguido en la UNCP, siempre con fórmulas directas de uno o dos pasos. Los modelos que ya salieron en sus exámenes:
 
-- **Ecuación de posición a partir de la condición inicial**: te dan la frecuencia y dónde está el cuerpo en $t = 0$ (en un extremo, en la P.E.) y eliges la ecuación correcta, con seno o con coseno.
-- **Energía del oscilador**: dónde está el cuerpo cuando su energía cinética es una fracción de la total, o cuánta energía cinética tiene en un instante dado (a un cuarto de periodo de un extremo, por ejemplo, pasa por la P.E.).
+- **Leer la ecuación** $x = A\operatorname{sen}(\omega t)$: rapidez y aceleración máximas ($A\omega$ y $A\omega^2$), o el periodo a partir de $A$ y $v_{\text{máx}}$.
+- **Ecuación a partir de la condición inicial**: con la frecuencia (o el periodo) y dónde está el cuerpo en $t = 0$ (en un extremo, en $-\frac{A}{2}$ yendo hacia la P.E.), eliges la ecuación de posición o de velocidad, con seno o con coseno.
+- **Rapidez en una posición**: con $v = \omega\sqrt{A^2 - x^2}$ se halla $\omega$, la rapidez o la aceleración máxima.
+- **Energía del oscilador**: dónde está el cuerpo cuando su energía cinética es una fracción de la total, o cuánta energía cinética tiene en un instante dado (a un cuarto de periodo de un extremo pasa por la P.E.).
+- **Sistema masa–resorte**: periodo con uno o dos resortes, o cómo cambia el periodo al agregar masa.
+- **Péndulo simple**: la razón entre los periodos de dos péndulos de distinta longitud.
 
-Otros modelos típicos del examen de admisión:
-
-- **Velocidad y aceleración**: máximas ($A\omega$ y $A\omega^2$) o en una posición dada, con $v = \omega\sqrt{A^2 - x^2}$.
-- **Sistema masa–resorte**: periodo $T = 2\pi\sqrt{m/k}$, qué pasa si cambias la masa o el resorte, resortes en serie y en paralelo.
-- **Péndulo simple**: $T = 2\pi\sqrt{L/g}$, cambios de longitud o de planeta, proposiciones V/F (¿depende de la masa?).
-
-Suelen darte $\pi^2 = 10$ o $g = \pi^2$ para que las raíces salgan exactas, y casi todo se resuelve con ==proporciones==: el periodo va con la **raíz** de la masa o de la longitud.
+También pueden pedirte la distancia recorrida en un tiempo dado (en cada periodo recorre $4A$) o proposiciones V/F del péndulo. Suelen darte $\pi^2 = 10$ o $g = \pi^2$ para que las raíces salgan exactas, y casi todo se resuelve con ==proporciones==: el periodo va con la **raíz** de la masa o de la longitud.
 
 @teoria Elementos del movimiento armónico simple
 Un cuerpo tiene **movimiento oscilatorio** cuando va y viene alrededor de una **posición de equilibrio** (P.E.). Si la fuerza que lo regresa es proporcional a cuánto se aleja, el movimiento es **armónico simple** (MAS). El ejemplo típico es un bloque unido a un resorte sobre un piso liso.

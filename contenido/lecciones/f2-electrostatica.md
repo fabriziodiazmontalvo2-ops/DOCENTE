@@ -411,11 +411,11 @@ Es **Campo eléctrico resultante** con dos campos iguales que forman $60^\circ$:
 @pista
 Cada campo forma $30^\circ$ con la vertical que pasa por $P$. Suma solo las componentes verticales.
 @trad
-Esquema: en $P$, $\vec{E}_A$ apunta en la dirección de $A$ a $P$ y $\vec{E}_B$ en la de $B$ a $P$; cada uno forma $30^\circ$ con la vertical.
+Esquema: en $P$, el campo $\vec{E}_1$ de la carga de la izquierda se aleja de ella, a lo largo del lado que la une con $P$; el campo $\vec{E}_2$ de la carga de la derecha hace lo mismo por el otro lado. Cada uno forma $30^\circ$ con la vertical.
 
-@fig {"t":"geo","pts":{"_a":[0,0],"_b":[3,0],"P":[1.5,2.598],"_ea":[2.1,3.637],"_eb":[0.9,3.637],"_e":[1.5,4.676]},"labpos":{"P":"SE"},"circ":[{"c":"_a","r":0.15,"fill":true},{"c":"_b","r":0.15,"fill":true}],"seg":[["_a","_b","dash"],["_b","P","dash"],["P","_a","dash"],["P","_ea","force","Eₐ"],["P","_eb","force","E"],["P","_e","accent"]],"w":200}
+@fig {"t":"geo","pts":{"_a":[0,0],"_b":[3,0],"P":[1.5,2.598],"_ea":[2.1,3.637],"_eb":[0.9,3.637],"_e":[1.5,4.676]},"labpos":{"P":"SE"},"circ":[{"c":"_a","r":0.15,"fill":true},{"c":"_b","r":0.15,"fill":true}],"seg":[["_a","_b","dash"],["_b","P","dash"],["P","_a","dash"],["P","_ea","force","E₁"],["P","_eb","force","E₂"],["P","_e","force","E"],["_ea","_e","dash"],["_eb","_e","dash"]],"w":200}
 
-Ley: cada carga está a $0{,}3\ \text{m}$ de $P$: $E_A = E_B = \dfrac{9 \times 10^9 \times 2 \times 10^{-6}}{0{,}09} = 2 \times 10^5\ \text{N/C}$.
+Ley: cada carga está a $0{,}3\ \text{m}$ de $P$: $E_1 = E_2 = \dfrac{9 \times 10^9 \times 2 \times 10^{-6}}{0{,}09} = 2 \times 10^5\ \text{N/C}$.
 
 Suma: las componentes horizontales se cancelan y las verticales se suman: $E = 2 \times (2 \times 10^5)\cos 30^\circ = 4 \times 10^5 \times \dfrac{\sqrt{3}}{2} = 2\sqrt{3} \times 10^5 \approx 3{,}46 \times 10^5\ \text{N/C}$, vertical hacia arriba.
 

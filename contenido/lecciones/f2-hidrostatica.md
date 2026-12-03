@@ -4,10 +4,14 @@ resumen: Aprenderás a calcular la presión dentro de un líquido, a usar los pr
 prerrequisitos: f1-estatica, f1-energia, f1-parabolico
 
 @examen
-La hidrostática se pregunta con fórmulas directas y casi siempre con figura: recipientes, tubos en U, prensas y cuerpos que flotan. Los modelos que más se repiten en el examen de admisión son:
+La hidrostática se pregunta con fórmulas directas y casi siempre con figura. En los exámenes de la UNCP ya salieron:
 
-- **Presión hidrostática y absoluta**: $P = \rho g h$ y $P_{\text{abs}} = P_0 + \rho g h$, a veces con dos líquidos uno sobre otro.
-- **Tubo en U con dos líquidos**: $\rho_1 h_1 = \rho_2 h_2$ para hallar una densidad o una altura.
+- **Presión en el fondo con dos líquidos**: aceite sobre agua; cada capa aporta su $\rho g h$ y se suman.
+- **Tubo en U con varios líquidos**: se igualan las presiones al nivel de la separación más baja; a veces los datos vienen como pesos específicos ($\text{gf/cm}^3$).
+
+Otros modelos típicos del examen de admisión:
+
+- **Presión absoluta**: $P_{\text{abs}} = P_0 + \rho g h$.
 - **Prensa hidráulica**: $\frac{F_1}{A_1} = \frac{F_2}{A_2}$; si te dan diámetros, las áreas van con el cuadrado.
 - **Empuje**: $E = \rho_L g V_s$, peso aparente, fracción sumergida de un cuerpo que flota.
 - **Hidrodinámica**: caudal, continuidad ($A_1v_1 = A_2v_2$), Bernoulli y la rapidez de salida de Torricelli, $v = \sqrt{2gh}$.
@@ -51,6 +55,8 @@ $$P_{\text{abs}} = P_0 + \rho\,g\,h$$
 
 > **Truco:** en el agua, cada $10\ \text{m}$ de profundidad suman $10^5\ \text{Pa}$, una atmósfera más. Si hay dos líquidos uno sobre otro, suma la presión de cada capa: $P = P_0 + \rho_1 g h_1 + \rho_2 g h_2$.
 
+> **Ojo:** algunos problemas dan el **peso específico** $\gamma = \rho g$ en lugar de la densidad. Entonces $P_h = \gamma h$. El agua tiene $\gamma = 10^4\ \text{N/m}^3$ (o $1\ \text{gf/cm}^3$): a $2\ \text{m}$ de profundidad, $P_h = 10^4 \cdot 2 = 20\,000\ \text{Pa}$.
+
 @teoria Vasos comunicantes y tubo en U
 En **vasos comunicantes** con un solo líquido, el nivel es el mismo en todas las ramas. Si en un tubo en U hay dos líquidos que no se mezclan, se igualan las presiones de dos puntos del líquido de abajo que estén a la misma altura: A y B, a la altura de la separación.
 
@@ -63,6 +69,8 @@ $$\rho_1\,h_1 = \rho_2\,h_2$$
 $h_1$ y $h_2$ se miden **desde la línea de A y B** hacia arriba. El líquido menos denso forma la columna más alta.
 
 > **Ejemplo:** con aceite ($800\ \text{kg/m}^3$) y agua, una columna de $10\ \text{cm}$ de agua equilibra $h_1 = \dfrac{1000(10)}{800} = 12{,}5\ \text{cm}$ de aceite.
+
+> **Truco:** con tres líquidos, traza la horizontal por la separación **más baja** y suma en cada rama las columnas que quedan encima, cada una con su densidad (o su peso específico): $\sum \rho h$ de una rama $= \sum \rho h$ de la otra. Por ejemplo, si en una rama hay $3\ \text{cm}$ de un líquido de $2\ \text{g/cm}^3$ y encima $4\ \text{cm}$ de agua, y en la otra solo aceite de $0{,}8\ \text{g/cm}^3$, la columna de aceite mide $\dfrac{2(3) + 1(4)}{0{,}8} = 12{,}5\ \text{cm}$.
 
 @teoria Principio de Pascal y prensa hidráulica
 La presión que se aplica a un líquido encerrado se transmite íntegra a todos sus puntos (**principio de Pascal**). En la **prensa hidráulica**, una fuerza pequeña $F_1$ sobre el émbolo menor produce una fuerza grande $F_2$ en el émbolo mayor:

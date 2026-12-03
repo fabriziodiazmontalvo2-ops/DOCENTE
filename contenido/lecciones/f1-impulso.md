@@ -4,13 +4,15 @@ resumen: Aprenderás a calcular el impulso y la cantidad de movimiento, y a usar
 prerrequisitos: f1-vectores, f1-dinamica, f1-energia
 
 @examen
-Es un tema corto y muy rentable: casi todo se resuelve con una o dos ecuaciones. En el examen de admisión se repiten estos modelos:
+Es un tema corto y muy rentable: casi todo se resuelve con una o dos ecuaciones. En los exámenes de la UNCP ya salieron estos modelos:
 
-- **Fuerza media en un golpe o rebote.** Una pelota choca contra una pared o el piso y rebota; te dan el tiempo de contacto y piden la fuerza media. La clave es el ==cambio de signo== de la velocidad.
-- **Impulso en una gráfica $F$–$t$.** El impulso es el área bajo la gráfica; con él sale la velocidad final.
-- **Retroceso y explosiones.** Un fusil que dispara, una persona que salta de un bote, un cuerpo que se parte en dos: la cantidad de movimiento total se conserva (casi siempre vale cero al inicio).
-- **Choques en una recta.** Plástico (quedan unidos), elástico o con coeficiente de restitución $e$. Piden las velocidades después del choque o la energía que se pierde.
-- **Rebote en el piso y péndulo balístico.** $e = \sqrt{h'/h}$, y la bala que se incrusta en un bloque colgado.
+- **Fuerza media en un rebote.** Una bola choca de frente contra una pared o una baranda y rebota; te dan el tiempo de contacto y piden la fuerza media. La clave es el ==cambio de signo== de la velocidad.
+- **Fuerza a partir de la energía cinética.** Una fuerza constante actúa cierto tiempo y te dan la energía cinética final: con $p = \sqrt{2mE_C}$ sale el impulso y, con él, la fuerza.
+- **Choque plástico en dos dimensiones.** La cantidad de movimiento total se suma como ==vector== (con Pitágoras si los momentos son perpendiculares).
+- **Explosiones.** Un cuerpo que se parte en fragmentos: la cantidad de movimiento total se conserva, también en cada dirección por separado.
+- **Bala que se incrusta en un bloque unido a un resorte.** En el choque se conserva $p$; después, la energía cinética del conjunto comprime el resorte.
+
+Otros modelos típicos del examen de admisión: el impulso como área de una gráfica $F$–$t$, el retroceso de un arma, los choques en una recta con coeficiente de restitución $e$, el rebote en el piso ($e = \sqrt{h'/h}$) y el péndulo balístico.
 
 Lo que más se equivoca: olvidar que la velocidad es un ==vector== (con signo) y conservar la energía cinética en un choque que no es elástico.
 
@@ -30,6 +32,12 @@ El **cambio de la cantidad de movimiento** es «lo de después menos lo de antes
 > **Ejemplo:** una pelota de $0{,}2\ \text{kg}$ llega a una pared a $10\ \text{m/s}$ y rebota a $8\ \text{m/s}$. Con (+) en el sentido del rebote: $v_0 = -10\ \text{m/s}$ y $v_f = +8\ \text{m/s}$. Entonces $\Delta p = 0{,}2\,[8 - (-10)] = 0{,}2 \cdot 18 = 3{,}6\ \text{kg}\cdot\text{m/s}$.
 
 > **Ojo:** cuando el cuerpo ==rebota==, las rapideces se **suman** ($10 + 8$), no se restan. Restar ($10 - 8$) es la trampa más común del tema.
+
+**Relación con la energía cinética.** Como $E_C = \frac{1}{2}mv^2$ y $p = mv$:
+
+$$E_C = \frac{p^2}{2m} \qquad\qquad p = \sqrt{2\,m\,E_C}$$
+
+> **Ejemplo:** un cuerpo de $2\ \text{kg}$ con $E_C = 25\ \text{J}$ tiene $p = \sqrt{2 \cdot 2 \cdot 25} = 10\ \text{kg}\cdot\text{m/s}$, es decir, va a $5\ \text{m/s}$.
 
 @teoria Impulso y fuerza media
 Cuando una fuerza actúa durante un tiempo, le da al cuerpo un **impulso**. Si la fuerza es constante:
@@ -81,6 +89,10 @@ Las fuerzas entre los cuerpos del sistema (acción y reacción) son internas: se
 > **Ejemplo:** un fusil de $4\ \text{kg}$ dispara una bala de $20\ \text{g}$ a $400\ \text{m/s}$. Al inicio todo está en reposo: $0{,}02 \cdot 400 = 4\,V$, de donde el fusil retrocede a $V = 2\ \text{m/s}$.
 
 > **Truco:** en una separación desde el reposo las rapideces están en ==razón inversa== a las masas: el cuerpo de doble masa sale con la mitad de rapidez.
+
+**En dos dimensiones.** $\vec{p}$ se conserva en cada dirección por separado: la suma de los $p_x$ antes es igual a la suma de los $p_x$ después, y lo mismo en $y$. Si dos momentos son perpendiculares, el total se halla con Pitágoras.
+
+> **Ejemplo:** un cuerpo de $3\ \text{kg}$ va hacia el este a $4\ \text{m/s}$ ($p = 12\ \text{kg}\cdot\text{m/s}$) y otro de $2\ \text{kg}$, hacia el norte a $8\ \text{m/s}$ ($p = 16\ \text{kg}\cdot\text{m/s}$). El momento total es $\sqrt{12^2 + 16^2} = 20\ \text{kg}\cdot\text{m/s}$, antes y después de cualquier choque entre ellos.
 
 @teoria Choques y coeficiente de restitución
 En todo choque se conserva la cantidad de movimiento del sistema. Lo que cambia de un choque a otro es **cuánto rebotan** los cuerpos, y eso lo mide el **coeficiente de restitución**:
@@ -138,6 +150,7 @@ $$e = \frac{v'}{v} = \sqrt{\frac{h'}{h}} \qquad\Longrightarrow\qquad h' = e^2\,h
 
 @formulas
 - Cantidad de movimiento: $\vec{p} = m\vec{v}$; $\quad \Delta\vec{p} = m\vec{v}_f - m\vec{v}_0$ (con signos)
+- Energía cinética y momento: $E_C = \dfrac{p^2}{2m}$, $\quad p = \sqrt{2mE_C}$
 - Impulso: $\vec{I} = \vec{F}\,\Delta t$ $=$ área bajo la gráfica $F$–$t$
 - Teorema del impulso: $\vec{I}_{\text{neto}} = \Delta\vec{p}$; $\quad F_m = \dfrac{\Delta p}{\Delta t}$
 - Conservación: $m_1\vec{v}_1 + m_2\vec{v}_2 = m_1\vec{v}_1' + m_2\vec{v}_2'$

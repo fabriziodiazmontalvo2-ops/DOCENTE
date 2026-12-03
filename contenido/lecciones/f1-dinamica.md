@@ -11,7 +11,7 @@ En el bloque de ciencias de las Áreas I y II la dinámica casi siempre llega co
 - **Bloque en la mesa y bloque colgante** (con polea) o **máquina de Atwood**: aceleración y tensión.
 - **«A punto de resbalar».** Un bloque sobre otro o sobre una pared: piden el coeficiente de rozamiento estático o la fuerza máxima.
 - **Gráfica $v$–$t$ y fuerzas.** La pendiente da la aceleración y la segunda ley da la masa, la fuerza o el coeficiente de rozamiento.
-- **Ascensores** (lo que marca una balanza) y **carros que aceleran** (péndulo inclinado).
+- **Ascensores** (lo que marca una balanza) y **cuerpos que aceleran en horizontal**: un péndulo que se inclina dentro de un carro o una esferita quieta sobre la cara curva y lisa de un bloque empujado ($\tan\theta = a/g$).
 
 La técnica que gana puntos: **DCL primero**, un eje en la dirección de la aceleración y $F_R = ma$.
 
@@ -147,6 +147,12 @@ $$T\cos\theta = mg, \qquad T\operatorname{sen}\theta = ma \qquad\Rightarrow\qqua
 
 > **Ejemplo:** si el carro acelera a $7{,}5\ \text{m/s}^2$, entonces $\tan\theta = \dfrac{7{,}5}{10} = \dfrac{3}{4}$ y la cuerda forma $37^\circ$ con la vertical.
 
+**Esferita sobre la cara curva de un bloque.** Si una esferita no se mueve respecto de la superficie curva y lisa de un bloque que acelera, la normal (dirigida al centro O de la curva) hace el papel de la tensión: forma con la vertical un ángulo $\theta$ con $\tan\theta = \dfrac{a}{g}$. La esferita y el bloque tienen la misma aceleración, así que, en un piso liso, la fuerza que empuja al conjunto es $F = (M + m)\,a$.
+
+@fig {"t":"geo","pts":{"O":[4,5.2],"_f1":[-3.2,0],"_f2":[6.4,0],"_b1":[-1.2,0],"_b2":[4,0],"_k0":[4,1.2],"_k1":[3.305,1.261],"_k2":[2.632,1.441],"_k3":[2,1.736],"_k4":[1.429,2.136],"_k5":[0.936,2.629],"_k6":[0.536,3.2],"_k7":[0.241,3.832],"_k8":[0.061,4.505],"_k9":[0,5.2],"_b4":[-1.2,5.2],"_s":[1.78,2.24],"_n":[2.68,3.44],"_w":[1.78,1.04],"_v":[4,1.2],"_F0":[-2.9,2.6],"_F1":[-1.2,2.6],"_a1":[0.4,6],"_a2":[2.6,6]},"seg":[["_f1","_f2","ground"],["_b2","_k0"],["_k9","_b4"],["_b4","_b1"],["O","_n","dash"],["O","_v","dash"],["_s","_n","force","N"],["_s","_w","force","mg"],["_F0","_F1","force"],["_a1","_a2","arrow"]],"fill":[["_b1","_b2","_k0","_k1","_k2","_k3","_k4","_k5","_k6","_k7","_k8","_k9","_b4"]],"arc":[{"c":"O","r":4,"a0":180,"a1":270}],"circ":[{"c":"_s","r":0.3,"fill":true}],"ang":[{"v":"O","a":"_n","b":"_v","t":"θ","r":1.3}],"txt":[{"at":[1.5,6.35],"t":"a"},{"at":[-2.1,3],"t":"F"},{"at":[-0.55,4.1],"t":"M"}],"labpos":{"O":"NE"},"w":300,"cap":"La normal apunta al centro O y forma θ con la vertical: tan θ = a/g"}
+
+> **Ejemplo:** si el radio que va de la esferita al centro O forma $37^\circ$ con la vertical, $a = 10\tan 37^\circ = 10\left(\dfrac{3}{4}\right) = 7{,}5\ \text{m/s}^2$. Con $M + m = 4\ \text{kg}$, hay que empujar con $F = 4(7{,}5) = 30\ \text{N}$.
+
 @formulas
 - Segunda ley: $F_R = ma$; en la práctica, a favor $-$ en contra $= ma$
 - Rozamiento: $f_k = \mu_k N$; $\ f_{s,\text{máx}} = \mu_s N$; $\ \mu_k < \mu_s$
@@ -154,7 +160,7 @@ $$T\cos\theta = mg, \qquad T\operatorname{sen}\theta = ma \qquad\Rightarrow\qqua
 - Plano inclinado: $N = mg\cos\theta$; $\ a = g(\operatorname{sen}\theta - \mu_k\cos\theta)$ bajando; $\ a = g(\operatorname{sen}\theta + \mu_k\cos\theta)$ frenando al subir; $\ \mu_s = \tan\theta$ a punto de resbalar
 - Sistema: $a = \dfrac{F_{\text{a favor}} - F_{\text{en contra}}}{m_{\text{total}}}$; $\ T = (\text{masa arrastrada})\cdot a$ en piso liso
 - Atwood: $a = \dfrac{(m_1 - m_2)g}{m_1 + m_2}$; $\ T = \dfrac{2m_1m_2\,g}{m_1 + m_2}$
-- Ascensor: $N = m(g \pm a)$; $\ $ carro que acelera: $\tan\theta = \dfrac{a}{g}$
+- Ascensor: $N = m(g \pm a)$; $\ $ péndulo en un carro o esferita en una superficie curva lisa: $\tan\theta = \dfrac{a}{g}$
 
 @errores
 - Olvidar una fuerza en el DCL, sobre todo el rozamiento o la componente del peso a lo largo del plano.

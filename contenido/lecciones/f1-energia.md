@@ -7,7 +7,7 @@ prerrequisitos: f1-trabajo, f1-caida, f1-din-circular
 En el bloque de ciencias de las Áreas I y II la energía es la herramienta que más ahorra tiempo: muchos problemas de cinemática y dinámica salen en dos líneas con ella. Los modelos que se repiten son:
 
 - **Pista lisa (colina, tobogán, montaña rusa).** Rapidez en un punto más bajo, altura máxima o «¿hasta dónde llega?». Sin rozamiento solo importan las alturas: $v = \sqrt{2gh}$ no depende de la masa ni de la forma del camino.
-- **Resortes.** Un bloque que cae o se desliza sobre un resorte (máxima compresión), la energía elástica en un punto, un resorte que dispara un bloque.
+- **Resortes.** Un bloque que cae o se desliza sobre un resorte (máxima compresión), la energía elástica en un punto, un resorte que dispara un bloque, el trabajo para bajar «lentamente» un bloque que cuelga de un resorte.
 - **Teorema del trabajo y la energía.** Fuerza media para detener un cuerpo (una bala que se incrusta en la madera), distancia de frenado (si la rapidez se duplica, la distancia se cuadruplica), energía cinética que gana un bloque empujado.
 - **Rozamiento.** Rampa lisa y luego un piso áspero: el coeficiente de rozamiento o la distancia hasta detenerse.
 - **Energía y movimiento circular.** Rizo (altura mínima $2{,}5R$), péndulo, cuerpo que se separa de una superficie semiesférica (a veces como proposiciones V/F).
@@ -100,6 +100,12 @@ $$m\,g\,(h + x) = \frac{1}{2}\,k\,x^2$$
 
 > **Ojo:** en la máxima compresión el bloque **no** está en equilibrio: la fuerza del resorte, $kx$, es mayor que el peso; por eso no sirve $kx = mg$.
 
+**Bloque colgado que se baja «lentamente».** «Lentamente» significa que la energía cinética no cambia: los trabajos de $F$, del peso y del resorte suman cero. Si el bloque estaba en equilibrio y $F$ lo baja una distancia $d$, el peso ya está compensado, $F$ crece desde cero hasta $kd$ y su trabajo es el área de un triángulo:
+
+$$W_F = \frac{1}{2}\,k\,d^2$$
+
+> **Ejemplo:** un bloque de $2\ \text{kg}$ cuelga en equilibrio de un resorte de $k = 500\ \text{N/m}$, estirado $\dfrac{20}{500} = 0{,}04\ \text{m}$. Para bajarlo lentamente $0{,}2\ \text{m}$ más: $W_F = \dfrac{1}{2}(500)(0{,}2)^2 = 10\ \text{J}$. Comprueba con energías: el resorte gana $\dfrac{1}{2}(500)(0{,}24^2 - 0{,}04^2) = 14\ \text{J}$, el peso aporta $2(10)(0{,}2) = 4\ \text{J}$ y $F$ pone el resto, $14 - 4 = 10\ \text{J}$.
+
 @teoria Fuerzas no conservativas: el rozamiento
 Si hay rozamiento, la energía mecánica **disminuye**: el rozamiento hace un trabajo negativo, $W_f = -f\,d$, que se convierte en calor. En general, el trabajo de las fuerzas distintas del peso y de los resortes cambia la energía mecánica:
 
@@ -140,7 +146,7 @@ $$h_{\text{mín}} = 2{,}5\,R$$
 - Teorema del trabajo y la energía: $W_{\text{neto}} = \frac{1}{2}mv_f^2 - \frac{1}{2}mv_0^2$; $\ $ frenado: $d = \dfrac{v_0^2}{2\mu_k g}$
 - Conservación (sin rozamiento): $E_c + E_{pg} + E_{pe} = $ constante; $\ $ desde el reposo: $v = \sqrt{2gh}$
 - Con rozamiento: $E_{M,\text{inicial}} + W_{\text{otras}} = E_{M,\text{final}}$; $\ W_f = -fd$; $\ Q = fd$
-- Resorte: $\frac{1}{2}mv^2 = \frac{1}{2}kx^2$ (horizontal); $\ mg(h + x) = \frac{1}{2}kx^2$ (vertical)
+- Resorte: $\frac{1}{2}mv^2 = \frac{1}{2}kx^2$ (horizontal); $\ mg(h + x) = \frac{1}{2}kx^2$ (vertical); $\ $ bajar lentamente $d$ desde el equilibrio: $W_F = \frac{1}{2}kd^2$
 - Circular: rizo $v_{\text{mín}} = \sqrt{gR}$ arriba y $h_{\text{mín}} = 2{,}5R$; $\ $ péndulo desde la horizontal: $T = 3mg$ abajo; $\ $ semiesfera: $\cos\theta = \frac{2}{3}$
 
 @errores

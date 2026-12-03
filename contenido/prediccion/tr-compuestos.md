@@ -102,8 +102,6 @@ Coseno del ángulo doble en función de la tangente:
 $$\cos 8x = \frac{1 - \tan^2 4x}{1 + \tan^2 4x} = \frac{1 - 4}{1 + 4} = -\frac35$$
 
 **Respuesta: $-\dfrac35$ (E).**
-@fast
-$\tan 4x = 2$: dibuja un triángulo rectángulo de catetos $1$ y $2$, hipotenusa $\sqrt5$. Así $\cos 4x = \dfrac{1}{\sqrt5}$ (salvo el signo, que no influye) y $\cos 8x = 2\cos^2 4x - 1 = \dfrac25 - 1 = -\dfrac35$.
 
 @ejercicio
 id: tr-compuestos-p04

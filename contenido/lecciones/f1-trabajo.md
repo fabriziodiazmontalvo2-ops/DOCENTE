@@ -6,9 +6,10 @@ prerrequisitos: f1-dinamica, f1-vectores
 @examen
 En el bloque de ciencias de las Áreas I y II este tema aparece casi en cada examen, con datos directos y a veces con una gráfica. Los modelos que se repiten son:
 
-- **Gráfica $F$–$x$.** El trabajo es el área bajo la gráfica (triángulos y trapecios). A veces piden el trabajo solo entre dos posiciones: entonces primero hallas la fuerza en esas posiciones con la ecuación de la recta.
+- **Gráfica $F$–$x$.** El trabajo es el área bajo la gráfica (triángulos y trapecios). A veces piden el trabajo solo entre dos posiciones: entonces primero hallas la fuerza en esas posiciones con la ecuación de la recta. Si la fuerza forma un ángulo $\theta$ con el desplazamiento, el trabajo es el área por $\cos\theta$.
 - **Resorte.** Trabajo para estirarlo o comprimirlo, $W = \frac{1}{2}kx^2$, y proporciones: si la deformación se duplica, el trabajo se cuadruplica.
 - **Potencia de una bomba o de un motor.** Litros de agua elevados a cierta altura en cierto tiempo ($P = mgh/t$, a veces en HP) o una carga que sube con velocidad constante ($P = Fv$).
+- **Poleas con velocidad constante.** Con o sin polea móvil, el trabajo de la fuerza que sube la carga es $mgh$: lo que se gana en fuerza se pierde en recorrido.
 - **Eficiencia.** Un motor de 80 % de eficiencia: la potencia útil es $0{,}8$ por la potencia que recibe.
 - **Fuerza en componentes** $(F_x\,\vec{i} + F_y\,\vec{j})$ sobre un bloque que solo puede moverse a lo largo del eje $x$: solo trabaja $F_x$.
 - **Trabajo neto y rapidez**, con el teorema del trabajo y la energía (lo desarrolla la lección de energía).
@@ -46,11 +47,11 @@ Estas tres fuerzas aparecen en casi todos los problemas; conviene saber de memor
 - **Normal** (y toda fuerza perpendicular al movimiento): $W_N = 0$. Lo mismo pasa con la fuerza centrípeta en un MCU.
 - **Peso:** solo importa el cambio de altura $h$, no el camino: $W_{\text{peso}} = -mgh$ si el cuerpo sube y $+mgh$ si baja.
 - **Rozamiento cinético:** se opone al deslizamiento, $W_f = -f_k\,d = -\mu_k N d$.
-- **Subir con velocidad constante:** la fuerza que levanta vale lo mismo que el peso, así que $W_F = +mgh$.
+- **Subir con velocidad constante:** la fuerza que levanta vale lo mismo que el peso, así que $W_F = +mgh$. Con poleas ideales también: si una polea móvil reduce la fuerza a la mitad, el punto donde jalas recorre el doble.
 
 @fig {"t":"geo","pts":{"A":[0,0],"B":[8,0],"C":[8,6],"_c1":[5.04,3.78],"_c2":[6.16,4.62],"_c3":[5.62,5.34],"_c4":[4.5,4.5],"_g":[5.33,4.56],"_w":[5.33,2.66],"_n":[4.37,5.84],"_b":[5.6,4.2],"_hb":[5.6,0],"_a0":[-0.54,0.72],"_a1":[4.77,4.14]},"seg":[["A","B","ground"],["A","C","ground"],["B","C"],["_g","_w","force","mg"],["_g","_n","force","N"],["_b","_hb","dash"],["_a0","_a1","arrow"]],"fill":[["_c1","_c2","_c3","_c4"]],"len":[["_b","_hb","h"]],"txt":[{"at":[1.33,2.56],"t":"d"}],"nolab":true,"w":300,"cap":"Al subir, el peso hace W = −mgh; la normal no trabaja"}
 
-> **Ejemplo:** una maleta de $2\ \text{kg}$ sube $3\ \text{m}$ de altura por una rampa: $W_{\text{peso}} = -2(10)(3) = -60\ \text{J}$, sea cual sea la longitud de la rampa. Para subir una caja de $3\ \text{kg}$ hasta $6\ \text{m}$ con velocidad constante, la fuerza hace $W_F = 3(10)(6) = 180\ \text{J}$.
+> **Ejemplo:** una maleta de $2\ \text{kg}$ sube $3\ \text{m}$ de altura por una rampa: $W_{\text{peso}} = -2(10)(3) = -60\ \text{J}$, sea cual sea la longitud de la rampa. Para subir una caja de $3\ \text{kg}$ hasta $6\ \text{m}$ con velocidad constante, la fuerza hace $W_F = 3(10)(6) = 180\ \text{J}$; con una polea móvil jalas con $15\ \text{N}$ a lo largo de $12\ \text{m}$ de cuerda y $W_F = 15(12) = 180\ \text{J}$, lo mismo.
 
 > **Ejemplo:** arrastras una caja de $5\ \text{kg}$ a lo largo de $6\ \text{m}$ sobre un piso con $\mu_k = 0{,}2$: $f_k = 0{,}2(50) = 10\ \text{N}$ y $W_f = -10(6) = -60\ \text{J}$.
 
@@ -83,6 +84,8 @@ Si la fuerza cambia con la posición, no se puede usar $W = Fd$. En una gráfica
 @fig {"t":"geo","pts":{"_o":[0,0],"_x":[7.4,0],"_y0":[0,0],"_y":[0,5],"_a":[4,4],"_b":[6,4],"_c":[6,0],"_ay":[0,4],"_ax":[4,0]},"seg":[["_o","_x","arrow"],["_y0","_y","arrow"],["_o","_a","accent"],["_a","_b","accent"],["_b","_c","dash"],["_ay","_a","dash"],["_a","_ax","dash"]],"txt":[{"at":[-0.3,-0.35],"t":"0"},{"at":[7.5,-0.42],"t":"x (m)"},{"at":[0.85,5.25],"t":"F (N)"},{"at":[-0.45,4],"t":"20"},{"at":[4,-0.42],"t":"4"},{"at":[6,-0.42],"t":"6"},{"at":[2.9,1.1],"t":"W = área"}],"fill":[["_o","_a","_b","_c"]],"w":280,"cap":"W = área = 40 + 40 = 80 J"}
 
 > **Ejemplo:** en la gráfica, la fuerza crece de $0$ a $20\ \text{N}$ en los primeros $4\ \text{m}$ y luego se mantiene en $20\ \text{N}$ hasta $x = 6\ \text{m}$: $W = \dfrac{1}{2}(4)(20) + 2(20) = 40 + 40 = 80\ \text{J}$.
+
+> **Ojo:** si la fuerza de la gráfica forma un ángulo $\theta$ con el desplazamiento, solo trabaja su componente $F\cos\theta$ y $W = (\text{área})\cos\theta$. Si en la gráfica anterior la fuerza jalara a $37^\circ$ sobre la horizontal de un bloque que avanza por el piso: $W = 80(0{,}8) = 64\ \text{J}$.
 
 **El resorte.** La fuerza para estirar o comprimir un resorte crece con la deformación $x$ (ley de Hooke): $F = kx$, donde $k$ es la constante del resorte (N/m). Su gráfica es una recta que pasa por el origen y el área es un triángulo:
 
@@ -131,7 +134,7 @@ $$\eta = \frac{P_{\text{útil}}}{P_{\text{entregada}}} \times 100\,\%, \qquad P_
 - Fuerza constante: $W = Fd\cos\theta$; $\ $ en componentes, si el cuerpo se mueve a lo largo del eje $x$: $W = F_x\,\Delta x$
 - Peso: $W = -mgh$ al subir y $+mgh$ al bajar; $\ $ normal: $W = 0$; $\ $ rozamiento: $W = -\mu_k N d$
 - Trabajo neto: $W_{\text{neto}} = \sum W = F_R\,d = \frac{1}{2}mv_f^2 - \frac{1}{2}mv_0^2$
-- Gráfica $F$–$x$: $W = $ área (positiva sobre el eje, negativa debajo); $\ $ resorte: $W = \frac{1}{2}k(x_2^2 - x_1^2)$
+- Gráfica $F$–$x$: $W = $ área (positiva sobre el eje, negativa debajo); $\ $ si $F$ forma $\theta$ con el desplazamiento: $W = (\text{área})\cos\theta$; $\ $ resorte: $W = \frac{1}{2}k(x_2^2 - x_1^2)$
 - Potencia: $P = \dfrac{W}{t}$; $\ P = Fv$; $\ 1\ \text{HP} \approx 746\ \text{W}$; $\ 1\ \text{kW}\cdot\text{h} = 3{,}6\times10^6\ \text{J}$
 - Eficiencia: $\eta = \dfrac{P_{\text{útil}}}{P_{\text{entregada}}}$; $\ P_{\text{entregada}} = P_{\text{útil}} + P_{\text{perdida}}$; $\ $ en serie, $\eta = \eta_1\eta_2$
 
