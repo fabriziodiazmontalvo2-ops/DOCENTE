@@ -148,7 +148,7 @@ tema: ar-mezcla
 nivel: 4
 pred: 2027-I
 @q
-Un joyero de Huancayo tiene una sortija que contiene «$x$» gramos de oro puro y 6 gramos de cobre, con una ley de 0,625. Si funde la sortija con 24 gramos de oro de 20 kilates, ¿de cuántos kilates será la nueva aleación? (Considera que no hay pérdidas.)
+Una sortija contiene «$x$» gramos de oro puro y 6 gramos de cobre, y su ley es 0,625. Un joyero de Huancayo la funde con una cadena de 24 gramos de oro de 20 kilates. ¿De cuántos kilates es la nueva aleación? (Considera que no hay pérdidas.)
 @opts
 A) 17,5
 B) 20
@@ -167,7 +167,7 @@ $$\frac{x}{x+6}=0{,}625=\frac58\;\Rightarrow\;8x=5x+30\;\Rightarrow\;x=10$$
 
 La sortija pesa 16 g y tiene 10 g de oro puro.
 
-Oro de 20 kilates: $\dfrac{20}{24}\cdot 24=20$ g de oro puro en 24 g.
+Cadena de 20 kilates: $\dfrac{20}{24}\cdot 24=20$ g de oro puro en 24 g.
 
 Aleación: oro puro $10+20=30$ g; peso total $16+24=40$ g.
 

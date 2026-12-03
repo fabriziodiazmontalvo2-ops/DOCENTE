@@ -7,9 +7,10 @@ prerrequisitos: f2-electrostatica, f2-potencial, nv-fracciones
 En la UNCP este tema aparece solo o como primer paso de un problema de circuitos. Los modelos que se repiten son:
 
 - **Circuito con una fuente** y resistencias en serie y en paralelo: piden la corriente que pasa por una de ellas. Se reduce todo a una sola resistencia, se halla la corriente total con la ley de Ohm y luego se reparte.
-- **Resistencia equivalente entre $A$ y $B$** de una figura, con serie, paralelo, cortocircuitos y puentes.
+- **Resistencia equivalente entre $A$ y $B$** de una figura, con serie, paralelo, cortocircuitos, cables que se cruzan y puentes.
+- **Ley de Ohm** con la gráfica $V$–$I$ de uno o dos conductores: la pendiente de cada recta es su resistencia.
+- **Un interruptor que cambia de posición:** con cada posición cambia la resistencia equivalente; con la misma fuente, las corrientes están en razón inversa a las resistencias.
 - **Intensidad de corriente:** carga que pasa en un tiempo y número de electrones ($q = ne$).
-- **Ley de Ohm**, a veces con la gráfica $V$–$I$ de un conductor: la pendiente es la resistencia.
 - **Ley de Pouillet:** resistencia de un alambre según su longitud y su sección; qué pasa si se estira o si cambia el diámetro.
 
 El secreto de la resistencia equivalente: **ponle nombre a los nudos** y redibuja. Así no te engaña la forma del dibujo.
@@ -99,6 +100,10 @@ Cuando una red no se ve claramente en serie ni en paralelo, sigue estos pasos pa
 > **Ejemplo:** en la figura, el cable de arriba une $A$ con $D$ y el de abajo une $C$ con $B$. Entonces la primera resistencia va de $A$ a $C \equiv B$, la segunda de $C \equiv B$ a $D \equiv A$ y la tercera de $D \equiv A$ a $B$: las tres están entre $A$ y $B$, en paralelo, y $R_{eq} = \frac{6}{3} = 2\ \Omega$.
 
 > **Ojo:** una resistencia con un extremo «suelto», que no lleva a ningún lado, tampoco lleva corriente: también se elimina.
+
+**Interruptores.** Un interruptor abierto deja su rama sin corriente: bórrala. Uno cerrado es un cable: une dos puntos en un mismo nudo. Cada posición del interruptor da otro circuito, con otra resistencia equivalente.
+
+> **Ejemplo:** con la misma fuente, $I = \frac{V}{R_{eq}}$. Si al mover un interruptor la resistencia equivalente pasa de $6\ \Omega$ a $4\ \Omega$, la corriente se multiplica por $\frac{6}{4} = 1{,}5$.
 
 @teoria Puente de Wheatstone y simetría
 En el **puente** de la figura hay dos caminos de $A$ a $B$ ($R_1$–$R_2$ por arriba y $R_3$–$R_4$ por abajo) y una resistencia $R_5$ que une sus puntos intermedios $C$ y $D$. Si se cumple el **producto en cruz**

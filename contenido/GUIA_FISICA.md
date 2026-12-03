@@ -30,7 +30,7 @@ Lee también `contenido/FORMATO.md` (formato y figuras de física) y la guía qu
 | `f2-termodinamica` | Gas ideal, procesos (isobárico, isocórico, isotérmico, adiabático), trabajo en gráficas P–V, primera ley, máquinas térmicas, Carnot. |
 | `f2-electrostatica` | Carga, conservación y cuantización, ley de Coulomb, campo eléctrico de cargas puntuales, fuerza sobre una carga en un campo. |
 | `f2-potencial` | Potencial y diferencia de potencial, energía potencial eléctrica, trabajo eléctrico, condensadores (capacidad, asociación, energía). |
-| `f2-corriente` | Intensidad de corriente, ley de Ohm, ley de Poulliet (resistividad), resistencias en serie y paralelo, resistencia equivalente. |
+| `f2-corriente` | Intensidad de corriente, ley de Ohm, ley de Pouillet (resistividad), resistencias en serie y paralelo, resistencia equivalente. |
 | `f2-circuitos` | Circuitos con fuentes, leyes de Kirchhoff, amperímetros y voltímetros, potencia y energía eléctrica, efecto Joule, consumo en kWh. |
 | `f2-magnetismo` | Imanes, campo magnético de corrientes (conductor recto, espira, solenoide), fuerza magnética sobre cargas y conductores. |
 | `f2-induccion` | Flujo magnético, ley de Faraday y de Lenz, fem inducida en barras y espiras, transformadores, generadores. |
