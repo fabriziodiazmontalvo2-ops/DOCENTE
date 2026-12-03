@@ -60,7 +60,7 @@ Toma $\overline{AT}$ como base (vertical, sobre la recta $x = 1$). La altura es 
 @trad
 El punto P es $(\cos\theta;\ \operatorname{sen}\theta)$. La recta OP es $y = (\tan\theta)\,x$; en la recta tangente $x = 1$ se obtiene $T(1;\ \tan\theta)$.
 
-En el tercer cuadrante $\tan\theta > 0$, así que T está sobre el eje $X$ y la base mide $AT = \tan\theta$.
+En el tercer cuadrante $\tan\theta > 0$, así que T queda por encima del eje $X$ y la base mide $AT = \tan\theta$.
 
 La altura relativa a $\overline{AT}$ es la distancia de P a la recta $x = 1$: $h = 1 - \cos\theta$ (mayor que 1, porque $\cos\theta < 0$).
 
