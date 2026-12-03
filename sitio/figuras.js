@@ -15,7 +15,7 @@
   function tx(x, y, t, o) {
     o = o || {};
     const s = String(t);
-    const it = /^[A-Za-zα-ωΑ-Ω]['′″]?$/.test(s) || o.it;
+    const it = !o.up && (/^[A-Za-zα-ωΑ-Ω]['′″]?$/.test(s) || o.it);
     return `<text x="${r2(x)}" y="${r2(y)}" class="fg-tx${it ? ' fg-it' : ''}${o.cls ? ' ' + o.cls : ''}" text-anchor="${o.a || 'middle'}" dominant-baseline="${o.b || 'central'}"${o.fs ? ` font-size="${o.fs}"` : ''}>${esc(s)}</text>`;
   }
   function pasoBonito(rango, n) {
@@ -102,11 +102,76 @@
         o += `<path class="fg-curva${c.fn.dash ? ' fg-dash' : ''}" fill="none" clip-path="url(#${id}c)" d="${d}"/>`;
       }
     }
+    // Rótulo al costado de un tramo, del lado opuesto al centro de la figura.
+    const rotuloLado = (x1, y1, x2, y2, t, extra) => {
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      let nx = -(y2 - y1), ny = x2 - x1; const L = Math.hypot(nx, ny) || 1; nx /= L; ny /= L;
+      const cx = X(cen[0]), cy = Y(cen[1]);
+      const lado = (mx + nx - cx) ** 2 + (my + ny - cy) ** 2 >= (mx - nx - cx) ** 2 + (my - ny - cy) ** 2 ? 1 : -1;
+      const off = (extra || 11) + Math.abs(nx) * String(t).length * 2.6;
+      return tx(mx + nx * off * lado, my + ny * off * lado, t, { cls: 'fg-med' });
+    };
     for (const sg of f.seg || []) {
       const a = P[sg[0]], b = P[sg[1]], st = sg[2] || '';
+      const x1 = X(a[0]), y1 = Y(a[1]), x2 = X(b[0]), y2 = Y(b[1]);
+      const L = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / L, uy = (y2 - y1) / L;
       const cls = 'fg-ln' + (st === 'dash' ? ' fg-dash' : '') + (st === 'bold' ? ' fg-grueso' : '') + (st === 'accent' ? ' fg-ac' : '');
-      if (st === 'arrow') o += flecha(X(a[0]), Y(a[1]), X(b[0]), Y(b[1]), 'fg-ln');
-      else o += `<line class="${cls}" x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}"/>`;
+      if (st === 'arrow') o += flecha(x1, y1, x2, y2, 'fg-ln');
+      else if (st === 'force') {
+        // Fuerza o vector destacado: flecha roja más gruesa; el rótulo opcional va junto a la punta.
+        o += flecha(x1, y1, x2, y2, 'fg-ln fg-fuerza', 'fg-punta-f');
+        if (sg[3]) o += tx(x2 + ux * (9 + String(sg[3]).length * 2.4) - uy * 9, y2 + uy * 11 + ux * 9, sg[3], { cls: 'fg-med fg-f-rot' });
+      } else if (st === 'spring') {
+        // Resorte: tramos rectos en los extremos y zigzag en el medio.
+        const lead = Math.min(10, L * 0.15), n = Math.max(6, Math.round((L - 2 * lead) / 7)), amp = 6;
+        let d = `M${r2(x1)} ${r2(y1)} L${r2(x1 + ux * lead)} ${r2(y1 + uy * lead)}`;
+        for (let i = 1; i <= n; i++) {
+          const t = lead + (L - 2 * lead) * (i - 0.5) / n, s = i % 2 ? 1 : -1;
+          d += ` L${r2(x1 + ux * t - uy * amp * s)} ${r2(y1 + uy * t + ux * amp * s)}`;
+        }
+        d += ` L${r2(x2 - ux * lead)} ${r2(y2 - uy * lead)} L${r2(x2)} ${r2(y2)}`;
+        o += `<path class="fg-ln" fill="none" d="${d}"/>`;
+      } else if (st === 'ground') {
+        // Piso, pared o techo: línea gruesa con rayitas a la derecha del recorrido A → B.
+        const nx = -uy, ny = ux;
+        o += `<line class="fg-ln fg-grueso" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+        for (let t = 4; t <= L - 2; t += 8) {
+          const px = x1 + ux * t, py = y1 + uy * t;
+          o += `<line class="fg-ln fg-fino" x1="${r2(px)}" y1="${r2(py)}" x2="${r2(px + nx * 7 - ux * 5)}" y2="${r2(py + ny * 7 - uy * 5)}"/>`;
+        }
+      } else o += `<line class="${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+    }
+    // Elementos de circuito sobre un tramo: [A, B, tipo, rótulo]. Tipos: w (cable), R (resistencia),
+    // bat (fuente; la placa larga, positiva, mira hacia B), C (condensador), A (amperímetro),
+    // V (voltímetro), L (foco), S (interruptor abierto).
+    for (const el of f.el || []) {
+      const a = P[el[0]], b = P[el[1]], k = el[2] || 'w';
+      const x1 = X(a[0]), y1 = Y(a[1]), x2 = X(b[0]), y2 = Y(b[1]);
+      const L = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / L, uy = (y2 - y1) / L, nx = -uy, ny = ux;
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      const h = { R: 15, bat: 4, C: 4, A: 10, V: 10, L: 9, S: 12, w: 0 }[k] || 0;
+      const P1 = [mx - ux * h, my - uy * h], P2 = [mx + ux * h, my + uy * h];
+      const linea = (p, q, c) => `<line class="${c || 'fg-ln'}" x1="${r2(p[0])}" y1="${r2(p[1])}" x2="${r2(q[0])}" y2="${r2(q[1])}"/>`;
+      if (k === 'w' || !h) { o += linea([x1, y1], [x2, y2]); if (el[3]) o += rotuloLado(x1, y1, x2, y2, el[3]); continue; }
+      o += linea([x1, y1], P1) + linea(P2, [x2, y2]);
+      const en = (t, s) => [mx + ux * t + nx * s, my + uy * t + ny * s];
+      if (k === 'R') {
+        let d = `M${r2(P1[0])} ${r2(P1[1])}`;
+        for (let i = 1; i <= 6; i++) { const p = en(-h + (2 * h) * (i - 0.5) / 6, i % 2 ? 5 : -5); d += ` L${r2(p[0])} ${r2(p[1])}`; }
+        o += `<path class="fg-ln" fill="none" d="${d} L${r2(P2[0])} ${r2(P2[1])}"/>`;
+      } else if (k === 'bat') {
+        o += linea(en(-4, -6), en(-4, 6), 'fg-ln fg-grueso') + linea(en(4, -12), en(4, 12));
+      } else if (k === 'C') {
+        o += linea(en(-4, -10), en(-4, 10), 'fg-ln fg-grueso') + linea(en(4, -10), en(4, 10), 'fg-ln fg-grueso');
+      } else if (k === 'A' || k === 'V') {
+        o += `<circle class="fg-caja" cx="${r2(mx)}" cy="${r2(my)}" r="10"/>` + tx(mx, my + 0.5, k, { cls: 'fg-med fg-medidor', up: 1 });
+      } else if (k === 'L') {
+        o += `<circle class="fg-caja" cx="${r2(mx)}" cy="${r2(my)}" r="9"/>` + linea(en(-6.4, -6.4), en(6.4, 6.4)) + linea(en(-6.4, 6.4), en(6.4, -6.4));
+      } else if (k === 'S') {
+        const q = en(h - 2, 9);
+        o += linea(P1, q) + `<circle class="fg-caja" cx="${r2(P1[0])}" cy="${r2(P1[1])}" r="2.4"/><circle class="fg-caja" cx="${r2(P2[0])}" cy="${r2(P2[1])}" r="2.4"/>`;
+      }
+      if (el[3]) o += rotuloLado(x1, y1, x2, y2, el[3], { R: 15, bat: 18, C: 17, A: 19, V: 19, L: 18, S: 17 }[k]);
     }
     for (const t of f.tick || []) {
       const a = P[t[0]], b = P[t[1]], n = t[2] || 1;
@@ -145,11 +210,11 @@
     }
     // Rótulos de los puntos: se alejan de los segmentos que llegan al punto.
     const vecinos = {};
-    for (const sg of f.seg || []) { (vecinos[sg[0]] = vecinos[sg[0]] || []).push(sg[1]); (vecinos[sg[1]] = vecinos[sg[1]] || []).push(sg[0]); }
+    for (const sg of [...(f.seg || []), ...(f.el || [])]) { (vecinos[sg[0]] = vecinos[sg[0]] || []).push(sg[1]); (vecinos[sg[1]] = vecinos[sg[1]] || []).push(sg[0]); }
     const DIR = { N: [0, 1], S: [0, -1], E: [1, 0], O: [-1, 0], W: [-1, 0], NE: [.7, .7], NO: [-.7, .7], NW: [-.7, .7], SE: [.7, -.7], SO: [-.7, -.7], SW: [-.7, -.7] };
     for (const k of vis) {
-      const rot = f.lab && f.lab[k] != null ? f.lab[k] : (f.lab && f.nolab ? '' : k);
-      if (rot === '' || (f.nolab && f.nolab.includes(k) && !(f.lab && f.lab[k]))) continue;
+      const rot = f.lab && f.lab[k] != null ? f.lab[k] : (f.nolab === true ? '' : k);
+      if (rot === '' || (Array.isArray(f.nolab) && f.nolab.includes(k) && !(f.lab && f.lab[k]))) continue;
       const p = P[k]; let dx = 0, dy = 0;
       const pos = f.labpos && f.labpos[k] && DIR[String(f.labpos[k]).toUpperCase()];
       if (pos) { dx = pos[0]; dy = pos[1]; }
@@ -168,10 +233,10 @@
     for (const t of f.txt || []) o += tx(X(t.at[0]), Y(t.at[1]), t.t, { cls: 'fg-med' });
     return marco(WW, H, o, f);
   }
-  function flecha(x1, y1, x2, y2, cls) {
-    const L = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / L, uy = (y2 - y1) / L, a = 7, b = 3.2;
+  function flecha(x1, y1, x2, y2, cls, punta) {
+    const L = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / L, uy = (y2 - y1) / L, a = punta ? 9 : 7, b = punta ? 4 : 3.2;
     const bx = x2 - ux * a, by = y2 - uy * a;
-    return `<line class="${cls}" x1="${r2(x1)}" y1="${r2(y1)}" x2="${r2(bx)}" y2="${r2(by)}"/><polygon class="fg-punta" points="${r2(x2)},${r2(y2)} ${r2(bx - uy * b)},${r2(by + ux * b)} ${r2(bx + uy * b)},${r2(by - ux * b)}"/>`;
+    return `<line class="${cls}" x1="${r2(x1)}" y1="${r2(y1)}" x2="${r2(bx)}" y2="${r2(by)}"/><polygon class="${punta || 'fg-punta'}" points="${r2(x2)},${r2(y2)} ${r2(bx - uy * b)},${r2(by + ux * b)} ${r2(bx + uy * b)},${r2(by - ux * b)}"/>`;
   }
 
   // ───────────────────────── venn ─────────────────────────

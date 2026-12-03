@@ -55,6 +55,8 @@ Si no existe un atajo real, omite @fast: no inventes uno.
 ```
 
 Reglas:
+- `pred: 2027-I` (opcional): marca un ejercicio propio de `contenido/prediccion/` como **predicción** para el
+  Ordinario 2027-I (ver `contenido/GUIA_PREDICCION.md`). Nunca lleva `src`.
 - `id` único en todo el proyecto. Banco real: `uncp-<examen>-<area>-p<NN>` (ej. `uncp-2027-1s-a1-p01`).
 - `nivel` en lecciones y en el banco: 1 = base, 2 = nivel examen, 3 = examen difícil. El compilador los
   reparte en la escalera de 6 peldaños que ve el alumno (1 fácil, 2 medio fácil, 3 medio, 4 medio fuerte,
@@ -139,6 +141,24 @@ Las etiquetas de las figuras son texto Unicode, no LaTeX: usa `α β θ φ ° �
 - `fn`: [{"f":"x*x-4","dom":[-3,3]}] gráfica de función; expresión JavaScript en `x`
   (`abs(x)`, `sqrt(x)`, `sin(x)`, `pow(x,3)`, `PI`). Admite "dash":true.
 - `w`: ancho en px (por defecto 320). `cap`: pie de figura.
+- `nolab`: `true` oculta todos los rótulos de puntos; una lista (`["A","B"]`) oculta solo esos.
+
+**Física con `geo`.** Estilos extra de `seg` y elementos de circuito:
+
+- `["A","B","force","F"]`: fuerza o vector (flecha roja gruesa); el cuarto valor es el rótulo junto a la punta.
+- `["A","B","spring"]`: resorte en zigzag entre A y B.
+- `["A","B","ground"]`: piso, pared o techo (línea gruesa con rayitas a la derecha del recorrido A → B;
+  un piso se dibuja de izquierda a derecha y una pared izquierda de arriba hacia abajo).
+- Bloques: un polígono en `fill`. Poleas: `circ` con `"fill":true`. Ángulos: `ang`. Textos: `txt`.
+- `el`: elementos de circuito sobre tramos, `[desde, hasta, tipo, rótulo?]`. Tipos: `w` cable, `R` resistencia,
+  `bat` fuente (la placa larga, positiva, queda del lado de `hasta`), `C` condensador, `A` amperímetro,
+  `V` voltímetro, `L` foco, `S` interruptor abierto. El símbolo va centrado en el tramo y el resto es cable.
+  Usa puntos auxiliares (`_a`, `_b`, …) para los nudos y `dots` para marcarlos.
+
+```
+@fig {"t":"geo","pts":{"_a":[0,0],"_b":[0,3],"_c":[4,3],"_d":[4,0]},"el":[["_a","_b","bat","12 V"],["_b","_c","R","4 Ω"],["_c","_d","R","2 Ω"],["_d","_a","A"]]}
+@fig {"t":"geo","pts":{"_p":[0,0],"_q":[6,0],"_m1":[2,0],"_m2":[3.2,0],"_m3":[3.2,1],"_m4":[2,1],"_c":[2.6,0.5],"_f":[4.4,0.5]},"seg":[["_p","_q","ground"],["_c","_f","force","F"]],"fill":[["_m1","_m2","_m3","_m4"]]}
+```
 
 ### venn — diagrama de Venn (2 o 3 conjuntos)
 ```
@@ -186,5 +206,10 @@ Las claves de `vals` son las iniciales de `sets` en orden: solo-A = "A", A∩X s
 ## 5. Identificadores de tema
 
 `nv-` nivelación · `ar-` aritmética · `es-` estadística y probabilidad · `al-` álgebra · `ge-` geometría ·
-`tr-` trigonometría · `rm-` razonamiento matemático · `co-` comunicación (lenguaje) · `li-` literatura ·
-`rv-` razonamiento verbal. La lista completa está en `contenido/temario.json`.
+`tr-` trigonometría · `f1-` Física I (mecánica) · `f2-` Física II (ondas, fluidos, calor, electricidad,
+magnetismo, óptica y física moderna) · `rm-` razonamiento matemático · `co-` comunicación (lenguaje) ·
+`li-` literatura · `rv-` razonamiento verbal. La lista completa está en `contenido/temario.json`.
+
+En Física las unidades van en el SI y en texto normal dentro de la matemática: `$v = 20\ \text{m/s}$`,
+`$F = 50\ \text{N}$`, `$g = 10\ \text{m/s}^2$`. Vectores con `\vec{F}`. Notación científica con `\times`:
+`$3 \times 10^{8}\ \text{m/s}$`. Coma decimal como en el resto del programa.

@@ -85,6 +85,43 @@
       ]
     },
     {
+      "id": "f1", "nombre": "Física I", "bloque": "ciencias",
+      "temas": [
+        {"id": "f1-dimensional", "titulo": "Magnitudes físicas y análisis dimensional"},
+        {"id": "f1-vectores", "titulo": "Vectores"},
+        {"id": "f1-mru", "titulo": "MRU y MRUV"},
+        {"id": "f1-caida", "titulo": "Caída libre y movimiento vertical"},
+        {"id": "f1-parabolico", "titulo": "Movimiento parabólico"},
+        {"id": "f1-circular", "titulo": "Movimiento circular"},
+        {"id": "f1-estatica", "titulo": "Estática: fuerzas y equilibrio"},
+        {"id": "f1-momento", "titulo": "Momento de una fuerza y equilibrio del cuerpo rígido"},
+        {"id": "f1-dinamica", "titulo": "Dinámica lineal y rozamiento"},
+        {"id": "f1-din-circular", "titulo": "Dinámica circular y gravitación"},
+        {"id": "f1-trabajo", "titulo": "Trabajo, potencia y eficiencia"},
+        {"id": "f1-energia", "titulo": "Energía mecánica y su conservación"},
+        {"id": "f1-impulso", "titulo": "Impulso, cantidad de movimiento y choques"},
+        {"id": "f1-mas", "titulo": "Movimiento armónico simple y péndulo"}
+      ]
+    },
+    {
+      "id": "f2", "nombre": "Física II", "bloque": "ciencias",
+      "temas": [
+        {"id": "f2-ondas", "titulo": "Ondas mecánicas y sonido"},
+        {"id": "f2-hidrostatica", "titulo": "Hidrostática e hidrodinámica"},
+        {"id": "f2-temperatura", "titulo": "Temperatura y dilatación térmica"},
+        {"id": "f2-calor", "titulo": "Calor, calorimetría y cambios de fase"},
+        {"id": "f2-termodinamica", "titulo": "Gases ideales y termodinámica"},
+        {"id": "f2-electrostatica", "titulo": "Carga eléctrica, ley de Coulomb y campo eléctrico"},
+        {"id": "f2-potencial", "titulo": "Potencial eléctrico y condensadores"},
+        {"id": "f2-corriente", "titulo": "Corriente eléctrica, ley de Ohm y resistencias"},
+        {"id": "f2-circuitos", "titulo": "Circuitos eléctricos y potencia eléctrica"},
+        {"id": "f2-magnetismo", "titulo": "Magnetismo y fuerza magnética"},
+        {"id": "f2-induccion", "titulo": "Inducción electromagnética"},
+        {"id": "f2-optica", "titulo": "Óptica: reflexión, refracción, espejos y lentes"},
+        {"id": "f2-moderna", "titulo": "Ondas electromagnéticas y física moderna"}
+      ]
+    },
+    {
       "id": "rm", "nombre": "Razonamiento matemático", "bloque": "matematica",
       "temas": [
         {"id": "rm-orden", "titulo": "Orden de información y cuadros de decisiones"},

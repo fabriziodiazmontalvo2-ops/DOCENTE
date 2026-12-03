@@ -3,7 +3,7 @@
 Objetivo: que el postulante practique con preguntas REALES de la UNCP y que cada una tenga su botón
 «Resolver» con la solución explicada paso a paso (método tradicional y método rápido).
 
-De cada examen solo interesan estos bloques (ignora Biología, Química, Física, Sociales, Psicología, etc.):
+De cada examen solo interesan estos bloques (ignora Biología, Química, Sociales, Psicología, etc.):
 
 | Bloque | Qué incluye |
 |---|---|
@@ -12,6 +12,7 @@ De cada examen solo interesan estos bloques (ignora Biología, Química, Física
 | COM | Comunicación / lenguaje: comunicación, gramática, ortografía, semántica, texto |
 | LIT | Literatura |
 | RV | Razonamiento verbal y comprensión de textos |
+| FIS | Física (temas `f1-` y `f2-`). Va en su propio archivo `contenido/banco/<slug>-fis.md`. |
 
 ## Antes de empezar
 

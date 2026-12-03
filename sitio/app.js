@@ -10,12 +10,12 @@
   const DATOS = (window.DOCENTE_DATOS = window.DOCENTE_DATOS || {});
   const TX = window.DocenteTexto, E = window.DocenteEstado, HJ = window.DocenteHoja, BH = window.DocenteBuho;
   const buho = (estado, tam, clase) => BH.html(estado, tam, clase);
-  // El búho de las cabeceras, con símbolos de Matemática y Comunicación que flotan a su alrededor.
-  const SIMBOLOS = ['π', '√', 'x²', 'A', '¿?', '%'];
+  // El búho de las cabeceras, con símbolos de Matemática, Física y Comunicación que flotan a su alrededor.
+  const SIMBOLOS = ['π', '√', 'x²', 'A', '¿?', 'Ω'];
   const escena = (estado) => `<div class="escena" aria-hidden="true">${SIMBOLOS.map((t, i) => `<i style="--i:${i}">${t}</i>`).join('')}${buho(estado, 's')}</div>`;
   const esquina = (estado) => `<span class="buho-esquina">${buho(estado, 'xs')}</span>`;
   // Cada curso tiene su color y su símbolo: se ven en las tarjetas, los filtros, el formulario y el plan.
-  const CURSO_ESTILO = { nv: ['#f08c2e', '±'], ar: ['#e8336a', '÷'], es: ['#16a39a', '%'], al: ['#7b5cff', 'x²'], ge: ['#1e8fe0', '△'], tr: ['#12a36b', 'θ'], rm: ['#e8a412', '∞'], co: ['#ef5b4b', 'Aa'], li: ['#a04fd0', '❝'], rv: ['#0ea5c6', '¿?'] };
+  const CURSO_ESTILO = { nv: ['#f08c2e', '±'], ar: ['#e8336a', '÷'], es: ['#16a39a', '%'], al: ['#7b5cff', 'x²'], ge: ['#1e8fe0', '△'], tr: ['#12a36b', 'θ'], f1: ['#4263eb', 'Δx'], f2: ['#74b816', 'Ω'], rm: ['#e8a412', '∞'], co: ['#ef5b4b', 'Aa'], li: ['#a04fd0', '❝'], rv: ['#0ea5c6', '¿?'] };
   const cc = (cid) => `--cc:${(CURSO_ESTILO[cid] || ['#a02c4f'])[0]}`;
   const tileCurso = (cid, cls) => `<span class="c-tile${cls ? ' ' + cls : ''}" style="${cc(cid)}" aria-hidden="true">${(CURSO_ESTILO[cid] || [0, '•'])[1]}</span>`;
   const chipsCurso = (sel, acc) => `<button class="chipf${!sel ? ' on' : ''}" data-acc="${acc}" data-c="" aria-pressed="${!sel}">Todos</button>${IDX.cursos.map((c) => `<button class="chipf chip-c${sel === c.id ? ' on' : ''}" style="${cc(c.id)}" data-acc="${acc}" data-c="${c.id}" aria-pressed="${sel === c.id}"><i class="chip-dot"></i>${esc(c.nombre)}</button>`).join('')}`;
@@ -33,6 +33,7 @@
     { id: 'COM', nombre: 'Comunicación y Literatura', cursos: ['co', 'li'], n: 6 },
     { id: 'RM', nombre: 'Razonamiento matemático', cursos: ['rm'], n: 18 },
     { id: 'RV', nombre: 'Razonamiento verbal', cursos: ['rv'], n: 12 },
+    { id: 'FIS', nombre: 'Física', cursos: ['f1', 'f2'], n: 0 },
   ];
 
   const TEMAS = {};
@@ -44,7 +45,7 @@
     ej: {}, pl: null, sim: null, cajon: null, confirmar: null, profe: null, modoPlayer: false,
     filtro: { q: '', curso: '' }, filtroErr: '', filtroForm: { q: '', curso: '' }, gen: null,
     chat: { abierto: false, msgs: [], ctx: null, ocupado: false, ctl: null },
-    diagBloques: { matematica: true, comunicacion: true },
+    diagBloques: { matematica: true, comunicacion: true, ciencias: true },
     anim: 'pagina', tip: 0,  // anim: lo que acaba de pasar (pagina, paso, veredicto, fin, buho) para animar solo una vez
   };
 
@@ -79,6 +80,7 @@
     sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
     luna: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
     trofeo: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7"/>',
+    bola: '<circle cx="12" cy="10.5" r="7"/><path d="M8.5 9.5a3.5 3.5 0 0 1 3-3M7.5 17.5 6 21h12l-1.5-3.5"/>',
   };
   const ico = (n, cls) => `<svg class="ico ${cls || ''}" viewBox="0 0 24 24" aria-hidden="true">${ICO[n] || ''}</svg>`;
   const pct = (x) => Math.round((x || 0) * 100);
@@ -100,7 +102,7 @@
   // Bloques del examen según el área del alumno (por defecto, el Área I).
   function formato() {
     const A = areaInfo() || (IDX.areas || {}).I || null;
-    const f = Object.assign({ MAT: 13, COM: 6, RM: 18, RV: 12 }, A && A.formato);
+    const f = Object.assign({ MAT: 13, COM: 6, RM: 18, RV: 12, FIS: 0 }, A && A.formato);
     const letras = f.COM + f.RV;
     if (f.RV < letras * 0.25 || f.COM < letras * 0.15) { f.RV = Math.round(letras * 0.55); f.COM = letras - f.RV; }
     return FORMATO.map((b) => Object.assign({}, b, { n: f[b.id] || 0 })).filter((b) => b.n > 0);
@@ -109,6 +111,8 @@
     const f = t.frec || {}, ex = IDX.examenes || 1, A = areaInfo(), a = E.d.perfil.area;
     let w = (f.ex || 0) / ex;
     if (A && A.ex >= 2) { const wa = ((t.fa && t.fa[a]) || [0, 0])[1] / A.ex; w = A.ex >= 5 ? 0.8 * wa + 0.2 * w : 0.5 * wa + 0.5 * w; }
+    // La predicción del próximo examen (exámenes recientes del área, pesando más los últimos) pesa la mitad.
+    if (a && (IDX.prediccion || {})[a]) w = 0.5 * w + 0.5 * ((t.pr || {})[a] || [0])[0];
     return 0.2 + 0.8 * Math.min(1, w / 0.55);
   }
   function prioridad(t) {
@@ -129,7 +133,9 @@
     return r >= 0.45 ? 3 : r >= 0.2 ? 2 : r > 0 ? 1 : 0;
   }
   const FREC_TXT = ['No vino en los exámenes', 'Viene poco', 'Viene seguido', 'Viene casi siempre'];
-  const temasListos = () => Object.values(TEMAS).filter((t) => t.lista);
+  // Física solo entra si el examen del área del alumno la trae (Áreas I y II).
+  const enArea = (cid) => { const b = FORMATO.find((x) => x.cursos.includes(cid)); return !b || b.id !== 'FIS' || formato().some((x) => x.id === 'FIS'); };
+  const temasListos = () => Object.values(TEMAS).filter((t) => t.lista && enArea(t.curso.id));
   const rutaOrdenada = () => temasListos().sort((a, b) => prioridad(b) - prioridad(a));
   const nivelTema = (id) => (E.d.temas[id] && E.d.temas[id].niv) || 0;
   const dominioCurso = (c) => { const ts = c.temas.filter((t) => t.lista); return ts.length ? ts.reduce((a, t) => a + nivelTema(t.id), 0) / (ts.length * 6) : 0; };
@@ -199,7 +205,9 @@
     const t = TEMAS[tid], L = t && DATOS[t.curso.id] && DATOS[t.curso.id].temas[tid];
     if (!L) return null;
     const es = L.ejercicios.filter((e) => e.nivel === n), ok = es.filter((e) => (E.intento(e.id) || [])[0] === 1).length;
-    const meta = Math.min(es.length, Math.max(2, Math.ceil(es.length * 0.6)));
+    // Los ejercicios de la predicción 2027-I suman aciertos pero no suben la meta del peldaño.
+    const base = es.filter((e) => !e.pred), ref = base.length ? base.length : es.length;
+    const meta = Math.min(ref, Math.max(2, Math.ceil(ref * 0.6)));
     return { total: es.length, ok, meta, sup: es.length > 0 && ok >= meta, quedan: es.length - ok, sig: [2, 3, 4, 5, 6].find((k) => k > n && L.ejercicios.some((e) => e.nivel === k)) };
   }
   // Nivel alcanzado = último peldaño superado sin saltarse ninguno.
@@ -259,7 +267,7 @@
     const st = estEj(e.id), rev = modo === 'revision' || modo === 'consulta', conHoja = !rev && E.d.perfil.hoja !== false;
     const lec = e.lectura && LECT[e.lectura], verSol = st.sol && (modo === 'practica' || rev);
     const enClase = ui.pl && ui.pl.tipo === 'clase' && !rev;
-    const chips = `<span class="chip nivel-${e.nivel}">Nivel ${e.nivel} · ${NIVEL[e.nivel] || ''}</span>${e.ia ? `<span class="chip ia">${ico('chispa')} Uno igual, creado por el profe con IA</span>` : e.src ? `<span class="chip real">${esc(e.src)}</span>` : '<span class="chip">Tipo UNCP</span>'}${!enClase && modo !== 'diag' && modo !== 'sim' && TEMAS[e.tema] ? `<span class="chip">${esc(TEMAS[e.tema].titulo)}</span>` : ''}`;
+    const chips = `<span class="chip nivel-${e.nivel}">Nivel ${e.nivel} · ${NIVEL[e.nivel] || ''}</span>${e.ia ? `<span class="chip ia">${ico('chispa')} Uno igual, creado por el profe con IA</span>` : e.src ? `<span class="chip real">${esc(e.src)}</span>` : e.pred ? `<span class="chip pred">${ico('bola')} Predicción ${esc(e.pred)}</span>` : '<span class="chip">Tipo UNCP</span>'}${!enClase && modo !== 'diag' && modo !== 'sim' && TEMAS[e.tema] ? `<span class="chip">${esc(TEMAS[e.tema].titulo)}</span>` : ''}`;
     let veredicto = '';
     if (modo === 'revision') veredicto = st.sel === e.ans ? `<p class="veredicto bien">${ico('ok')}<span>Correcta.</span></p>` : st.sel < 0 ? `<p class="veredicto mal"><span>Sin responder. La respuesta es <strong>${LETRAS[e.ans]}</strong>.</span></p>` : `<p class="veredicto mal">${ico('mal')}<span>Marcaste ${LETRAS[st.sel]}. La respuesta es <strong>${LETRAS[e.ans]}</strong>.</span></p>`;
     return `<div class="pl-ej${conHoja ? ' con-hoja' : ''}" data-ej="${esc(e.id)}" data-modo="${modo}">
@@ -460,6 +468,7 @@
     if (P.tipo === 'reto') prim = btnPrim('otro', 'Otro reto ' + ico('repetir'));
     else if (P.tipo === 'repaso' && E.pendientesRepaso().length) prim = btnPrim('otro', 'Seguir repasando ' + ico('flecha'));
     else if (P.tipo === 'errores') prim = btnPrim('salir', 'Volver al cuaderno');
+    else if (P.tipo === 'prediccion') prim = btnPrim('pred-practicar', 'Otra tanda ' + ico('repetir'), P.tid ? ` data-id="${P.tid}"` : '');
     else prim = btnPrim('salir', 'Volver a Hoy');
     return { main: `<section class="pl-fin">${buho(n && ok === n ? 'heroe' : n && ok >= n * 0.6 ? 'fiesta' : 'animo', 'l')}<p class="eyebrow">${esc(P.titulo)}</p><h1>${titulo}</h1>${tira}<p>${msg}</p></section>`, bar: (prim.includes('data-acc="salir"') ? '<span></span>' : volver) + prim };
   }
@@ -520,7 +529,7 @@
     const R = N >= 12 ? 2 : N >= 5 ? 1 : 0, W = Math.max(1, N - R), sem = [];
     for (let k = 0; k < N; k++) sem.push({ n: k + 1, desde: masDias(P.inicio, 7 * k), hasta: masDias(P.inicio, 7 * k + 6), nuevos: [], examen: [], fuerte: [], final: k >= W });
     for (const c of IDX.cursos) {
-      const ts = c.temas.filter((t) => t.lista);
+      const ts = enArea(c.id) ? c.temas.filter((t) => t.lista) : [];
       ts.forEach((t, i) => {
         const w = c.id === 'nv' ? 0 : Math.min(W - 1, Math.floor(i * W / ts.length));
         sem[w].nuevos.push(t.id);
@@ -612,7 +621,8 @@
     const atajos = `<section class="atajos">
       <a class="atajo" href="#repaso" style="--cc:#7b5cff"><span class="at-ico">${ico('repetir')}</span><strong>Repaso</strong><span>${rep ? rep + ' pendiente' + (rep === 1 ? '' : 's') + ' hoy' : 'Nada pendiente hoy'}</span></a>
       <a class="atajo" href="#examenes" style="--cc:#1e8fe0"><span class="at-ico">${ico('reloj')}</span><strong>Examen real</strong><span>${rangoReales()}</span></a>
-      <a class="atajo" href="#errores" style="--cc:#ef5b4b"><span class="at-ico">${ico('alerta')}</span><strong>Mis errores</strong><span>${nErr ? nErr + ' por corregir' : 'Aún no tienes'}</span></a></section>`;
+      <a class="atajo" href="#errores" style="--cc:#ef5b4b"><span class="at-ico">${ico('alerta')}</span><strong>Mis errores</strong><span>${nErr ? nErr + ' por corregir' : 'Aún no tienes'}</span></a>
+      ${ctxPred() ? `<a class="atajo" href="#prediccion" style="--cc:#12a36b"><span class="at-ico">${ico('bola')}</span><strong>Predicción ${PROX}</strong><span>lo que más puede venir</span></a>` : ''}</section>`;
     const bienvenida = d.perfil.vioGuia || tot.n > 0 ? '' : `<section class="bienvenida"><div><p class="eyebrow">Cómo funciona</p><h2>Cuatro cosas y ya sabes usarlo</h2></div>
       <ol class="pasos-uso">
         <li><span class="pu-ico">${ico('play')}</span><strong>Toca «Empezar»</strong><span>Cada día te digo qué estudiar según tu plan.</span></li>
@@ -627,7 +637,7 @@
       <div><span class="num">${tot.n ? pct(tot.ok / tot.n) + ' %' : '—'}</span><span class="rot">aciertos sin ayuda</span></div>
       <div><span class="num">${temasEx}<small>/${temasListos().length}</small></span><span class="rot">temas a nivel examen</span></div>
       <div><span class="num">${E.enRepaso()}</span><span class="rot">en repaso</span></div></section>`;
-    const cursos = `<section><div class="sec-cab"><h2>Tus cursos</h2><a href="#cursos">Ver todos</a></div><div class="cursos">${IDX.cursos.map((c) => {
+    const cursos = `<section><div class="sec-cab"><h2>Tus cursos</h2><a href="#cursos">Ver todos</a></div><div class="cursos">${IDX.cursos.filter((c) => enArea(c.id)).map((c) => {
       const m = dominioCurso(c);
       return `<button class="curso" style="${cc(c.id)}" data-acc="ver-curso" data-c="${c.id}"><span class="curso-cab2">${tileCurso(c.id)}<span class="curso-n">${esc(c.nombre)}</span></span><span class="barra"><i style="width:${pct(m)}%"></i></span><span class="curso-d">${c.temas.length} temas · ${pct(m)} % de la escalera</span></button>`;
     }).join('')}</div></section>`;
@@ -697,16 +707,30 @@
     const paso = (hecho, n, titulo, txt, acciones) => `<li class="${hecho ? 'hecho' : ''}"><span class="rt-n">${hecho ? ico('ok') : n}</span><div class="rt-c"><h2>${titulo}</h2><p>${txt}</p>${acciones}</div></li>`;
     return `<div class="pagina tema-v" style="${cc(t.curso.id)}">
       <a class="volver" href="#cursos">${ico('atras')} ${esc(t.curso.nombre)}</a>
-      <header class="tema-cab">${tileCurso(t.curso.id, 'tema-glifo')}${anillo(niv, 76)}<div class="tema-cab-t"><h1>${esc(L.titulo)}</h1>${L.resumen ? `<p class="bajada">${esc(L.resumen)}</p>` : ''}<div class="tema-meta"><span class="estado ${es.c}">${es.t}${m != null ? ' · ' + pct(m) + ' %' : ''}</span>${frecTexto(t) ? `<span class="mini">${esc(frecTexto(t))}</span>` : ''}</div></div></header>
-      <div class="tema-acc"><button class="btn btn-primario btn-grande" data-acc="clase" data-id="${tid}" data-modo="${sig.modo}" data-n="${sig.n || 0}">${ico('play')} ${esc(sig.txt)}</button>${L.teoria.length ? `<button class="btn btn-grande" data-acc="cajon" data-id="${tid}">${ico('libro')} Formulario y teoría</button>` : ''}</div>
+      <header class="tema-cab">${tileCurso(t.curso.id, 'tema-glifo')}${anillo(niv, 76)}<div class="tema-cab-t"><h1>${esc(L.titulo)}</h1>${L.resumen ? `<p class="bajada">${esc(L.resumen)}</p>` : ''}<div class="tema-meta"><span class="estado ${es.c}">${es.t}${m != null ? ' · ' + pct(m) + ' %' : ''}</span>${chipPred(t)}${frecTexto(t) ? `<span class="mini">${esc(frecTexto(t))}</span>` : ''}</div></div></header>
+      <div class="tema-acc"><button class="btn btn-primario btn-grande" data-acc="clase" data-id="${tid}" data-modo="${sig.modo}" data-n="${sig.n || 0}">${ico('play')} ${esc(sig.txt)}</button>${L.teoria.length ? `<button class="btn btn-grande" data-acc="cajon" data-id="${tid}">${ico('libro')} Formulario y teoría</button>` : ''}${t.nPred ? `<button class="btn btn-grande" data-acc="pred-practicar" data-id="${tid}">${ico('bola')} Predicción ${PROX}</button>` : ''}</div>
       <ol class="ruta-tema">
         ${paso(T.teo, 1, 'Aprende la teoría', `${L.teoria.length} tarjetas: una idea por pantalla, con su ejemplo y su figura.`, `<button class="btn" data-acc="clase" data-id="${tid}" data-modo="aprender">${T.teo ? 'Repasar' : 'Empezar'}</button>`)}
         ${paso(T.ej, 2, 'Mira cómo se resuelve', `${L.ejemplos.length} ejemplos con la idea clave, el método tradicional y el método rápido, paso a paso.`, `<button class="btn" data-acc="clase" data-id="${tid}" data-modo="ejemplos"${L.ejemplos.length ? '' : ' disabled'}>${T.ej ? 'Volver a verlos' : 'Ver ejemplos'}</button>`)}
         ${paso(niv >= 6, 3, 'Practica por niveles', 'De lo fácil a lo más fuerte. Desde el nivel 3 hay preguntas reales de la UNCP; el 4 es el nivel del examen. Superas un nivel al resolver sin ayuda la mayoría de sus ejercicios.', `<div class="peldanos">${peldanos}</div>`)}
       </ol>
       ${L.examen ? `<details class="plegable"><summary>Así lo pregunta la UNCP</summary><div>${rico(L.examen)}</div></details>` : ''}
+      ${htmlHist(tid, L)}
       ${L.prerrequisitos && L.prerrequisitos.length ? `<p class="mini">Antes conviene saber: ${L.prerrequisitos.filter((p) => TEMAS[p]).map((p) => `<a href="#tema-${p}">${esc(TEMAS[p].titulo)}</a>`).join(', ')}.</p>` : ''}
     </div>`;
+  }
+  // Cómo vino el tema en los exámenes desde 2023: la evidencia de la predicción, con sus preguntas reales.
+  function htmlHist(tid, L) {
+    const H = L.hist || []; if (!H.length) return '';
+    const ids = [...new Set(H.map((h) => h[3]).filter((id) => id && EJ[id]))];
+    const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+    return `<details class="plegable hist"><summary>Así vino en los últimos exámenes</summary><div><ol class="hist-lista">${H.map(([ex, a, pat]) => `<li><span class="h-ex">${esc(ex)}${a ? ' · Área ' + esc(a) : ''}</span><span class="h-p">${esc(cap(pat))}</span></li>`).join('')}</ol>${ids.length ? `<button class="btn" data-acc="hist-practicar" data-id="${tid}">${ico('play')} Resolver ${ids.length === 1 ? 'esa pregunta' : 'estas ' + ids.length + ' preguntas'}</button>` : ''}</div></details>`;
+  }
+  // Probabilidad de que el tema venga en el próximo examen, en el área del alumno.
+  function chipPred(t) {
+    if (!t || t.curso.id === 'nv') return '';
+    const C = ctxPred(), p = prTema(t, C)[0];
+    return C ? `<a class="chip pred ${nivelProb(p)}" href="#prediccion">${ico('bola')} ${p > 0 ? pctTxt(p) + ' de venir en el ' + PROX : 'Poco probable en el ' + PROX}</a>` : '';
   }
   function vistaClase(tid) {
     const t = TEMAS[tid]; if (!t || !t.lista) return fallo('Ese tema no existe.');
@@ -723,7 +747,7 @@
     for (const e of IDX.diag || []) (grupos[e.tema] = grupos[e.tema] || []).push(e);
     for (const tid in grupos) { const g = grupos[tid].sort((a, b) => a.nivel - b.nivel); porTema[tid] = g.length > 1 ? { n1: g[0].id, n2: g[g.length - 1].id } : { n1: null, n2: g[0].id }; }
     for (const c of IDX.cursos) {
-      if (c.bloque !== 'base' && !bloques[c.bloque]) continue;
+      if ((c.bloque !== 'base' && !bloques[c.bloque]) || !enArea(c.id)) continue;
       let ts = c.temas.filter((t) => porTema[t.id] && (porTema[t.id].n1 || porTema[t.id].n2)).map((t) => TEMAS[t.id]);
       if (modo === 'rapido') ts = ts.sort((a, b) => peso(b) - peso(a)).slice(0, c.id === 'nv' ? 4 : 3);
       for (const t of c.temas) if (ts.find((x) => x.id === t.id)) cola.push({ tema: t.id, n1: porTema[t.id].n1 || null, n2: porTema[t.id].n2 || null });
@@ -774,6 +798,7 @@
       <fieldset class="opciones"><legend>¿Qué evaluamos?</legend>
         <label><input type="checkbox" id="dg-mat" data-acc="dg-bloque" data-b="matematica"${ui.diagBloques.matematica ? ' checked' : ''}> Matemática y razonamiento matemático</label>
         <label><input type="checkbox" id="dg-com" data-acc="dg-bloque" data-b="comunicacion"${ui.diagBloques.comunicacion ? ' checked' : ''}> Comunicación y razonamiento verbal</label>
+        ${enArea('f1') && IDX.cursos.some((c) => c.bloque === 'ciencias' && c.temas.some((t) => t.lista)) ? `<label><input type="checkbox" id="dg-cie" data-acc="dg-bloque" data-b="ciencias"${ui.diagBloques.ciencias ? ' checked' : ''}> Física</label>` : ''}
       </fieldset>
       <div class="dos">
         <button class="tarjeta-btn" data-acc="diag-ini" data-m="rapido"><strong>Rápido</strong><span>${nR} temas, los que más vienen. Unos ${Math.round(nR * 1.6)} minutos.</span></button>
@@ -811,7 +836,7 @@
 
   // ── Simulacro ──
   const TIPOS_SIM = [
-    { id: 'completo', nombre: 'Formato UNCP', f: 1, nota: 'Todas las preguntas de Matemática y Comunicación del examen de tu área.' },
+    { id: 'completo', nombre: 'Formato UNCP', f: 1, nota: 'Todas las preguntas de los cursos del programa, con las cantidades del examen de tu área.' },
     { id: 'medio', nombre: 'Medio examen', f: 0.5, nota: 'La mitad, con las mismas proporciones.' },
     { id: 'rapido', nombre: 'Rápido', f: 0.2, nota: 'Para un rato libre.' },
   ];
@@ -829,7 +854,7 @@
     ids.forEach((id) => { delete ui.ej[id]; HJ.olvidar(id); });
     return { ids, bloques, i: 0, t0: Date.now(), dur: Math.round(ids.length * 135), fin: false, tipo: tipo.nombre, rejilla: false };
   }
-  const BLOQUE_DE = { ar: 'MAT', es: 'MAT', al: 'MAT', ge: 'MAT', tr: 'MAT', nv: 'MAT', co: 'COM', li: 'COM', rm: 'RM', rv: 'RV' };
+  const BLOQUE_DE = { ar: 'MAT', es: 'MAT', al: 'MAT', ge: 'MAT', tr: 'MAT', nv: 'MAT', f1: 'FIS', f2: 'FIS', co: 'COM', li: 'COM', rm: 'RM', rv: 'RV' };
   function armarReal(g) {
     const ids = g.ids.filter((id) => EJ[id]);
     ids.forEach((id) => { delete ui.ej[id]; HJ.olvidar(id); });
@@ -895,13 +920,129 @@
     const reales = [...porEx.entries()].map(([ex, gs]) => `<div class="ex-real"><strong>${esc(ex)}</strong><div class="ex-areas">${gs.map(([g, k]) => { const m = mejor(g.ex + ' · Área ' + g.area); return `<button class="ex-area${g.area === miA ? ' mia' : ''}" data-acc="real-ini" data-k="${k}"><span>Área ${g.area}</span><small>${g.ids.length} preguntas · ${Math.round(g.ids.length * RITMO / 60)} min${m != null ? ' · tu mejor: ' + pct(m) + ' %' : ''}</small></button>`; }).join('')}</div></div>`).join('');
     return `<div class="pagina angosto"><header class="cab-buho"><div><p class="eyebrow">Entrenamiento</p><h1>Exámenes</h1></div>${escena('vamos')}</header>
       <p class="bajada">Ríndelos con tiempo, como el día del examen: 2 min 15 s por pregunta, sin foquito hasta el final. Al terminar ves tu nota por bloque y la solución de cada pregunta.</p>
+      ${ctxPred() ? `<a class="pr-banner" href="#prediccion"><span class="at-ico">${ico('bola')}</span><span class="pr-banner-t"><strong>Predicción del Ordinario ${PROX}</strong><span>Los temas con más probabilidad de venir en tu área, un simulacro armado con esa predicción y ejercicios nuevos de sus modelos.</span></span>${ico('flecha')}</a>` : ''}
       <h2>Exámenes reales de la UNCP</h2>
-      <p class="guia">Las preguntas de Matemática y Comunicación de cada examen, en su orden original. Solo faltan las que dependían de una foto o tenían la clave dudosa.${miA ? ' Tu área está resaltada.' : ''}</p>
+      <p class="guia">Las preguntas de Matemática, Física y Comunicación de cada examen, en su orden original. No están las de Química y Biología, ni las que dependían de una foto o tenían la clave dudosa.${miA ? ' Tu área está resaltada.' : ''}</p>
       <div class="ex-lista">${reales || '<div class="vacio"><p>Todavía no hay exámenes reales en el banco.</p></div>'}</div>
       <h2>Simulacro mixto</h2>
       <p class="guia">Preguntas de varios exámenes con la proporción de tu área${E.d.perfil.area ? '' : ' (uso el Área I porque aún no eliges la tuya)'}: ${F.map((b) => `${b.n} de ${b.nombre.toLowerCase()}`).join(', ')}.${A ? (A.estimado ? ' Proporción estimada a partir del ' + esc(A.base) + '.' : ' Así vino en el ' + esc(A.base) + '.') : ''} Usa primero preguntas que aún no has visto.</p>
       <div class="tres">${TIPOS_SIM.map((t) => { const n = F.reduce((a, b) => a + Math.max(1, Math.round(b.n * t.f)), 0); return `<button class="tarjeta-btn" data-acc="sim-ini" data-t="${t.id}"><strong>${t.nombre}</strong><span>${n} preguntas · ${Math.round(n * RITMO / 60)} min. ${t.nota}</span></button>`; }).join('')}</div>
       ${hist.length ? `<h2>Tus últimos intentos</h2><div class="tabla-scroll"><table><thead><tr><th>Fecha</th><th>Examen</th><th>Aciertos</th><th>Tiempo</th></tr></thead><tbody>${hist.map((h) => `<tr><td>${esc(h.f)}</td><td>${esc(h.tipo)}</td><td>${h.ok} de ${h.n} (${pct(h.ok / h.n)} %)</td><td>${tiempoTxt(h.seg)}</td></tr>`).join('')}</tbody></table></div>` : ''}</div>`;
+  };
+
+  // ── Predicción del Ordinario 2027-I ──
+  // Para cada tema: probabilidad de que venga en el área del alumno y cuántas preguntas trae cuando viene.
+  // Sale de los 12 exámenes más recientes del área, pesando más los últimos (ver compilar.mjs). Si el área
+  // tiene pocos exámenes analizados, se usa el promedio de las áreas que sí tienen.
+  const PROX = '2027-I';
+  function ctxPred() {
+    const P = IDX.prediccion || {}, a = E.d.perfil.area;
+    if (a && P[a]) return { a, info: P[a], modo: 'area' };
+    if (!a && P.I) return { a: 'I', info: P.I, modo: 'defecto' };
+    const areas = Object.keys(P);
+    return areas.length ? { a, areas, modo: 'general' } : null;
+  }
+  function prTema(t, C) {
+    if (!C || !t) return [0, 0];
+    const pr = t.pr || {};
+    if (C.modo !== 'general') return pr[C.a] || [0, 0];
+    const xs = C.areas.map((x) => pr[x] || [0, 0]), si = xs.filter((x) => x[0] > 0);
+    return [xs.reduce((s, x) => s + x[0], 0) / xs.length, si.length ? si.reduce((s, x) => s + x[1], 0) / si.length : 0];
+  }
+  // Temas de cada bloque del examen del alumno, del más probable al menos probable.
+  function temasPred(C) {
+    return formato().map((b) => {
+      const ts = [];
+      for (const cid of b.cursos) { const c = IDX.cursos.find((x) => x.id === cid); if (c) for (const t0 of c.temas) { const t = TEMAS[t0.id], [p, n] = prTema(t, C); if (p > 0) ts.push({ t, p, n: Math.max(1, n) }); } }
+      return { b, ts: ts.sort((x, y) => y.p - x.p || y.n - x.n) };
+    });
+  }
+  // Ejercicios de un tema para la predicción: primero los predictivos, luego las preguntas reales recientes;
+  // dentro de cada grupo, los que aún no intentaste.
+  function poolPred(t) {
+    const L = t && DATOS[t.curso.id] && DATOS[t.curso.id].temas[t.id]; if (!L) return [];
+    const anio = (e) => +((String(e.src || '').match(/20\d\d/) || [0])[0]);
+    const rango = (e) => (e.pred ? 0 : e.src ? (anio(e) >= 2025 ? 1 : 2) : 3) + (E.intento(e.id) ? 4 : 0) + Math.random() * 0.8;
+    return L.ejercicios.filter((e) => e.pred || e.src || e.nivel >= 4).map((e) => [rango(e), e]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+  }
+  // Simulacro predictivo: las preguntas de cada bloque se reparten entre sus temas según cuántas se espera
+  // que traiga cada uno (probabilidad × preguntas cuando viene).
+  function armarPredictivo() {
+    const C = ctxPred(), ids = [], bloques = [];
+    for (const { b, ts } of temasPred(C)) {
+      const xs = ts.filter((x) => x.t.lista).map((x) => ({ e: x.p * x.n, pool: poolPred(x.t) })).filter((x) => x.pool.length);
+      const tot = xs.reduce((s, x) => s + x.e, 0); if (!tot) continue;
+      xs.forEach((x) => { x.q = b.n * x.e / tot; x.k = Math.min(x.pool.length, Math.floor(x.q)); });
+      let falta = b.n - xs.reduce((s, x) => s + x.k, 0);
+      for (const x of xs.slice().sort((u, v) => (v.q - v.k) - (u.q - u.k))) if (falta > 0 && x.k < x.pool.length) { x.k++; falta--; }
+      for (const x of xs) while (falta > 0 && x.k < x.pool.length) { x.k++; falta--; }
+      const eleg = [].concat(...xs.map((x) => x.pool.slice(0, x.k)));
+      // Como en el examen: ordenadas por curso y tema, y las de una misma lectura, juntas.
+      const ord = (e) => { const t = TEMAS[e.tema]; return IDX.cursos.indexOf(t.curso) * 100 + t.curso.temas.findIndex((y) => y.id === t.id); };
+      eleg.sort((u, v) => ord(u) - ord(v) || String(u.lectura || u.id).localeCompare(String(v.lectura || v.id)));
+      eleg.forEach((e) => { ids.push(e.id); bloques.push(b.id); });
+    }
+    ids.forEach((id) => { delete ui.ej[id]; HJ.olvidar(id); });
+    return { ids, bloques, i: 0, t0: Date.now(), dur: Math.round(ids.length * RITMO), fin: false, tipo: 'Predictivo ' + PROX, rejilla: false };
+  }
+  // Práctica predictiva: de un tema, o una mezcla de los temas más probables que menos dominas.
+  function idsPracticaPred(tid) {
+    if (tid) return poolPred(TEMAS[tid]).slice(0, 6).map((e) => e.id);
+    const C = ctxPred(), cand = [];
+    for (const { ts } of temasPred(C)) for (const x of ts) if (x.t.lista && (x.t.nPred || x.t.nReal)) cand.push([x.p * (1.05 - estimado(x.t)) * (0.75 + Math.random() * 0.5), x.t]);
+    const ids = [];
+    for (const [, t] of cand.sort((u, v) => v[0] - u[0])) { const e = poolPred(t)[0]; if (e) ids.push(e.id); if (ids.length >= 10) break; }
+    return ids;
+  }
+  // ids0: una lista fija (las preguntas reales con que vino el tema); si no, la elige la predicción.
+  function practicarPred(tid, ids0) {
+    const C = ctxPred(), cursos = tid ? [TEMAS[tid].curso.id] : [].concat(...temasPred(C).map((x) => x.b.cursos)).filter((c) => IDX.cursos.some((y) => y.id === c));
+    const volver = (ui.pl && ui.pl.tipo === 'prediccion' && ui.pl.volver) || rutaActual();
+    $('#vista').innerHTML = cargando('Eligiendo los ejercicios más probables…');
+    cargarCursos(cursos).then(() => {
+      const ids = ids0 ? ids0.filter((id) => EJ[id]) : idsPracticaPred(tid);
+      if (!ids.length) { $('#vista').innerHTML = fallo('Todavía no hay ejercicios de predicción para este tema.'); return; }
+      crearPlayer({ tipo: 'prediccion', tid: tid || '', pasos: ids.map((id) => ({ t: 'ej', id })), titulo: ids0 ? 'Así vino en el examen' : 'Predicción ' + PROX, sub: tid ? TEMAS[tid].titulo : 'los temas más probables', volver });
+      if (rutaActual() === 'prediccion') { ui.anim = 'paso'; repintar(true); } else ir('prediccion');
+    }, () => { $('#vista').innerHTML = fallo(); });
+  }
+  const pctTxt = (p) => Math.round(p * 100) + ' %';
+  const nivelProb = (p) => (p >= 0.6 ? 'alta' : p >= 0.3 ? 'media' : 'baja');
+  V.prediccion = function () {
+    if (ui.pl && ui.pl.tipo === 'prediccion') return vistaPlayer();
+    const C = ctxPred();
+    if (!C) return `<div class="pagina angosto"><h1>Predicción ${PROX}</h1><div class="vacio"><p>Todavía no hay exámenes suficientes para predecir.</p></div></div>`;
+    const grupos = temasPred(C), todos = [].concat(...grupos.map((g) => g.ts.map((x) => Object.assign({ b: g.b }, x))));
+    const casi = todos.filter((x) => x.p >= 0.6), esperadas = casi.reduce((s, x) => s + x.p * x.n, 0);
+    const nPred = todos.reduce((s, x) => s + (x.t.nPred || 0), 0), nSim = formato().reduce((s, b) => s + b.n, 0);
+    const desde = C.info ? C.info.desde.replace(/^UNCP /, '') : '', hasta = C.info ? C.info.hasta.replace(/^UNCP /, '') : '';
+    const base = C.modo === 'area' ? `los ${C.info.ex} exámenes más recientes del Área ${C.a} (de ${esc(desde)} a ${esc(hasta)})`
+      : C.modo === 'defecto' ? `los ${C.info.ex} exámenes más recientes del Área I (de ${esc(desde)} a ${esc(hasta)}), porque aún no eliges tu área`
+      : `los exámenes recientes de todas las áreas, porque del Área ${esc(C.a)} hay pocos analizados`;
+    const fila = (x) => {
+      const t = x.t, cid = t.curso.id, niv = nivelTema(t.id), np = nivelProb(x.p);
+      const n = x.n >= 1.5 ? `unas ${String(Math.round(x.n * 10) / 10).replace('.', ',')} preguntas` : '1 pregunta';
+      const prac = t.lista && (t.nPred || t.nReal) ? `<button class="pr-play" data-acc="pred-practicar" data-id="${t.id}" aria-label="Practicar ${esc(t.titulo)}">${ico('play')}</button>` : '<span class="pr-play vacio-p" aria-hidden="true"></span>';
+      return `<li class="pr-fila ${np}" style="${cc(cid)}">${tileCurso(cid, 'mini')}<a class="pr-t" href="#tema-${t.id}"><strong>${esc(t.titulo)}</strong><small>${esc(t.curso.nombre)} · ${n} cuando viene${niv ? ' · tu nivel ' + niv + ' de 6' : ''}${t.nPred ? ' · ' + t.nPred + ' predictivos' : ''}</small></a><span class="pr-medida"><b>${pctTxt(x.p)}</b><span class="pr-barra" aria-hidden="true"><i style="width:${Math.round(x.p * 100)}%"></i></span></span>${prac}</li>`;
+    };
+    const secciones = grupos.filter((g) => g.ts.length).map(({ b, ts }) => {
+      const vis = ts.slice(0, 8), resto = ts.slice(8);
+      return `<section class="pr-bloque"><div class="sec-cab"><h2>${esc(b.nombre)}</h2><span class="mini">${b.n} pregunta${b.n === 1 ? '' : 's'} en tu examen</span></div>
+        <ol class="pr-lista">${vis.map(fila).join('')}</ol>${resto.length ? `<details class="pr-mas"><summary>Ver ${resto.length} tema${resto.length === 1 ? '' : 's'} menos probable${resto.length === 1 ? '' : 's'}</summary><ol class="pr-lista">${resto.map(fila).join('')}</ol></details>` : ''}</section>`;
+    }).join('');
+    const top = todos.slice().sort((x, y) => y.p * y.n - x.p * x.n).slice(0, 5);
+    return `<div class="pagina"><header class="cab-buho"><div><p class="eyebrow">Ordinario UNCP ${PROX}${C.modo === 'area' ? ' · Área ' + C.a : ''}</p><h1>Predicción del examen</h1></div>${escena('piensa')}</header>
+      <p class="bajada">Qué temas tienen más probabilidad de venir en tu examen y cuántas preguntas suelen traer. La calculé con ${base}: cuenta en cuántos vino cada tema y pesa más los últimos.</p>
+      <section class="foco pr-hero"><span class="c-tile foco-tile pr-tile" aria-hidden="true">${ico('bola')}</span><p class="eyebrow">Lo que casi seguro viene</p>
+        <h2>${casi.length} tema${casi.length === 1 ? '' : 's'} con 60 % o más</h2>
+        <p class="foco-sub">Juntos suelen dar unas ${Math.round(esperadas)} preguntas del examen. Los más fuertes: ${top.map((x) => `<a href="#tema-${x.t.id}">${esc(x.t.titulo)}</a>`).join(', ')}.</p>
+        <div class="pr-acc">
+          <button class="tarjeta-btn pr-op" data-acc="pred-sim"><span class="at-ico">${ico('reloj')}</span><strong>Simulacro predictivo</strong><span>${nSim} preguntas · ${Math.round(nSim * RITMO / 60)} min. Los temas en la proporción en que se espera que vengan.</span></button>
+          <button class="tarjeta-btn pr-op" data-acc="pred-practicar"><span class="at-ico">${ico('bola')}</span><strong>Práctica predictiva</strong><span>10 ejercicios de los temas más probables que menos dominas, con su solución.</span></button>
+        </div>
+        ${nPred ? `<p class="mini">${nPred} ejercicios nuevos escritos para el ${PROX}, con los modelos de pregunta que la UNCP viene repitiendo.</p>` : ''}</section>
+      ${secciones}
+      <details class="plegable"><summary>Cómo se calcula</summary><div><p>De cada área tomo sus 12 exámenes más recientes. Cada examen pesa 0,8 veces lo que pesa el siguiente más nuevo, así lo último cuenta más. La probabilidad de un tema es la parte de ese peso que corresponde a los exámenes en que vino; las preguntas «cuando viene» son el promedio, con los mismos pesos.</p><p>Es una tendencia, no una garantía: la UNCP puede cambiar. Por eso tu plan igual recorre todo el temario y aquí solo eliges por dónde empezar.</p></div></details></div>`;
   };
 
   // ── Progreso y ajustes ──
@@ -964,7 +1105,8 @@
         ${it('errores', 'alerta', 'Cuaderno de errores', nErr ? `${nErr} ejercicios que fallaste o resolviste con ayuda. Revísalos con el foquito y vuelve a intentarlos.` : 'Aquí se guardan los ejercicios que falles, para repasarlos antes del examen.')}
         ${it('formulario', 'formula', 'Formulario general', 'Todas las fórmulas y reglas del temario en un solo lugar, con buscador. Ideal para la última semana.')}
         ${it('guia', 'brujula', 'Guía del examen', 'Cómo usar el programa, cómo administrar las 3 horas, cómo descartar alternativas y qué hacer la semana previa.')}
-        ${it('examenes', 'reloj', 'Exámenes reales', 'Rinde los exámenes de admisión de 2024 a 2027 con tiempo, en su orden original.')}
+        ${it('prediccion', 'bola', 'Predicción ' + PROX, 'Los temas con más probabilidad de venir en tu área, con un simulacro y ejercicios predictivos.')}
+        ${it('examenes', 'reloj', 'Exámenes reales', 'Rinde los exámenes de admisión de 2018 a 2027 con tiempo, en su orden original.')}
         ${it('repaso', 'repetir', 'Repaso espaciado', rep ? `${rep} ejercicio${rep === 1 ? '' : 's'} te esperan hoy.` : 'Lo que fallas regresa al día siguiente y luego a los 3, 7 y 16 días.')}
         ${it('reto', 'diana', 'Reto UNCP', 'Cinco preguntas reales de los temas donde más puntos puedes ganar.')}
         ${it('progreso', 'barras', 'Progreso', 'Tu avance por curso, tu ritmo por pregunta y tus simulacros.')}
@@ -985,7 +1127,7 @@
     const ids = listaErrores(), f = ui.filtroErr;
     const cursosCon = IDX.cursos.filter((c) => ids.some((id) => TEMAS[EJ[id].tema] && TEMAS[EJ[id].tema].curso.id === c.id));
     const vis = ids.filter((id) => !f || (TEMAS[EJ[id].tema] && TEMAS[EJ[id].tema].curso.id === f));
-    const fila = (id) => { const e = EJ[id], r = E.d.ej[id], t = TEMAS[e.tema]; return `<details class="err-item" data-ej-lazy="${esc(id)}"><summary><span class="estado ${r[0] === 0 ? 'bajo' : 'medio'}">${r[0] === 0 ? 'Fallado' : 'Con ayuda'}</span><span class="err-t"><strong>${esc(t ? t.titulo : e.tema)}</strong><small>${esc(e.src || 'Tipo UNCP')} · nivel ${e.nivel}${r[1] > 1 ? ' · ' + r[1] + ' intentos' : ''}</small></span></summary><div class="err-c"></div></details>`; };
+    const fila = (id) => { const e = EJ[id], r = E.d.ej[id], t = TEMAS[e.tema]; return `<details class="err-item" data-ej-lazy="${esc(id)}"><summary><span class="estado ${r[0] === 0 ? 'bajo' : 'medio'}">${r[0] === 0 ? 'Fallado' : 'Con ayuda'}</span><span class="err-t"><strong>${esc(t ? t.titulo : e.tema)}</strong><small>${esc(e.src || (e.pred ? 'Predicción ' + e.pred : 'Tipo UNCP'))} · nivel ${e.nivel}${r[1] > 1 ? ' · ' + r[1] + ' intentos' : ''}</small></span></summary><div class="err-c"></div></details>`; };
     return `<div class="pagina angosto"><header class="cab-buho"><div><p class="eyebrow">Herramienta</p><h1>Cuaderno de errores</h1></div>${escena('animo')}</header>
       <p class="bajada">Los ejercicios que fallaste o resolviste mirando la solución. Ábrelos para ver la respuesta y el foquito; cuando los aciertes sin ayuda, salen de aquí solos.</p>
       ${ids.length ? `<div class="fila"><button class="btn btn-primario btn-grande" data-acc="practicar-errores">${ico('repetir')} Volver a intentar ${Math.min(10, vis.length)}${f ? ' de este curso' : ''}</button></div>
@@ -1061,10 +1203,12 @@
         <li><strong>En comprensión lectora,</strong> lee primero la pregunta, luego el texto buscando lo que te piden. La respuesta siempre se apoya en el texto, no en lo que tú sabes.</li>
         <li><strong>En razonamiento matemático,</strong> busca el patrón en los primeros casos (sucesiones, conteo, operadores) antes de hacer cuentas largas.</li>
         <li><strong>En geometría,</strong> dibuja la figura en la hoja y marca los datos. Busca triángulos notables (30°-60°, 45°, 37°-53°).</li>
+        <li><strong>En física,</strong> haz primero el diagrama de fuerzas o el esquema, y revisa las unidades: una alternativa con unidades equivocadas se descarta sin calcular. Usa g = 10 m/s² salvo que digan otra cosa.</li>
       </ul>
       <h2>Las últimas semanas</h2>
       <ul>
         <li>Haz al menos un examen real completo por semana, a la misma hora que será el examen.</li>
+        <li>Empieza por los temas con más probabilidad de venir: los ves en la página «Predicción ${PROX}», que además arma un simulacro con esa predicción.</li>
         <li>Repasa el formulario general y el cuaderno de errores todos los días: ahí está el puntaje que te falta.</li>
         <li>La semana previa ya no aprendas temas nuevos: repasa, haz simulacros y duerme bien.</li>
         <li>La noche anterior deja listo lo que pide el prospecto. El día del examen llega temprano.</li>
@@ -1086,9 +1230,9 @@
   }
 
   // ───────────────────────── profe IA ─────────────────────────
-  const GUIA_PROFE = 'Eres «el profe», docente de una academia preuniversitaria que prepara a un postulante para el examen de admisión de la UNCP (Huancayo, Perú), en Matemática y Comunicación. Responde en español del Perú, tuteando, con paciencia y desde la base. Usa pasos cortos y numerados. Si resuelves un problema, muestra primero el método tradicional y luego, si existe, un método rápido. Di siempre qué teoría se está usando y qué dato del enunciado lo indica. Escribe la matemática en LaTeX entre signos de dólar ($...$ en línea, $$...$$ centrada). No uses encabezados con #. Si te pide otro ejercicio parecido, propón uno con 5 alternativas (A a E) y da la solución solo cuando responda o la pida. Sé breve: unas 200 palabras salvo que pida más detalle.';
+  const GUIA_PROFE = 'Eres «el profe», docente de una academia preuniversitaria que prepara a un postulante para el examen de admisión de la UNCP (Huancayo, Perú), en Matemática, Física y Comunicación. Responde en español del Perú, tuteando, con paciencia y desde la base. Usa pasos cortos y numerados. Si resuelves un problema, muestra primero el método tradicional y luego, si existe, un método rápido. Di siempre qué teoría se está usando y qué dato del enunciado lo indica. Escribe la matemática en LaTeX entre signos de dólar ($...$ en línea, $$...$$ centrada). No uses encabezados con #. Si te pide otro ejercicio parecido, propón uno con 5 alternativas (A a E) y da la solución solo cuando responda o la pida. Sé breve: unas 200 palabras salvo que pida más detalle.';
   function ctxEj(e) {
-    return `Ejercicio que el alumno tiene en pantalla (${e.src || 'tipo UNCP'}; tema: ${TEMAS[e.tema] ? TEMAS[e.tema].titulo : e.tema}):\n${e.q}\n${e.opts.map((o, i) => LETRAS[i] + ') ' + o).join('\n')}\nRespuesta correcta: ${LETRAS[e.ans]}.\nIdea clave: ${e.idea}\nSolución tradicional: ${e.trad.join(' ')}${e.fast ? '\nSolución rápida: ' + e.fast.join(' ') : ''}`;
+    return `Ejercicio que el alumno tiene en pantalla (${e.src || (e.pred ? 'ejercicio de predicción ' + e.pred : 'tipo UNCP')}; tema: ${TEMAS[e.tema] ? TEMAS[e.tema].titulo : e.tema}):\n${e.q}\n${e.opts.map((o, i) => LETRAS[i] + ') ' + o).join('\n')}\nRespuesta correcta: ${LETRAS[e.ans]}.\nIdea clave: ${e.idea}\nSolución tradicional: ${e.trad.join(' ')}${e.fast ? '\nSolución rápida: ' + e.fast.join(' ') : ''}`;
   }
   function abrirProfe(e) {
     const c = ui.chat; c.abierto = true;
@@ -1168,7 +1312,7 @@ Solución original: ${e.trad.join(' ')}`;
   const rutaActual = () => (location.hash || '').replace(/^#/, '') || 'inicio';
   function pintarNav() {
     const r = rutaActual(), rep = E.pendientesRepaso().length;
-    const activo = (h) => r === h || (h === 'plan' && r === 'ruta') || (h === 'cursos' && (r === 'temas' || r.startsWith('tema-'))) || (h === 'examenes' && r === 'simulacro') || (h === 'recursos' && ['progreso', 'errores', 'formulario', 'guia', 'repaso', 'reto', 'diagnostico'].includes(r));
+    const activo = (h) => r === h || (h === 'plan' && r === 'ruta') || (h === 'cursos' && (r === 'temas' || r.startsWith('tema-'))) || (h === 'examenes' && (r === 'simulacro' || r === 'prediccion')) || (h === 'recursos' && ['progreso', 'errores', 'formulario', 'guia', 'repaso', 'reto', 'diagnostico'].includes(r));
     const marca = MARCA ? `<span class="nav-marca con-logo"><img class="logo-eng" src="${MARCA.engranaje}" alt=""><img class="logo-txt" src="${MARCA.texto}" alt="${esc(NOMBRE)}"></span>`
       : `<span class="nav-marca">${buho('quieto', 'xs')}<span>Docente<br>UNCP</span></span>`;
     $('#nav').innerHTML = marca + NAV.map(([h, n, i]) => `<a href="#${h}" class="${activo(h) ? 'on' : ''}"${activo(h) ? ' aria-current="page"' : ''}>${ico(i)}<span>${n}</span>${h === 'inicio' && rep ? `<b class="globo" aria-label="${rep} en repaso">${rep}</b>` : ''}</a>`).join('') +
@@ -1178,6 +1322,7 @@ Solución original: ${e.trad.join(' ')}`;
     const r = rutaActual(), v = $('#vista');
     if (r !== 'simulacro' && ui.sim && ui.sim.fin) ui.sim = null;
     if (ui.pl && ui.pl.tipo === 'errores' && r !== 'errores') ui.pl = null;
+    if (ui.pl && ui.pl.tipo === 'prediccion' && r !== 'prediccion') ui.pl = null;
     ui.modoPlayer = false;
     let html;
     try {
@@ -1250,7 +1395,7 @@ Solución original: ${e.trad.join(' ')}`;
     'filtro-curso'(b) { ui.filtro.curso = b.dataset.c; repintar(); },
     'hoja-ver'() { E.d.perfil.hoja = E.d.perfil.hoja === false; E.guardar(); repintar(); },
     area(b) { E.d.perfil.area = b.dataset.a; E.guardar(); repintar(); },
-    'dg-bloque'(b) { ui.diagBloques[b.dataset.b] = b.checked; if (!ui.diagBloques.matematica && !ui.diagBloques.comunicacion) ui.diagBloques[b.dataset.b] = true; pintar(); },
+    'dg-bloque'(b) { ui.diagBloques[b.dataset.b] = b.checked; if (!ui.diagBloques.matematica && !ui.diagBloques.comunicacion && !(ui.diagBloques.ciencias && enArea('f1'))) ui.diagBloques[b.dataset.b] = true; pintar(); },
     'diag-ini'(b) { const g = E.d.diag; g.cola = colaDiag(b.dataset.m, ui.diagBloques); g.i = 0; g.res = {}; g.fase = null; g.hecho = false; for (const it of g.cola) { delete ui.ej[it.n1]; delete ui.ej[it.n2]; } E.guardar(); repintar(true); },
     'diag-sig'() { const id = idDiag(), e = EJ[id], st = estEj(id); if (!e || st.sel < 0) return; responderDiag(st.sel === e.ans); },
     nose() { responderDiag(false); },
@@ -1258,6 +1403,9 @@ Solución original: ${e.trad.join(' ')}`;
     'diag-repetir'() { E.d.diag.hecho = false; E.d.diag.cola = null; E.guardar(); pintar(); },
     'sim-ini'(b) { const tipo = TIPOS_SIM.find((t) => t.id === b.dataset.t); iniciarSim(() => armarSimulacro(tipo)); },
     'real-ini'(b) { const g = (IDX.bancoExamenes || [])[+b.dataset.k]; if (g) iniciarSim(() => armarReal(g)); },
+    'pred-sim'() { iniciarSim(armarPredictivo); },
+    'pred-practicar'(b) { practicarPred(b.dataset.id || ''); },
+    'hist-practicar'(b) { const tid = b.dataset.id, L = leccionDe(tid); if (L) practicarPred(tid, [...new Set((L.hist || []).map((h) => h[3]).filter(Boolean))]); },
     'practicar-errores'() {
       const f = ui.filtroErr, ids = listaErrores().filter((id) => !f || (TEMAS[EJ[id].tema] && TEMAS[EJ[id].tema].curso.id === f)).slice(0, 10);
       if (!ids.length) return;
@@ -1305,7 +1453,7 @@ Solución original: ${e.trad.join(' ')}`;
     d.id = 'portada'; d.className = 'anim-buho'; d.setAttribute('aria-hidden', 'true');
     d.innerHTML = MARCA
       ? `<div class="po-centro"><img class="po-eng" src="${MARCA.engranaje}" alt=""><img class="po-texto" src="${MARCA.texto}" alt=""><p class="po-lema">${esc(MARCA.lema)}</p><div class="po-buho">${buho('camina', 'l')}</div></div>`
-      : `<div class="po-centro"><div class="po-solo">${buho('camina', 'l')}</div><p class="po-nombre">Docente UNCP</p><p class="po-lema">Matemática y Comunicación para la admisión UNCP</p></div>`;
+      : `<div class="po-centro"><div class="po-solo">${buho('camina', 'l')}</div><p class="po-nombre">Docente UNCP</p><p class="po-lema">Matemática, Física y Comunicación para la admisión UNCP</p></div>`;
     document.body.appendChild(d);
     setTimeout(() => { const b = d.querySelector('.buho'); if (b) b.classList.replace('buho-camina', 'buho-hola'); }, MARCA ? 2000 : 1250);
     const cerrar = () => { if (d.classList.contains('sale')) return; d.classList.add('sale'); setTimeout(() => d.remove(), 500); };

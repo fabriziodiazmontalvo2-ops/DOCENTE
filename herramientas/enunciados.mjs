@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { analizar } from './compilar.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const dirs = ['lecciones', 'ejercicios', 'banco'].map((d) => path.join(RAIZ, 'contenido', d));
+const dirs = ['lecciones', 'ejercicios', 'prediccion', 'banco'].map((d) => path.join(RAIZ, 'contenido', d));
 const todo = [];
 for (const d of dirs) if (fs.existsSync(d)) for (const f of fs.readdirSync(d).filter((f) => f.endsWith('.md'))) {
   const a = path.join(d, f); todo.push({ a, r: analizar(fs.readFileSync(a, 'utf8'), a) });
