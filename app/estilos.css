@@ -6,10 +6,10 @@
   --papel: #ffffff; --cuadro: #ece3e6; --hoja: #ffffff; --hoja-2: #f8f3f4;
   --tinta: #2a1d22; --tinta-2: #6b5a60; --linea: #ece1e4;
   --azul: #7a1f3d; --azul-suave: #f8e8ed; --marca: #a02c4f; --marca-suave: #f8e8ed;
-  --b-cuerpo: #86203f; --b-cuerpo-luz: #b9425f; --b-cuerpo-sombra: #571026; --b-ala: #74193a;
-  --b-cara: #fff3e4; --b-panza: #f7e0c7; --b-panza-luz: #fff7ec; --b-pluma: #e0bb93; --b-parpado: #f4dcc0;
-  --b-cara-luz: #fffaf3; --b-cara-sombra: #ecd0b4; --b-iris: #de8a1a; --b-iris-luz: #ffd970; --b-pupila: #2a1219; --b-trazo: #3a1220;
-  --b-suelo: #5a1730; --b-raya: #d62839; --b-raya-2: #fff; --b-mochila: #2fb0a8; --b-mochila-sombra: #1d7c76; --b-mochila-franja: rgba(255, 255, 255, .28); --b-mochila-bolsillo: #f2b83a;
+  --b-cuerpo: #e8104c; --b-cuerpo-luz: #ff6b95; --b-cuerpo-sombra: #9c0631; --b-ala: #dc0e48;
+  --b-cara: #ffc0cd; --b-panza: #ffd3dc; --b-panza-luz: #fff1f4; --b-pluma: #f08aa4; --b-parpado: #ffb0c1;
+  --b-cara-luz: #ffe6ec; --b-cara-sombra: #f28ea8; --b-iris: #de8a1a; --b-iris-luz: #ffd970; --b-pupila: #2a1219; --b-trazo: #3a1220;
+  --b-suelo: #7a0a2c; --b-raya: #d62839; --b-raya-2: #fff; --b-mochila: #2fb0a8; --b-mochila-sombra: #1d7c76; --b-mochila-franja: rgba(255, 255, 255, .28); --b-mochila-bolsillo: #f2b83a;
   --b-zapa-acento: var(--b-cuerpo); --b-zapa-suela: var(--b-cuerpo); --b-tirante: #23817b;
   --rojo: #c0412b; --rojo-suave: #fcebe6;
   --resaltador: #f0dc8c; --resaltador-suave: #f9f3d9; --verde: #2e7a57; --verde-suave: #e0f0e6; --ambar: #8f6518; --ambar-suave: #f5ecd3;
@@ -31,7 +31,6 @@
     --rojo: #f39a80; --rojo-suave: #3e2721;
     --resaltador: #e2cf7c; --resaltador-suave: #37341f; --verde: #93d3ae; --verde-suave: #213a2c; --ambar: #dfc07e; --ambar-suave: #3a321d;
     --sobre-azul: #2a0b16; --sobre-resaltador: #2c2606;
-    --b-cuerpo: #a52f50; --b-cuerpo-luz: #d4587a; --b-cuerpo-sombra: #6a1530; --b-ala: #8c2444;
     --b-suelo: #000;
     --fig-relleno: #3e2b32; --fig-sombra: #7d7333;
     --c1: #ea8ca5; --c2: #8cc4d4; --c3: #93d3ae; --c4: #e2cf7c; --c5: #c1b4e6; --c6: #86d2d9; --sobre-c: #1a1517;
@@ -47,7 +46,6 @@
     --rojo: #f39a80; --rojo-suave: #3e2721;
     --resaltador: #e2cf7c; --resaltador-suave: #37341f; --verde: #93d3ae; --verde-suave: #213a2c; --ambar: #dfc07e; --ambar-suave: #3a321d;
     --sobre-azul: #2a0b16; --sobre-resaltador: #2c2606;
-    --b-cuerpo: #a52f50; --b-cuerpo-luz: #d4587a; --b-cuerpo-sombra: #6a1530; --b-ala: #8c2444;
     --b-suelo: #000;
     --fig-relleno: #3e2b32; --fig-sombra: #7d7333;
     --c1: #ea8ca5; --c2: #8cc4d4; --c3: #93d3ae; --c4: #e2cf7c; --c5: #c1b4e6; --c6: #86d2d9; --sobre-c: #1a1517;
