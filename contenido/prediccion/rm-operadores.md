@@ -193,7 +193,7 @@ Igualando: $5-x=-13\Rightarrow x=18$.
 
 Comprobación: $18*(-11)=11$; $11^{-1}=-19$; $(-19)*2=-13=5^{-1}$.
 
-La trampa: $-18$ sale si se toma $a^{-1}=-a$ (el inverso de la suma común), ignorando el neutro de esta operación.
+Las trampas: 10 sale si se toma $a^{-1}=-a$ (el inverso de la suma común), ignorando que el neutro de esta operación es $-4$; $-18$ es un error de signo al despejar $5-x=-13$.
 
 **Respuesta: 18 (C).**
 

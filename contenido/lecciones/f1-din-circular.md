@@ -9,7 +9,7 @@ En el bloque de ciencias de las Áreas I y II la dinámica circular llega casi s
 - **Plataforma giratoria o curva plana con rozamiento.** Un niño o una moneda sobre un disco que gira, o un auto en una curva: el rozamiento estático es la fuerza centrípeta y sale $v_{\text{máx}} = \sqrt{\mu_s g R}$.
 - **Movimiento en un plano vertical.** Tensión de la cuerda en el punto más alto o más bajo, rapidez mínima para dar la vuelta, auto sobre una loma o un puente.
 - **Péndulo cónico**, a veces combinado con una caída: el cuerpo (o el agua de un balde) sale por la tangente y cae al piso.
-- **Proposiciones V/F** sobre la fuerza centrípeta: hacia dónde apunta, qué pasa si se rompe la cuerda, cuándo un cuerpo se separa de una superficie.
+- **Proposiciones V/F** sobre la fuerza centrípeta: hacia dónde apunta, qué pasa si se rompe la cuerda, cuándo un cuerpo se separa de una superficie (la cima de una loma, una semiesfera lisa).
 - **Gravitación** (aparece menos): proporciones con la ley de Newton, la gravedad en otro planeta o a cierta altura, satélites y leyes de Kepler.
 
 La técnica que gana puntos: **DCL primero**, un eje dirigido **hacia el centro** y fuerzas hacia el centro menos fuerzas hacia afuera igual a $m\dfrac{v^2}{R}$.
@@ -70,6 +70,8 @@ $$mg = m\,\frac{v^2}{R} \quad\Rightarrow\quad v_{\text{mín}} = \sqrt{gR}$$
 > **Ejemplo:** con la cuerda de $0{,}8\ \text{m}$, la esfera da la vuelta completa solo si arriba pasa con al menos $\sqrt{10(0{,}8)} = \sqrt{8} \approx 2{,}8\ \text{m/s}$. La misma fórmula vale para un balde con agua (el agua no cae) y para un carrito en un rizo.
 
 > **Truco:** abajo la tensión es **mayor** que el peso; arriba es **menor**. En la cima de una loma el auto «se aligera» ($N < mg$) y pierde contacto con la pista si su rapidez supera $\sqrt{gR}$.
+
+> **Ojo:** un cuerpo que resbala desde la cima de una semiesfera lisa se separa de ella antes de llegar a la base, donde la normal se anula. Ahí la fuerza centrípeta **no** es cero: la da solo la componente radial del peso, $mg\cos\theta = m\dfrac{v^2}{R}$, con $\theta$ medido desde la vertical. Con la energía (lección de energía mecánica) se halla que eso ocurre cuando $\cos\theta = \dfrac{2}{3}$. En una semiesfera de $0{,}9\ \text{m}$ de radio se separa a $0{,}9\left(\dfrac{2}{3}\right) = 0{,}6\ \text{m}$ sobre la base, con $v^2 = 10(0{,}9)\left(\dfrac{2}{3}\right) = 6$, o sea, $v = \sqrt{6}\ \text{m/s}$.
 
 @teoria Péndulo cónico
 Una esfera atada a una cuerda de longitud $L$ gira en una circunferencia **horizontal** y la cuerda describe un cono que forma un ángulo $\theta$ con la vertical. Solo actúan el peso y la tensión:
@@ -151,7 +153,7 @@ El tiempo de una vuelta es $\dfrac{2\pi r}{v}$ y la masa del satélite no influy
 @formulas
 - Fuerza centrípeta: $F_c = m\dfrac{v^2}{R} = m\omega^2 R$; en la práctica, hacia el centro $-$ hacia afuera $= m\dfrac{v^2}{R}$
 - Curva plana o plataforma: $v_{\text{máx}} = \sqrt{\mu_s g R}$; $\ \omega_{\text{máx}} = \sqrt{\mu_s g / r}$; $\ $ peralte sin rozamiento: $\tan\theta = \dfrac{v^2}{gR}$
-- Plano vertical: abajo $T - mg = m\dfrac{v^2}{R}$; arriba $T + mg = m\dfrac{v^2}{R}$; loma $mg - N = m\dfrac{v^2}{R}$; $\ v_{\text{mín}} = \sqrt{gR}$
+- Plano vertical: abajo $T - mg = m\dfrac{v^2}{R}$; arriba $T + mg = m\dfrac{v^2}{R}$; loma $mg - N = m\dfrac{v^2}{R}$ (se separa si $N = 0$); $\ v_{\text{mín}} = \sqrt{gR}$
 - Péndulo cónico: $T\cos\theta = mg$; $\ \tan\theta = \dfrac{v^2}{gr}$; $\ r = L\operatorname{sen}\theta$; $\ \omega = \sqrt{g/h}$ con $h = L\cos\theta$
 - Gravitación: $F = G\dfrac{m_1m_2}{d^2}$, $\ G = 6{,}67\times10^{-11}\ \text{N}\cdot\text{m}^2/\text{kg}^2$ ($d$ entre centros)
 - Gravedad: $g = \dfrac{GM}{R^2}$; $\ g_h = g\left(\dfrac{R}{R+h}\right)^2$

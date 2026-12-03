@@ -41,31 +41,31 @@ tema: ge-areas
 nivel: 4
 pred: 2027-I
 @q
-Un terreno rectangular ABCD de 60 m por 40 m, ubicado en Chupaca, está valorizado en S/ 240 000. M y N son los puntos medios de $\overline{BC}$ y $\overline{CD}$. Si el precio de cada parte es proporcional a su área, ¿cuánto vale la parte triangular AMN?
+Un terreno rectangular ABCD de 60 m por 40 m, ubicado en Chupaca, está valorizado en S/ 240 000. M es el punto medio de $\overline{BC}$ y N es el punto de $\overline{CD}$ tal que $CN = 2 \cdot ND$. Si el precio de cada parte es proporcional a su área, ¿cuánto vale la parte triangular AMN?
 
-@fig {"t":"geo","pts":{"A":[0,0],"B":[60,0],"C":[60,40],"D":[0,40],"M":[60,20],"N":[30,40]},"seg":[["A","B"],["B","C"],["C","D"],["D","A"],["A","M"],["M","N"],["N","A"]],"shade":[["A","M","N"]],"tick":[["B","M",1],["M","C",1],["C","N",2],["N","D",2]],"len":[["A","B","60 m"],["D","A","40 m"]],"w":320}
+@fig {"t":"geo","pts":{"A":[0,0],"B":[60,0],"C":[60,40],"D":[0,40],"M":[60,20],"N":[20,40]},"seg":[["A","B"],["B","C"],["C","D"],["D","A"],["A","M"],["M","N"],["N","A"]],"shade":[["A","M","N"]],"tick":[["B","M",1],["M","C",1]],"len":[["A","B","60 m"],["D","A","40 m"],["D","N","a"],["N","C","2a"]],"w":320}
 @opts
 A) S/ 60 000
 B) S/ 80 000
 C) S/ 120 000
-D) S/ 100 000
-E) S/ 90 000
+D) S/ 90 000
+E) S/ 100 000
 @ans E
 @idea
-El área del triángulo AMN se obtiene **por diferencia**: al rectángulo se le restan los tres triángulos rectángulos que lo rodean (ABM, MCN y NDA). Luego, como el precio es proporcional al área, se aplica la fracción del área total.
+El área del triángulo AMN se obtiene **por diferencia**: al rectángulo se le restan los tres triángulos rectángulos que lo rodean (ABM, MCN y NDA). Como el precio es proporcional al área, el valor de AMN es la misma **fracción** del precio total.
 @pista
-Calcula las áreas de ABM, MCN y NDA; cada uno es la mitad del producto de sus catetos.
+Halla BM, MC, CN y ND; luego calcula las áreas de ABM, MCN y NDA (cada una es la mitad del producto de sus catetos).
 @trad
-Área del terreno: $60 \cdot 40 = 2400$ m². Con $BM = MC = 20$ y $CN = ND = 30$:
+Área del terreno: $60 \cdot 40 = 2400$ m². Como $CD = 60$ y $CN = 2 \cdot ND$: $ND = 20$ y $CN = 40$. Además $BM = MC = 20$.
 
-$$[ABM] = \frac{60 \cdot 20}{2} = 600, \qquad [MCN] = \frac{20 \cdot 30}{2} = 300, \qquad [NDA] = \frac{30 \cdot 40}{2} = 600$$
+$$[ABM] = \frac{60 \cdot 20}{2} = 600, \qquad [MCN] = \frac{20 \cdot 40}{2} = 400, \qquad [NDA] = \frac{20 \cdot 40}{2} = 400$$
 
-$$[AMN] = 2400 - 600 - 300 - 600 = 900 \text{ m}^2$$
+$$[AMN] = 2400 - 600 - 400 - 400 = 1000 \text{ m}^2$$
 
-Esa parte es $\dfrac{900}{2400} = \dfrac{3}{8}$ del terreno. Su valor:
+Esa parte es $\dfrac{1000}{2400} = \dfrac{5}{12}$ del terreno. Su valor:
 
-$$\frac{3}{8} \cdot 240\,000 = 90\,000$$
+$$\frac{5}{12} \cdot 240\,000 = 100\,000$$
 
-**Respuesta: S/ 90 000 (E).**
+**Respuesta: S/ 100 000 (E).**
 @fast
-Si S es el área del rectángulo: $[ABM] = \dfrac{S}{4}$, $[MCN] = \dfrac{S}{8}$ y $[NDA] = \dfrac{S}{4}$. Entonces $[AMN] = S - \dfrac{5S}{8} = \dfrac{3S}{8}$, y el valor es $\dfrac{3}{8}(240\,000) = 90\,000$ soles.
+Si S es el área del rectángulo: $[ABM] = \dfrac{S}{4}$, $[MCN] = \dfrac{1}{2} \cdot \dfrac{BC}{2} \cdot \dfrac{2\,CD}{3} = \dfrac{S}{6}$ y $[NDA] = \dfrac{1}{2} \cdot \dfrac{CD}{3} \cdot BC = \dfrac{S}{6}$. Entonces $[AMN] = S - \dfrac{7S}{12} = \dfrac{5S}{12}$, y el valor es $\dfrac{5}{12}(240\,000) = 100\,000$ soles.

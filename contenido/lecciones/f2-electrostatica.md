@@ -37,7 +37,7 @@ $$F = k\,\frac{\lvert q_1 \rvert\,\lvert q_2 \rvert}{d^2} \qquad\qquad k = 9 \ti
 
 Es una pareja de acción y reacción: cada carga recibe una fuerza del **mismo módulo**, aunque sus cargas sean distintas.
 
-@fig {"t":"geo","pts":{"q1":[0,0],"q2":[4,0],"_f1":[-0.35,0],"_f2":[-1.8,0],"_g1":[4.35,0],"_g2":[5.8,0],"_d1":[0,-0.8],"_d2":[4,-0.8]},"lab":{"q1":"q₁","q2":"q₂"},"labpos":{"q1":"N","q2":"N"},"circ":[{"c":"q1","r":0.3,"fill":true},{"c":"q2","r":0.3,"fill":true}],"seg":[["_f1","_f2","force","F"],["_g1","_g2","force","F"],["_d1","_d2","dash"]],"len":[["_d1","_d2","d"]],"w":300,"cap":"Dos cargas del mismo signo se repelen con fuerzas iguales y opuestas"}
+@fig {"t":"geo","pts":{"_q1":[0,0],"_q2":[4,0],"_f1":[-0.35,0],"_f2":[-1.8,0],"_g1":[4.35,0],"_g2":[5.8,0],"_d1":[0,-0.8],"_d2":[4,-0.8]},"circ":[{"c":"_q1","r":0.3,"fill":true},{"c":"_q2","r":0.3,"fill":true}],"seg":[["_f1","_f2","force","F"],["_g1","_g2","force","F"],["_d1","_d2","dash"]],"len":[["_d1","_d2","d"]],"txt":[{"at":[0,0.75],"t":"q₁"},{"at":[4,0.75],"t":"q₂"}],"w":300,"cap":"Dos cargas del mismo signo se repelen con fuerzas iguales y opuestas"}
 
 > **Ejemplo:** $q_1 = 2\ \mu\text{C}$ y $q_2 = 3\ \mu\text{C}$ a $3\ \text{cm}$: $F = \dfrac{9 \times 10^{9} \times 2 \times 10^{-6} \times 3 \times 10^{-6}}{(0{,}03)^2} = \dfrac{5{,}4 \times 10^{-2}}{9 \times 10^{-4}} = 60\ \text{N}$, de repulsión.
 
@@ -52,7 +52,7 @@ Si sobre una carga actúan varias, cada una ejerce su propia fuerza de Coulomb, 
 2. Calcula el módulo de cada fuerza con Coulomb.
 3. Suma como vectores: en la misma recta, suma o resta; si son perpendiculares, Pitágoras; en otro caso, descompón.
 
-@fig {"t":"geo","pts":{"A":[0,0],"B":[3,0],"C":[6,0],"_f1":[3,0.35],"_f2":[5,0.35],"_g1":[3,-0.35],"_g2":[4,-0.35]},"labpos":{"A":"N","B":"NW","C":"N"},"circ":[{"c":"A","r":0.2,"fill":true},{"c":"B","r":0.2,"fill":true},{"c":"C","r":0.2,"fill":true}],"seg":[["A","C","dash"],["_f1","_f2","force","0,4 N"],["_g1","_g2","force","0,2 N"]],"txt":[{"at":[0,-0.6],"t":"+4 µC"},{"at":[2.75,-0.8],"t":"+1 µC"},{"at":[6,-0.6],"t":"−2 µC"}],"w":320,"cap":"Fuerzas sobre la carga de B (AB = BC = 30 cm): las dos apuntan hacia C"}
+@fig {"t":"geo","pts":{"A":[0,0],"B":[3,0],"C":[6,0],"_f1":[3,-0.45],"_f2":[5,-0.45],"_g1":[3,-0.95],"_g2":[4,-0.95]},"lab":{"A":"A (+4 µC)","B":"B (+1 µC)","C":"C (−2 µC)"},"labpos":{"A":"N","B":"N","C":"N"},"circ":[{"c":"A","r":0.15,"fill":true},{"c":"B","r":0.15,"fill":true},{"c":"C","r":0.15,"fill":true}],"seg":[["A","C","dash"],["_f1","_f2","force","0,4 N"],["_g1","_g2","force","0,2 N"]],"w":320,"cap":"Fuerzas sobre la carga de B (AB = BC = 30 cm): la repulsión de A (0,4 N) y la atracción de C (0,2 N) apuntan hacia C"}
 
 > **Ejemplo:** en una recta, $q_A = +4\ \mu\text{C}$, $q_B = +1\ \mu\text{C}$ a $30\ \text{cm}$ de $A$, y $q_C = -2\ \mu\text{C}$ a $30\ \text{cm}$ de $B$, del otro lado. Sobre $q_B$: $A$ la repele con $\dfrac{9 \times 10^9 \times 4 \times 10^{-6} \times 10^{-6}}{0{,}09} = 0{,}4\ \text{N}$ (alejándola de $A$, hacia $C$) y $C$ la atrae con $\dfrac{9 \times 10^9 \times 2 \times 10^{-6} \times 10^{-6}}{0{,}09} = 0{,}2\ \text{N}$ (hacia $C$). Como apuntan igual, se suman: $0{,}6\ \text{N}$ hacia $C$.
 
@@ -157,7 +157,7 @@ Cada esfera termina con el promedio, $+2\ \mu\text{C}$. Con $d = 30\ \text{cm}$ 
 @q
 En los extremos de los catetos de un triángulo rectángulo isósceles, de catetos de $30\ \text{cm}$, hay dos cargas: $q_1 = +3\ \mu\text{C}$ y $q_2 = -4\ \mu\text{C}$, colocadas como muestra la figura. Halla el campo eléctrico resultante en el vértice $P$ del ángulo recto.
 
-@fig {"t":"geo","pts":{"P":[0,0],"q1":[0,3],"q2":[3,0]},"lab":{"q1":"q₁ = +3 µC","q2":"q₂ = −4 µC"},"labpos":{"P":"SW","q1":"E","q2":"N"},"circ":[{"c":"q1","r":0.15,"fill":true},{"c":"q2","r":0.15,"fill":true}],"seg":[["P","q1","dash"],["P","q2","dash"],["q1","q2","dash"]],"len":[["P","q1","30 cm"],["P","q2","30 cm"]],"w":220}
+@fig {"t":"geo","pts":{"P":[0,0],"q1":[0,3],"q2":[3,0]},"lab":{"q1":"","q2":""},"labpos":{"P":"SW"},"circ":[{"c":"q1","r":0.15,"fill":true},{"c":"q2","r":0.15,"fill":true}],"seg":[["P","q1","dash"],["P","q2","dash"],["q1","q2","dash"]],"len":[["P","q1","30 cm"],["P","q2","30 cm"]],"txt":[{"at":[1.1,3.05],"t":"q₁ = +3 µC"},{"at":[3,-0.45],"t":"q₂ = −4 µC"}],"w":220}
 @idea
 Es **Campo eléctrico resultante**: cada carga crea su campo en $P$ (**Campo eléctrico de una carga puntual**). El de la positiva se aleja de ella y el de la negativa apunta hacia ella; como los catetos son perpendiculares, los dos campos también lo son y se suman con Pitágoras.
 @trad
@@ -177,7 +177,7 @@ A $30\ \text{cm}$, cada microcoulomb crea $10^5\ \text{N/C}$ (porque $\frac{9 \t
 @q
 Una esferita $A$ de $50\ \text{g}$ y carga $+2\ \mu\text{C}$ cuelga en reposo de un hilo aislante. Debajo de ella, a $30\ \text{cm}$ y en la misma vertical, se fija otra esferita $B$ con carga $-3\ \mu\text{C}$. ¿Cuál es la tensión del hilo? ($g = 10\ \text{m/s}^2$)
 
-@fig {"t":"geo","pts":{"_c1":[1.2,4],"_c2":[-1.2,4],"_o":[0,4],"A":[0,2.5],"B":[0,0],"_s2":[0,-1.2],"_g1":[-0.8,-1.2],"_g2":[0.8,-1.2],"_m1":[-0.6,0],"_m2":[-0.6,2.5]},"lab":{"A":"A (+2 µC)","B":"B (−3 µC)"},"labpos":{"A":"E","B":"E"},"circ":[{"c":"A","r":0.2,"fill":true},{"c":"B","r":0.2,"fill":true}],"seg":[["_c1","_c2","ground"],["_o","A"],["B","_s2","bold"],["_g1","_g2","ground"],["_m1","_m2","dash"]],"len":[["_m1","_m2","30 cm"]],"w":200}
+@fig {"t":"geo","pts":{"_c1":[1.2,4],"_c2":[-1.2,4],"_o":[0,4],"A":[0,2.5],"B":[0,0],"_s2":[0,-1.2],"_g1":[-0.8,-1.2],"_g2":[0.8,-1.2],"_m1":[-0.6,0],"_m2":[-0.6,2.5]},"lab":{"A":"","B":""},"circ":[{"c":"A","r":0.2,"fill":true},{"c":"B","r":0.2,"fill":true}],"seg":[["_c1","_c2","ground"],["_o","A"],["B","_s2","bold"],["_g1","_g2","ground"],["_m1","_m2","dash"]],"len":[["_m1","_m2","30 cm"]],"txt":[{"at":[1.15,2.5],"t":"A (+2 µC)"},{"at":[1.15,0],"t":"B (−3 µC)"}],"w":200}
 @idea
 Es **Equilibrio con fuerzas eléctricas**: en el DCL de $A$ aparece, además del peso y la tensión, la atracción de $B$ (**Ley de Coulomb**). Como $B$ está debajo y las cargas son de signo contrario, esa fuerza apunta hacia abajo y se suma al peso.
 @trad
@@ -280,7 +280,7 @@ nivel: 2
 @q
 Tres cargas puntuales están en una recta, como muestra la figura: $q_A = +3\ \mu\text{C}$, $q_B = -1\ \mu\text{C}$ y $q_C = +2\ \mu\text{C}$, con $AB = 30\ \text{cm}$ y $BC = 10\ \text{cm}$. ¿Cuál es la fuerza eléctrica resultante sobre $q_B$?
 
-@fig {"t":"geo","pts":{"A":[0,0],"B":[3,0],"C":[4,0]},"labpos":{"A":"N","B":"N","C":"N"},"circ":[{"c":"A","r":0.15,"fill":true},{"c":"B","r":0.15,"fill":true},{"c":"C","r":0.15,"fill":true}],"seg":[["A","C","dash"]],"txt":[{"at":[0,-0.45],"t":"+3 µC"},{"at":[3,-0.45],"t":"−1 µC"},{"at":[4,-0.45],"t":"+2 µC"},{"at":[1.5,0.35],"t":"30 cm"},{"at":[3.55,0.35],"t":"10 cm"}],"w":280}
+@fig {"t":"geo","pts":{"A":[0,0],"B":[3,0],"C":[4,0]},"labpos":{"A":"N","B":"N","C":"N"},"circ":[{"c":"A","r":0.12,"fill":true},{"c":"B","r":0.12,"fill":true},{"c":"C","r":0.12,"fill":true}],"seg":[["A","C","dash"]],"txt":[{"at":[0,-0.42],"t":"+3 µC"},{"at":[3,-0.42],"t":"−1 µC"},{"at":[4,-0.42],"t":"+2 µC"},{"at":[1.5,0.5],"t":"30 cm"},{"at":[3.5,0.5],"t":"10 cm"}],"w":340}
 @opts
 A) $2{,}1\ \text{N}$, hacia $C$
 B) $1{,}5\ \text{N}$, hacia $C$
@@ -309,7 +309,7 @@ nivel: 2
 @q
 Dos cargas puntuales de $+4\ \mu\text{C}$ y $-2\ \mu\text{C}$ están separadas $60\ \text{cm}$. ¿Cuál es el campo eléctrico en el punto medio $P$ entre ellas?
 
-@fig {"t":"geo","pts":{"q1":[0,0],"P":[3,0],"q2":[6,0]},"lab":{"q1":"+4 µC","q2":"−2 µC"},"labpos":{"q1":"N","q2":"N","P":"N"},"dots":["P"],"circ":[{"c":"q1","r":0.15,"fill":true},{"c":"q2","r":0.15,"fill":true}],"seg":[["q1","q2","dash"]],"txt":[{"at":[1.5,-0.4],"t":"30 cm"},{"at":[4.5,-0.4],"t":"30 cm"}],"w":280}
+@fig {"t":"geo","pts":{"_q1":[0,0],"P":[3,0],"_q2":[6,0]},"labpos":{"P":"N"},"dots":["P"],"circ":[{"c":"_q1","r":0.15,"fill":true},{"c":"_q2","r":0.15,"fill":true}],"seg":[["_q1","_q2","dash"]],"txt":[{"at":[0,0.55],"t":"+4 µC"},{"at":[6,0.55],"t":"−2 µC"},{"at":[1.5,-0.4],"t":"30 cm"},{"at":[4.5,-0.4],"t":"30 cm"}],"w":280}
 @opts
 A) $6 \times 10^5\ \text{N/C}$, hacia la carga negativa
 B) $2 \times 10^5\ \text{N/C}$, hacia la carga positiva
@@ -338,7 +338,7 @@ nivel: 2
 @q
 Una esferita de $30\ \text{g}$ con carga $q = -5\ \mu\text{C}$ cuelga en reposo de un resorte aislante vertical ($k = 50\ \text{N/m}$), dentro de un campo eléctrico vertical, dirigido hacia abajo, de $2 \times 10^4\ \text{N/C}$. ¿Cuánto está estirado el resorte? ($g = 10\ \text{m/s}^2$)
 
-@fig {"t":"geo","pts":{"_c1":[1,4],"_c2":[-1,4],"_s0":[0,4],"_s1":[0,1.7],"_b":[0,1.45],"_l1":[1.6,3.6],"_l2":[1.6,0.6],"_m1":[-1.6,3.6],"_m2":[-1.6,0.6]},"seg":[["_c1","_c2","ground"],["_s0","_s1","spring"],["_l1","_l2","arrow"],["_m1","_m2","arrow"]],"circ":[{"c":"_b","r":0.25,"fill":true}],"txt":[{"at":[1.95,2.1],"t":"E"},{"at":[0.65,1.2],"t":"−q"}],"w":180}
+@fig {"t":"geo","pts":{"_c1":[1,4],"_c2":[-1,4],"_s0":[0,4],"_s1":[0,1.7],"_b":[0,1.45],"_l1":[1.6,3.6],"_l2":[1.6,0.6],"_m1":[-1.6,3.6],"_m2":[-1.6,0.6]},"seg":[["_c1","_c2","ground"],["_s0","_s1","spring"],["_l1","_l2","arrow"],["_m1","_m2","arrow"]],"circ":[{"c":"_b","r":0.25,"fill":true}],"txt":[{"at":[1.95,2.1],"t":"E"},{"at":[0.9,1.45],"t":"−5 µC"}],"w":180}
 @opts
 A) $8\ \text{mm}$
 B) $6\ \text{mm}$
@@ -413,7 +413,7 @@ Cada campo forma $30^\circ$ con la vertical que pasa por $P$. Suma solo las comp
 @trad
 Esquema: en $P$, el campo $\vec{E}_1$ de la carga de la izquierda se aleja de ella, a lo largo del lado que la une con $P$; el campo $\vec{E}_2$ de la carga de la derecha hace lo mismo por el otro lado. Cada uno forma $30^\circ$ con la vertical.
 
-@fig {"t":"geo","pts":{"_a":[0,0],"_b":[3,0],"P":[1.5,2.598],"_ea":[2.1,3.637],"_eb":[0.9,3.637],"_e":[1.5,4.676]},"labpos":{"P":"SE"},"circ":[{"c":"_a","r":0.15,"fill":true},{"c":"_b","r":0.15,"fill":true}],"seg":[["_a","_b","dash"],["_b","P","dash"],["P","_a","dash"],["P","_ea","force","E₁"],["P","_eb","force","E₂"],["P","_e","force","E"],["_ea","_e","dash"],["_eb","_e","dash"]],"w":200}
+@fig {"t":"geo","pts":{"_a":[0,0],"_b":[3,0],"P":[1.5,2.598],"_ea":[2.1,3.637],"_eb":[0.9,3.637],"_e":[1.5,4.676]},"labpos":{"P":"E"},"circ":[{"c":"_a","r":0.15,"fill":true},{"c":"_b","r":0.15,"fill":true}],"seg":[["_a","_b","dash"],["_b","P","dash"],["P","_a","dash"],["P","_ea","force","E₁"],["P","_eb","force","E₂"],["P","_e","force","E"],["_ea","_e","dash"],["_eb","_e","dash"]],"w":200}
 
 Ley: cada carga está a $0{,}3\ \text{m}$ de $P$: $E_1 = E_2 = \dfrac{9 \times 10^9 \times 2 \times 10^{-6}}{0{,}09} = 2 \times 10^5\ \text{N/C}$.
 

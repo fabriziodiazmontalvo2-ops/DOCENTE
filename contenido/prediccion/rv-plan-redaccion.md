@@ -243,7 +243,7 @@ El texto tiene una estructura de **creencia y refutación**, seguida de **proble
 
 Orden: II – IV – I – V – III.
 
-Las otras fallan: B pone «ese choque» (V) antes de mencionar el choque (I); C empieza con «No obstante», que necesita una idea previa; D coloca «No obstante» lejos de la creencia que refuta (después de I no hay nada que contradecir); E pone la solución (III) antes del perjuicio al que se refiere (V).
+Las otras fallan: B pone «ese choque» (V) antes de mencionar el choque (I); C empieza con «No obstante», que necesita una idea previa; D aleja «No obstante» (IV) de la creencia que refuta (II) y, además, separa «ese choque» (V) de la oración que lo menciona (I); E pone la solución (III) antes del perjuicio al que se refiere (V).
 
 **Respuesta: II – IV – I – V – III (A).**
 @fast
