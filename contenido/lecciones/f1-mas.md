@@ -4,15 +4,18 @@ resumen: Aprenderás a leer la ecuación del MAS, a calcular velocidad, acelerac
 prerrequisitos: f1-circular, f1-dinamica, f1-energia
 
 @examen
-El MAS cierra la mecánica y casi siempre se pregunta con fórmulas directas. Los modelos que se repiten en el examen de admisión son:
+El MAS cierra la mecánica y en la UNCP se pregunta con fórmulas directas, en uno o dos pasos. Lo que ya salió en sus exámenes:
 
-- **Leer la ecuación** $x = A\operatorname{sen}(\omega t + \varphi)$: amplitud, frecuencia angular, periodo, frecuencia y posición en un instante.
+- **Ecuación de posición a partir de la condición inicial**: te dan la frecuencia y dónde está el cuerpo en $t = 0$ (en un extremo, en la P.E.) y eliges la ecuación correcta, con seno o con coseno.
+- **Energía del oscilador**: dónde está el cuerpo cuando su energía cinética es una fracción de la total, o cuánta energía cinética tiene en un instante dado (a un cuarto de periodo de un extremo, por ejemplo, pasa por la P.E.).
+
+Otros modelos típicos del examen de admisión:
+
 - **Velocidad y aceleración**: máximas ($A\omega$ y $A\omega^2$) o en una posición dada, con $v = \omega\sqrt{A^2 - x^2}$.
 - **Sistema masa–resorte**: periodo $T = 2\pi\sqrt{m/k}$, qué pasa si cambias la masa o el resorte, resortes en serie y en paralelo.
 - **Péndulo simple**: $T = 2\pi\sqrt{L/g}$, cambios de longitud o de planeta, proposiciones V/F (¿depende de la masa?).
-- **Energía del oscilador**: $E = \frac{1}{2}kA^2$ y su reparto entre cinética y potencial.
 
-Casi todo se resuelve con ==proporciones==: el periodo va con la **raíz** de la masa o de la longitud.
+Suelen darte $\pi^2 = 10$ o $g = \pi^2$ para que las raíces salgan exactas, y casi todo se resuelve con ==proporciones==: el periodo va con la **raíz** de la masa o de la longitud.
 
 @teoria Elementos del movimiento armónico simple
 Un cuerpo tiene **movimiento oscilatorio** cuando va y viene alrededor de una **posición de equilibrio** (P.E.). Si la fuerza que lo regresa es proporcional a cuánto se aleja, el movimiento es **armónico simple** (MAS). El ejemplo típico es un bloque unido a un resorte sobre un piso liso.
@@ -67,7 +70,15 @@ $\varphi$ es la **fase inicial**: indica dónde estaba el cuerpo en $t = 0$.
 
 > **Ejemplo:** en $x = 0{,}2\,\operatorname{sen}\!\left(4\pi t + \dfrac{\pi}{2}\right)$ (SI) se lee $A = 0{,}2\ \text{m}$ y $\omega = 4\pi\ \text{rad/s}$, así que $T = \dfrac{2\pi}{4\pi} = 0{,}5\ \text{s}$ y $f = 2\ \text{Hz}$. En $t = 0$: $x = 0{,}2\,\operatorname{sen}\dfrac{\pi}{2} = 0{,}2\ \text{m}$; empieza en el extremo.
 
-> **Ojo:** algunos libros escriben $x = A\cos(\omega t + \varphi)$. Las dos formas sirven; lo importante es que en $t = 0$ la fórmula dé la posición inicial correcta.
+**Con coseno.** Si el cuerpo **parte de un extremo**, lo más cómodo es el coseno, porque $\cos 0 = 1$:
+
+$$x = A\cos(\omega t) \qquad (\text{en } t = 0 \text{ está en } +A)$$
+
+Si parte de $-A$, es $x = -A\cos(\omega t)$. Seno y coseno describen el mismo movimiento: $A\operatorname{sen}\!\left(\omega t + \dfrac{\pi}{2}\right) = A\cos(\omega t)$.
+
+> **Ejemplo:** un cuerpo oscila con $f = 2\ \text{Hz}$ y amplitud $0{,}1\ \text{m}$, y en $t = 0$ está en reposo en $+A$. Como $\omega = 2\pi(2) = 4\pi\ \text{rad/s}$, su ecuación es $x = 0{,}1\cos(4\pi t)$. En $t = 0{,}125\ \text{s}$ (un cuarto de periodo) da $x = 0{,}1\cos\dfrac{\pi}{2} = 0$: pasa por la P.E.
+
+> **Truco:** para elegir la ecuación entre alternativas, reemplaza $t = 0$ en cada una y quédate con la que da la posición inicial; si quedan dos, decide por el sentido en que se mueve el cuerpo.
 
 @teoria Velocidad y aceleración en el MAS
 La rapidez es **máxima en la P.E.** y **cero en los extremos**. La aceleración es al revés: **cero en la P.E.** y **máxima en los extremos**.
@@ -118,6 +129,12 @@ $$E_P = \frac{1}{2}k\,x^2 \qquad\qquad E_C = E - E_P = \frac{1}{2}k\,(A^2 - x^2)
 
 > **Truco:** en $x = \dfrac{A}{2}$ la energía potencial es solo $\dfrac{1}{4}$ de $E$ (no la mitad), porque depende de $x^2$. La cinética y la potencial son iguales en $x = \dfrac{A}{\sqrt{2}} \approx 0{,}71A$.
 
+En general, como $E_P$ depende de $x^2$:
+
+$$\frac{E_P}{E} = \frac{x^2}{A^2}$$
+
+> **Ejemplo:** si la energía cinética es el $36\,\%$ de la total, la potencial es el $64\,\%$. Entonces $\dfrac{x^2}{A^2} = 0{,}64$ y $x = 0{,}8A$.
+
 @teoria Péndulo simple
 Un **péndulo simple** es una esfera pequeña colgada de un hilo de longitud $L$ y masa despreciable. Si se separa un ángulo pequeño (menos de unos $10^\circ$) y se suelta, oscila con MAS de periodo:
 
@@ -137,11 +154,11 @@ $$T = 2\pi\sqrt{\frac{L}{g}}$$
 @formulas
 - $f = \dfrac{1}{T}$, $\quad \omega = \dfrac{2\pi}{T} = 2\pi f$
 - Fuerza recuperadora: $F = -kx$; $\quad a = -\omega^2 x$, $\quad \omega = \sqrt{\dfrac{k}{m}}$
-- Ecuación: $x = A\operatorname{sen}(\omega t + \varphi)$
+- Ecuación: $x = A\operatorname{sen}(\omega t + \varphi)$; si parte de $+A$: $x = A\cos(\omega t)$
 - $v_{\text{máx}} = A\omega$, $\quad a_{\text{máx}} = A\omega^2$, $\quad v = \omega\sqrt{A^2 - x^2}$
 - Masa–resorte: $T = 2\pi\sqrt{\dfrac{m}{k}}$; $\quad$ resorte vertical: $T = 2\pi\sqrt{\dfrac{\Delta}{g}}$
 - Paralelo: $k_e = k_1 + k_2$; $\quad$ serie: $k_e = \dfrac{k_1k_2}{k_1 + k_2}$
-- Energía: $E = \frac{1}{2}kA^2$, $\ E_P = \frac{1}{2}kx^2$, $\ E_C = \frac{1}{2}k(A^2 - x^2)$
+- Energía: $E = \frac{1}{2}kA^2$, $\ E_P = \frac{1}{2}kx^2$, $\ E_C = \frac{1}{2}k(A^2 - x^2)$, $\ \dfrac{E_P}{E} = \dfrac{x^2}{A^2}$
 - Péndulo simple: $T = 2\pi\sqrt{\dfrac{L}{g}}$ (no depende de la masa)
 
 @errores
